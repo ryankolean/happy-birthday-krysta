@@ -4,18 +4,30 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<title>Where everything is</title>
+<title>Mexico City map</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="assets/style.css?v=41db9d18">
+<link rel="stylesheet" href="assets/style.css?v=5e354aa2">
 </head>
 <body>
-<nav class="topnav"><div class="navinner"><a href="index.html">The trip</a><a href="itinerary.html">Itinerary</a><a href="flights.html">Flights</a><a href="stays.html">Accommodations</a><a href="map.html" aria-current="page">Map</a><a href="tacos.html">Taco walk</a><a href="results.html">Taco votes</a><a href="riviera-map.html">Puerto Morelos map</a><a href="costs.html">Costs</a><a href="dining.html">Birthday</a><a href="nye.html">New Year's Eve</a><a href="decisions.html">Decisions</a><a href="open-questions.html">Open questions</a><a href="tasks.html">To do</a></div></nav>
+<nav class="topnav"><div class="navinner"><div class="navlinks"><a href="index.html">The trip</a><a href="itinerary.html">Itinerary</a><a href="flights.html">Flights</a><a href="stays.html">Accommodations</a><a href="dining.html">Birthday</a><a href="nye.html">New Year's Eve</a></div><details class="navmenu here"><summary>Maps</summary><div class="navpanel"><a href="map.html" aria-current="page">Mexico City map</a><a href="riviera-map.html">Puerto Morelos map</a></div></details><details class="navmenu"><summary>More</summary><div class="navpanel"><a href="decisions.html">Decisions</a><a href="open-questions.html">Open questions</a><a href="tasks.html">To do</a><a href="costs.html">Costs</a><a href="results.html">Taco votes</a><a href="tacos.html">Taco walk</a></div></details></div></nav>
+<script>(function () {
+  var menus = [].slice.call(document.querySelectorAll('.navmenu'));
+  function close(except) { menus.forEach(function (m) { if (m !== except) m.open = false; }); }
+  menus.forEach(function (m) { m.addEventListener('toggle', function () { if (m.open) close(m); }); });
+  document.addEventListener('click', function (e) { close(e.target.closest ? e.target.closest('.navmenu') : null); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape') return;
+    menus.forEach(function (m) { if (m.open) { m.open = false; m.querySelector('summary').focus(); } });
+  });
+  var row = document.querySelector('.navlinks'), here = row.querySelector('[aria-current]');
+  if (here) row.scrollLeft = here.offsetLeft - row.offsetLeft - 20;
+})();</script>
 <div class="wrap">
 <header class="masthead">
   <p class="eyebrow">159 places mapped</p>
-  <h1>Where everything is</h1>
+  <h1>Mexico City map</h1>
   <div class="dateline">
     <div><b>Base</b>Del Valle Norte</div>
     <div><b>Walkable</b>38 of 158</div>
@@ -30,13 +42,13 @@
 <p class="caveat">Michelin badges come from the guide's own Mexico selection, read on 10 November 2026: every restaurant it lists in the Mexico City boroughs and in Puerto Morelos. A place here with no badge is not in the guide. The protein discs are not a sweep like that, and mark the places whose notes already say what the order is.</p>
 <div id="map" role="application" aria-label="Map of trip locations"></div>
 <p class="caveat" id="faraway"></p>
-<p class="caveat">Map data from OpenStreetMap. Casa KM is not booked yet, and Airbnb only shows an approximate area until it is, so the house pin is their published circle rather than a street address. The exact address deliberately stays out of this repo.</p>
+<p class="caveat">Map data from OpenStreetMap. The house pin is the middle of Del Valle Norte rather than the house, on purpose. The exact address stays off this site.</p>
 
 <div class="note warn">
   <div class="nh">What basing in Del Valle Norte costs in walking</div>
   <p><strong>38 of 158</strong> places are within a 2.5 km walk and 112 sit inside the opening view. From the Oasis it was 48 of 67, because that house stood inside the Roma and Condesa restaurant cluster instead of 2.7 km south of it.</p>
   <p>Concretely: Panaderia Rosetta goes from a 4 minute walk at the Oasis to a ride, and Bar Latosa, Margot, Ruido Bar, Pandora Rooftop all stop being walks. Budget for rides in the evenings: an Uber across that gap runs roughly MX$60 to MX$90.</p>
-  <p><strong>These walks are a worst case, not the real ones.</strong> The pin is the middle of Del Valle Norte rather than the house, on purpose, and it sits about half a kilometre further from Roma than the flat actually does. Measured from the listing's own circle, 27 of 158 are inside a 2.5 km walk rather than 38. Treat the figures below as the pessimistic end until the booking is confirmed.</p>
+  <p><strong>These walks are a worst case, not the real ones.</strong> The pin is the middle of Del Valle Norte rather than the house, on purpose, and it sits about half a kilometre further from Roma than the flat actually does. Measured from the listing's own circle, 27 of 158 are inside a 2.5 km walk rather than 38. Treat the figures below as the pessimistic end.</p>
 </div>
 
 
@@ -295,8 +307,7 @@
 })();
 </script>
 <footer>
-  <p>Built from <code>data/</code> in <a href="https://github.com/ryankolean/happy-birthday-krysta">ryankolean/happy-birthday-krysta</a>. Lodging and flights last verified 2026-10-02. Casa KM is booked and partly paid, and all three of Ryan and Krysta's flights are ticketed. Everything else is still open.</p>
-  <p>Figures marked <span class="tag quoted">quoted</span> are live prices from the operator's own site. <span class="tag estimate">estimate</span> is a real market price for a comparable thing, never quoted for us. <span class="tag open">open</span> means undecided and the number is a placeholder.</p>
+  <p>Built from <code>data/</code> in <a href="https://github.com/ryankolean/happy-birthday-krysta">ryankolean/happy-birthday-krysta</a>. Last updated 2026-12-22. Both stays and the van are booked.</p>
 </footer>
 </div>
 </body>

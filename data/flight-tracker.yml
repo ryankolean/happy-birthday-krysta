@@ -11,7 +11,7 @@
 # Flight numbers, airports, dates and times are fine here. They are published
 # schedule facts, not personal data.
 
-updated: 2026-11-05
+updated: 2026-12-22
 
 # Local clock at each airport for this trip's dates.
 #
@@ -49,6 +49,30 @@ timezones:
     tz: America/Los_Angeles
     offset_on_trip: "-08:00"
     note: PST on both of these dates, three hours behind Detroit
+  TIJ:
+    tz: America/Tijuana
+    offset_on_trip: "-08:00"
+    note: Same clock as Los Angeles
+
+# The van between Cancun airport and Dreams Jade. Order and confirmation
+# numbers stay in the email, not here.
+transfer:
+  status: booked
+  booked: 2026-12-09
+  operator: Amstar
+  vehicle: private 10 seat van, for the six of us and the bags
+  arrive:
+    date: 2027-01-03
+    time: "18:36"
+    where: Cancun Terminal 4
+    how: Off AM 536. Meet them outside the terminal, blue shirts and Amstar banners.
+  depart:
+    date: 2027-01-08
+    time: "10:45"
+    where: Dreams Jade lobby
+    how: One pickup for all six. Drops at Terminal 3, where Delta leaves from.
+  phone: "+52 998 881 9500"
+  phone_us: "+1 877 329 4461"
 
 # One entry per group in data/travelers.yml. status is booked, pending or
 # unknown. Fill a pending entry in as each person sends their details.
@@ -177,14 +201,14 @@ bookings:
       Same two flights as Krysta and Ryan, same cabins: DL 646 out in Comfort,
       DL 1911 home in First. They bought theirs outright on the day, which is
       why their fare is 50 a head above the hosts' reissued one. Nobody owes
-      anybody anything over it. The Cancun hop in the middle is still to buy.
+      anybody anything over it. The Cancun hop is on its own
+      Aeromexico booking.
     cabin: Delta Comfort Classic to Mexico City, Delta First Classic home from Cancun
     paid_usd_total: 3494.54
     paid_per_person_usd: 1747.27
     paid_breakdown: >
       3,494.54 for two on the Delta record: 3,114.00 base fare plus 380.54 in
       taxes and fees, which is 1,747.27 each. That is the Delta legs only.
-      AM 536 is not in it and is not bought.
     segments:
       - flight: DL 646
         date: 2026-12-29
@@ -198,6 +222,17 @@ bookings:
         stops: 0
         aircraft: Airbus A319
         cabin: Delta Comfort Classic
+      - flight: AM 536
+        date: 2027-01-03
+        from: MEX
+        to: CUN
+        depart_local: "14:55"
+        arrive_local: "18:36"
+        depart_utc: "2027-01-03T20:55Z"
+        arrive_utc: "2027-01-03T23:36Z"
+        elapsed: 2h41
+        stops: 0
+        terminals: MEX T2 to CUN T4
       - flight: DL 1911
         date: 2027-01-08
         from: CUN
@@ -210,14 +245,8 @@ bookings:
         stops: 0
         aircraft: A321neo
         cabin: Delta First Classic
-    still_to_book: >
-      AM 536, Mexico City to Cancun on 3 January, the 14:55. Two seats, AM
-      Plus Classic at 260.25 each, bought direct on aeromexico.com because
-      Delta cannot sell the route. Do not buy a Main Cabin fare on it: none of
-      them includes a checked bag, Flex included. The hosts and Christian are
-      already ticketed on this flight, so the time is settled.
     pricing:
-      status: part_paid
+      status: paid
       per_person_usd: 1747.27
       per_person_status: paid
       legs:
@@ -229,8 +258,8 @@ bookings:
             Delta First Classic home.
         to_beach:
           amount_usd: 260.25
-          status: open
-          what: Aeromexico AM 536, the 14:55, AM Plus Classic. Not bought.
+          status: booked
+          what: Aeromexico AM 536, the 14:55. Amount is the November fare, not a receipt.
 
   - group: single_a
     label: Christian
@@ -339,24 +368,41 @@ bookings:
   - group: single_b
     label: Bubba
     size: 1
-    status: pending
-    legs_needed: [out, to_beach, home]
-    segments: []
-    planned_not_ticketed: >
-      The group is planning around him on AM 536, Mexico City to Cancun at
-      14:55 on 3 January, the flight the other five are ticketed on. Ryan
-      confirmed that expectation on 5 November 2026. It is an expectation and
-      nothing more: no record, no ticket, no fare. The airport transfer from
-      Cancun is quoted on all six landing together at 18:36, so if he ends up
-      on a different flight that quote stops being one van and becomes two.
-      Home on 8 January is also unreported. DL 1911 at 15:15 is the obvious
-      answer because four of the group are already on it, and it is also the
-      answer that keeps the return transfer to two pickups instead of three.
+    status: booked
+    reported_on: 2026-11-28
+    origin: TIJ
+    ticket: >
+      Reported to Ryan on 28 November 2026. He flies from Tijuana rather than
+      Detroit, so the leg he shares with the group is the Cancun hop. The
+      airline and flight number for the two Tijuana legs have not been passed
+      on, so check the terminal for the flight home before 8 January.
+    segments:
+      - flight: null
+        date: 2026-12-29
+        from: TIJ
+        to: MEX
+        arrive_local: "11:20"
+        stops: null
+      - flight: AM 536
+        date: 2027-01-03
+        from: MEX
+        to: CUN
+        depart_local: "14:55"
+        arrive_local: "18:36"
+        depart_utc: "2027-01-03T20:55Z"
+        arrive_utc: "2027-01-03T23:36Z"
+        elapsed: 2h41
+        stops: 0
+        terminals: MEX T2 to CUN T4
+      - flight: null
+        date: 2027-01-08
+        from: CUN
+        to: TIJ
+        depart_local: "15:21"
+        stops: null
     pricing:
-      status: open
-      expected_per_person_usd: 1880.25
-      expected_total_usd: 1880.25
-      basis: beach_bound_reference
+      status: booked_price_not_reported
+      per_person_usd: null
 
   - group: solo_b
     label: Matthew
@@ -367,9 +413,7 @@ bookings:
       Handling their own flights and their own room in the city, confirmed
       1 November 2026. Nothing to collect and nothing to track here. They are
       in Mexico City only and not on the beach leg.
-      The only money they settle with Ryan is the shared events and meals,
-      which is 325 for Pujol and the lucha libre night. That lives in
-      data/budget.yml, not in this file.
+     
     segments: []
     pricing:
       status: not_tracked
@@ -417,30 +461,6 @@ pricing_reference:
     in the same two cabins at 1,747.27 for the Delta legs, which is the
     honest figure for anybody pricing this now. The hosts came in 50 a head
     under that only because a reissue let them collect a fare drop.
-
-pricing_rollup:
-  as_of: 2026-11-05
-  travellers_tracked: 6
-  travellers_self_arranged: 1
-  travellers_booked: 5
-  paid_so_far_usd: 7409.58
-  expected_remaining_usd: 2400.75
-  expected_trip_total_usd: null
-  note: >
-    Air only, across the six whose flights this trip coordinates. The paid
-    figure is two households: Krysta and Ryan at 3,915.04 for all three of
-    their legs, and Haley and Eddie at 3,494.54 for their two Delta legs.
-    Christian is ticketed on all four of his segments and is deliberately not
-    in it: he has not said what he paid and nobody needs to know, because
-    everyone pays for their own seats.
-    The remaining figure is two things. Bubba's whole trip at the 1,880.25
-    beach-bound reference, and the Cancun hop Haley and Eddie have not bought
-    yet, 260.25 each. That is 2,400.75.
-    There is still no honest total, which is why it reads TBD rather than a
-    number. One of the six is booked at an unreported price, so a total would
-    have to either invent his fare or pretend he is still unbooked. The
-    seventh traveller arranges their own flights and was never in this figure.
-    It is a planning number, not a bill.
 
 # What to ask each person for. Keep it to this list: it is everything needed to
 # coordinate a pickup and nothing that should not be in a git repository.
@@ -496,23 +516,9 @@ coordination:
   cun_dtw_2027_01_08: >
     Four of the group are on the same flight home. Krysta, Ryan, Haley and
     Eddie are all on DL 1911 out of Cancun at 15:15 on 8 January, landing
-    Detroit 19:12, and all four are in Delta First. One check-in time, one
-    security queue, one ride from DTW. Whoever arranges a car home should book
-    one vehicle for four people and not two.
-    Christian is not on it. He leaves Cancun at 13:50 on DL 641 and routes
-    home through Atlanta to Los Angeles, so he goes to the airport earlier.
-    Bubba has not reported anything yet, and the obvious thing is to put him
-    on DL 1911 with the other four while there are still seats.
-    So the departure day splits, but only by 85 minutes, which is small
-    enough to absorb. The plan is one van for all six sized to the 13:50,
-    leaving the resort about 10:15, rather than two pickups. The four on the
-    15:15 pay for that in airport time, roughly four and a half hours instead
-    of three, and the group pays nothing extra for a second vehicle.
-    This also makes the sixth person's return almost irrelevant to the
-    transfer. Any Friday departure at or after 15:15 fits the same single
-    run. Only something earlier than 13:50 would break it.
-    The timing is provisional until the operator confirms it. See
-    docs/transport.md.
+    Detroit 19:12. Christian leaves at 13:50 on DL 641 and Bubba at 15:21 to
+    Tijuana. One van for all six, timed to the 13:50, leaves the resort at
+    10:45. See transfer at the top of this file.
   dtw_mex_2026_12_29: >
     Do not try to put the group on one booking. The Delta nonstop will not
     sell to a party of five or more in a single transaction, and every
@@ -601,16 +607,8 @@ price_watch:
 
 open:
   - >
-    Collect flight details from single_b, the last one outstanding. This now
-    blocks the Cancun transfer as well as the headcount: the arrival van is
-    priced on all six landing on AM 536 at 18:36, and the departure pickups
-    cannot be booked until his Friday flight is known.
-  - >
-    Three of the six on the beach leg still have to book AM 536 on
-    2027-01-03, AM Plus Classic: Haley, Eddie and Bubba. The hosts and
-    Christian are ticketed on it, so the departure time is settled rather
-    than up for discussion. Haley and Eddie bought their two Delta legs on
-    5 November and this is the only leg they are missing.
+    Get the airline and terminal for Bubba's 15:21 to Tijuana on 8 January.
+    The van drops at Terminal 3 only, and a second stop is up to the driver.
   - >
     Check Christian's four reported segments against his own confirmation.
     The times in this file are the published schedule for his dates, not a

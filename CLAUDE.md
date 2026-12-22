@@ -69,12 +69,12 @@ Geocoding is a network call to a public service at one request per second. It ru
 2. If it was a decision, add it to `docs/decisions.md` with what it beat.
 3. If it closes an open question, remove it from `docs/open-questions.md`.
 4. Update `data/tasks.yml` status.
-5. Note the verification date. Several numbers here are live quotes with a shelf life.
+5. Run `npm test`. It builds the site and checks the menus, the front page and every internal link.
+6. Note the verification date. Several numbers here are live quotes with a shelf life.
 
 ## Numbers that need re-verifying before anyone pays
 
-- Casa KM is booked and partly paid; the second payment of $2,251.42 auto-charges 14 December 2026. The Fives is still only verified available, not booked.
-- The Fives 32 percent discount is promotional and may not survive.
+- Both stays are booked. The only money left to move is the Dreams Jade balance at check-in on 3 January.
 - Flight fares were priced 2026-09-25 and will climb through the fall.
 - New Year's Eve takeaway prices on file are from the 2023 cycle. Add 30 to 40 percent.
 - The balloon rate is a 2026 price for a 2027 date.

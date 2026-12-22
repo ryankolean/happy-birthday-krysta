@@ -8,105 +8,75 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="assets/style.css?v=41db9d18">
+<link rel="stylesheet" href="assets/style.css?v=5e354aa2">
 </head>
 <body>
-<nav class="topnav"><div class="navinner"><a href="index.html" aria-current="page">The trip</a><a href="itinerary.html">Itinerary</a><a href="flights.html">Flights</a><a href="stays.html">Accommodations</a><a href="map.html">Map</a><a href="tacos.html">Taco walk</a><a href="results.html">Taco votes</a><a href="riviera-map.html">Puerto Morelos map</a><a href="costs.html">Costs</a><a href="dining.html">Birthday</a><a href="nye.html">New Year's Eve</a><a href="decisions.html">Decisions</a><a href="open-questions.html">Open questions</a><a href="tasks.html">To do</a></div></nav>
+<nav class="topnav"><div class="navinner"><div class="navlinks"><a href="index.html" aria-current="page">The trip</a><a href="itinerary.html">Itinerary</a><a href="flights.html">Flights</a><a href="stays.html">Accommodations</a><a href="dining.html">Birthday</a><a href="nye.html">New Year's Eve</a></div><details class="navmenu"><summary>Maps</summary><div class="navpanel"><a href="map.html">Mexico City map</a><a href="riviera-map.html">Puerto Morelos map</a></div></details><details class="navmenu"><summary>More</summary><div class="navpanel"><a href="decisions.html">Decisions</a><a href="open-questions.html">Open questions</a><a href="tasks.html">To do</a><a href="costs.html">Costs</a><a href="results.html">Taco votes</a><a href="tacos.html">Taco walk</a></div></details></div></nav>
+<script>(function () {
+  var menus = [].slice.call(document.querySelectorAll('.navmenu'));
+  function close(except) { menus.forEach(function (m) { if (m !== except) m.open = false; }); }
+  menus.forEach(function (m) { m.addEventListener('toggle', function () { if (m.open) close(m); }); });
+  document.addEventListener('click', function (e) { close(e.target.closest ? e.target.closest('.navmenu') : null); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape') return;
+    menus.forEach(function (m) { if (m.open) { m.open = false; m.querySelector('summary').focus(); } });
+  });
+  var row = document.querySelector('.navlinks'), here = row.querySelector('[aria-current]');
+  if (here) row.scrollLeft = here.offsetLeft - row.offsetLeft - 20;
+})();</script>
 <div class="wrap">
 <header class="masthead">
-  <p class="eyebrow">Group briefing / updated 2026-10-02</p>
+  <p class="eyebrow">Mexico City, then Puerto Morelos</p>
   <h1>Eleven days in Mexico for <em>Krysta's 35th</em></h1>
   <div class="dateline">
     <div><b>Dates</b>Tue 29 Dec to Fri 8 Jan 2027</div>
     <div><b>Mexico City</b>7 people, 5 nights</div>
-    <div><b>Riviera Maya</b>6 people, 5 nights</div>
+    <div><b>Puerto Morelos</b>6 people, 5 nights</div>
     <div><b>The birthday</b>Saturday 2 Jan 2027</div>
   </div>
-</header>
-
-<div class="totals">
-<div class="tot lead"><div class="k">You owe Ryan, both legs</div><div class="v">$2,346</div><div class="n">Shared bookings only, for the 6 doing both legs.</div></div>
-<div class="tot"><div class="k">Mexico City</div><div class="v">$943</div><div class="n">Your share of the house, Pujol and lucha libre.</div></div>
-<div class="tot"><div class="k">Riviera Maya</div><div class="v">$1,403</div><div class="n">Your share of four all-inclusive rooms. Not booked yet.</div></div>
-<div class="tot"><div class="k">Flights</div><div class="v">Your own</div><div class="n">Everybody books and pays for their own. No fare is in any figure here.</div></div>
-</div>
-<p class="caveat">All figures are per person, and they are what you owe Ryan rather than what the trip costs you. Excludes flights, which everyone books and pays for themselves, personal spending, travel insurance, tips beyond the quoted dinners, anything bought on the ground. Peso figures converted at 17.97 to 18.87 MXN/USD.</p>
-
-<div class="note warn">
-  <div class="nh">Read this if you are flying home from Mexico City</div>
-  <p>Matthew is in Mexico City only and is arranging everything else himself. Confirmed 1 November 2026: his own flights, his own room in the city, and he is not on the beach leg. So he owes $304, which is the Pujol set menu at $202 and the lucha libre night at $102, plus about $80 for his share of the drinks and tip at Pujol. Not the $639 Casa KM share, because he is not in the flat. Not the $1,403 beach line, because he is not there. This page said $964 until 1 November, which was wrong by the full lodging share. Nothing else about the group changes. Both shared lines were already priced across seven heads, so the other six pay exactly what they did before.</p>
-</div><h2 id="calendar"><span class="num">01</span>The eleven days at a glance</h2>
+</header><h2 id="calendar"><span class="num">01</span>The eleven days at a glance</h2>
 <div class="legend">
   <span><i style="background:var(--teal)"></i>Mexico City</span>
-  <span><i style="background:var(--sea)"></i>Riviera Maya</span>
+  <span><i style="background:var(--sea)"></i>Puerto Morelos</span>
   <span><i style="background:var(--marigold)"></i>The birthday</span>
   <span><i style="background:var(--rule-firm)"></i>Travel day</span>
 </div>
-<div class="cal"><div class="day "><div class="dnum">Tue 29 Dec</div><div class="dwhat">Arrive, then lucha libre</div><div class="dsub">Fly to Mexico City, tacos and the arena at a quarter to six, nothing after</div></div><div class="day cdmx"><div class="dnum">Wed 30 Dec</div><div class="dwhat">Taco day</div><div class="dsub">Street food on foot, all day, no reservations</div></div><div class="day cdmx"><div class="dnum">Thu 31 Dec</div><div class="dwhat">New Year's Eve</div><div class="dsub">Dinner at the house, midnight on the rooftop</div></div><div class="day cdmx"><div class="dnum">Fri 1 Jan</div><div class="dwhat">Recovery, deliberately empty</div><div class="dsub">Nothing booked, on purpose</div></div><div class="day birthday"><div class="dnum">Sat 2 Jan</div><div class="dwhat">The birthday</div><div class="dsub">A free morning, then Pujol at half past two, booked</div></div><div class="day "><div class="dnum">Sun 3 Jan</div><div class="dwhat">Travel day to Cancun</div><div class="dsub">One home at 13:55, six to Cancun at 14:55</div></div><div class="day riviera"><div class="dnum">Mon 4 Jan</div><div class="dwhat">Beach</div><div class="dsub">Nothing. That is the point of this leg.</div></div><div class="day riviera"><div class="dnum">Tue 5 Jan</div><div class="dwhat">Beach</div><div class="dsub">Nothing scheduled</div></div><div class="day riviera"><div class="dnum">Wed 6 Jan</div><div class="dwhat">Beach</div><div class="dsub">Nothing scheduled</div></div><div class="day riviera"><div class="dnum">Thu 7 Jan</div><div class="dwhat">Beach</div><div class="dsub">Last full day, dinner in the village</div></div><div class="day "><div class="dnum">Fri 8 Jan</div><div class="dwhat">Home</div><div class="dsub">DL 1911 at 15:15</div></div></div><h2 id="lodging"><span class="num">02</span>Where we are staying</h2>
-<p class="lede">Mexico City is booked. Dreams Jade is priced live and not booked.</p><div class="scroller"><table>
-<caption>Lodging is booked whole and split evenly. Both columns shown so the arithmetic is visible.</caption>
-<thead><tr><th>Property</th><th>Dates</th><th>Found</th><th class="n">Whole place</th><th class="n">Each</th></tr></thead><tbody>
-<tr class="pick"><td><strong>Casa KM</strong><br><small>Del Valle Norte, 4BR, 4.5 baths, private rooftop</small></td>
-<td>Tue 29 Dec to Sun 3 Jan<br><small>6 guests</small></td>
-<td><span class="tag ok">booked</span><br><small>2026-10-18</small></td>
-<td class="n"><small>$3,837</small></td>
-<td class="n"><strong>$639</strong></td></tr>
-<tr><td><strong>Four rooms, everybody Ocean View</strong><br><small>Dreams Jade Resort &amp; Spa, 6 adults as 2 couples and 2 singles</small></td>
-<td>Sun 3 Jan to Fri 8 Jan<br><small>5 nights</small></td>
-<td><span class="tag estimate">not booked</span><br><small>quoted 2026-11-02</small></td>
-<td class="n"><small>$8,420</small></td>
-<td class="n"><strong>$1,403</strong></td></tr>
-</tbody></table></div><p class="lede" style="margin-top:14px">Everywhere we might eat, drink or go is plotted on <a href="map.html">the map</a>, colour coded and with the walk from the house.</p>
-
-<h3>Beds at Casa KM, so nobody is surprised</h3>
-<p>4 bedrooms and 4.5 bathrooms: king, queen, queen, full, and every bedroom has its own full bathroom. Two couples take the king and one queen, both with their own balcony and bathroom. The two singles take the other queen and bedroom 4. Nobody shares a bedroom and nobody shares a bathroom. Checkout is 11:00 and the rooftop is private.</p>
-<p><a href="https://www.airbnb.com/rooms/881238784886784781">View Casa KM</a> &middot; <a href="https://www.booking.com/hotel/mx/now-jade-riviera-cancun.html">View Dreams Jade</a> &middot; <a href="stays.html">Full booking details</a></p>
-
-<div class="note warn">
-  <div class="nh">Two things worth knowing</div>
-  <p><strong>The beach build is settled: four Ocean View Kings.</strong> Settled on 2 November 2026 in favour of four rooms. Kept because it is the reasoning behind the number everybody is being asked to pay. Six adults as two couples and two singles can be housed in three rooms or in four. Three rooms puts the two singles together in a Junior Suite Two Double, which is two separate beds and breaks no rule, at $966 each. Four rooms gives each single their own Junior Suite at $1,500 each. The fourth room is what costs money here. It is $534 more for each single, $1,067 to the group, which is more than four times what upgrading a couple from a standard suite to Ocean Front costs. The ocean view is the cheap part of this decision and the fourth room is the expensive part, which is the opposite of how it looks. Four won. Both single travellers get a door that closes, and that premium was paid deliberately rather than by accident.</p>
-  <p><strong>Mexico City is committed.</strong> Free for 24 hours after booking, then partial refund only until 16:00 on 22 December 2026, listing local time. The free window has already closed. Until 22 December only a partial refund is available and after that nothing, so the money is committed. The second payment of $2,251.42 lands on 14 December, eight days ahead of that cliff.</p>
-</div><h2 id="flights"><span class="num">03</span>Flights</h2>
-<p class="lede"><strong>Everybody books and pays for their own flights.</strong> No fare is in any total on this site. The fares below were priced 2026-11-01 and are a reference point, not a bill.</p>
-
-<div class="note">
-  <div class="nh">Be on the same Mexico City to Cancun flight</div>
-  <p>The one worth coordinating is Mexico City to Cancun on 3 January. Everybody continuing to the beach is on that leg, and being on the same aircraft means one arrival, one transfer and one van from the airport instead of six people trickling in. Aeromexico runs it hourly at a flat fare, so the time is a group decision rather than a price decision. If you are coming to the beach, say so before anybody ticketing starts.</p>
+<div class="cal"><a class="day " href="itinerary.html#2026-12-29"><div class="dnum">Tue 29 Dec</div><div class="dwhat">Arrive, then lucha libre</div><div class="dsub">Fly to Mexico City, tacos and the arena at a quarter to six, nothing after</div></a><a class="day cdmx" href="itinerary.html#2026-12-30"><div class="dnum">Wed 30 Dec</div><div class="dwhat">Taco day</div><div class="dsub">Street food on foot, all day, no reservations</div></a><a class="day cdmx" href="itinerary.html#2026-12-31"><div class="dnum">Thu 31 Dec</div><div class="dwhat">New Year's Eve</div><div class="dsub">Dinner at the house, midnight on the rooftop</div></a><a class="day cdmx" href="itinerary.html#2027-01-01"><div class="dnum">Fri 1 Jan</div><div class="dwhat">Recovery, deliberately empty</div><div class="dsub">Nothing booked, on purpose</div></a><a class="day birthday" href="itinerary.html#2027-01-02"><div class="dnum">Sat 2 Jan</div><div class="dwhat">The birthday</div><div class="dsub">A free morning, then Pujol at half past two, booked</div></a><a class="day " href="itinerary.html#2027-01-03"><div class="dnum">Sun 3 Jan</div><div class="dwhat">Travel day to Cancun</div><div class="dsub">One home from Mexico City, six to Cancun at 14:55</div></a><a class="day riviera" href="itinerary.html#2027-01-04"><div class="dnum">Mon 4 Jan</div><div class="dwhat">Beach</div><div class="dsub">Nothing. That is the point of this leg.</div></a><a class="day riviera" href="itinerary.html#2027-01-05"><div class="dnum">Tue 5 Jan</div><div class="dwhat">Beach</div><div class="dsub">Nothing scheduled</div></a><a class="day riviera" href="itinerary.html#2027-01-06"><div class="dnum">Wed 6 Jan</div><div class="dwhat">Beach</div><div class="dsub">Nothing scheduled</div></a><a class="day riviera" href="itinerary.html#2027-01-07"><div class="dnum">Thu 7 Jan</div><div class="dwhat">Beach</div><div class="dsub">Last full day, dinner in the village</div></a><a class="day " href="itinerary.html#2027-01-08"><div class="dnum">Fri 8 Jan</div><div class="dwhat">Home</div><div class="dsub">One van at 10:45, then three flights</div></a></div>
+<p class="caveat">Tap a day for the times.</p><h2 id="places"><span class="num">02</span>Where we are going</h2>
+<div class="cards"><div class="card cdmx">
+  <h3>Mexico City</h3>
+  <p class="cardsub">Tue 29 Dec to Sun 3 Jan. New Year's Eve and the birthday both happen here.</p>
+  <ul class="hl"><li><span class="t">Tue 29 Dec</span><a href="itinerary.html#2026-12-29">Lucha libre, with tacos and mezcal first</a> <span class="tag ok">booked</span></li><li><span class="t">Wed 30 Dec</span><a href="tacos.html">Taco day through Roma Norte and Condesa</a></li><li><span class="t">Thu 31 Dec</span><a href="nye.html">New Year's Eve at the house</a></li><li><span class="t">Sat 2 Jan</span><a href="dining.html">Birthday lunch at Pujol, 14:30</a> <span class="tag ok">booked</span></li></ul>
+  <p><a class="bigline" href="map.html">Open the Mexico City map</a></p>
+</div><div class="card riviera">
+  <h3>Puerto Morelos</h3>
+  <p class="cardsub">Sun 3 Jan to Fri 8 Jan. Beach decompression after the city.</p>
+  <ul class="hl"><li><span class="t">Sun 3 Jan</span><a href="flights.html#transfer">Land in Cancun together, van to the resort</a> <span class="tag ok">booked</span></li><li><span class="t">Every day</span><a href="stays.html#jade">The beach, all-inclusive, nothing scheduled</a></li><li><span class="t">In the village</span><a href="riviera-map.html">Seafood, the leaning lighthouse and the reef, a short taxi away</a></li><li><span class="t">Worth the drive</span><a href="riviera-map.html">The cenotes, 30 to 40 minutes inland</a></li></ul>
+  <p><a class="bigline" href="riviera-map.html">Open the Puerto Morelos map</a></p>
+</div></div><h2 id="lodging"><span class="num">03</span>Where we are staying</h2>
+<div class="cards">
+<div class="card">
+  <div class="cardhead"><h3>Casa KM</h3><span class="tag ok">booked</span></div>
+  <p class="cardsub">Del Valle Norte, Mexico City. 4 bedrooms and a private rooftop.</p>
+  <p><a class="bigline" href="https://www.airbnb.com/rooms/881238784886784781">Open the Airbnb listing</a></p>
+  <dl><div><dt>Check in</dt><dd>Tue 29 Dec, from 16:00</dd></div><div><dt>Check out</dt><dd>Sun 3 Jan, by 11:00</dd></div><div><dt>Getting in</dt><dd>Self check-in with a smart lock. Ryan has the address and the code.</dd></div><div><dt>Contact</dt><dd>Through the Airbnb message thread, which Ryan holds.</dd></div><div><dt>Good to know</dt><dd>Quiet hours run 22:00 to 08:00<br>No heating or air conditioning, and nights run about 45F, so pack a layer<br>The elevator stops at the middle level, then it is stairs</dd></div></dl>
+  <p class="cardmore"><a href="stays.html#casa-km">Rooms and details</a></p>
 </div>
-
-<div class="note">
-  <div class="nh">Krysta and Ryan are booked on all three legs</div>
-  <p>Krysta and Ryan are booked on all three legs. DL 646 out of Detroit at 08:40 on 29 December, landing in Mexico City at 12:30. AM 536 out of Mexico City at 14:55 on 3 January, landing in Cancun at 18:36. DL 1911 out of Cancun at 15:15 on 8 January, landing in Detroit at 19:12. All three nonstop. If you want to travel together, those are the three to match. The Cancun hop was ticketed on 3 November at 260.25 each on AM Plus Classic, which is the fare this site recommends. Nothing about it is a guess any more. Fair warning on the outbound: they took the last two seats in the cheapest bucket, so it is now about $1,056 rather than the $890 they paid for the equivalent Main fare. The flights page has the current reference figures for every leg.</p>
+<div class="card">
+  <div class="cardhead"><h3>Dreams Jade Resort &amp; Spa</h3><span class="tag ok">booked</span></div>
+  <p class="cardsub">Puerto Morelos. All-inclusive, four Ocean View Junior Suites with King beds.</p>
+  <p><a class="bigline" href="https://www.hyatt.com/dreams/en-US/drjrc-dreams-jade-riviera-cancun">Open the resort site</a></p>
+  <dl><div><dt>Check in</dt><dd>Sun 3 Jan, from 15:00</dd></div><div><dt>Check out</dt><dd>Fri 8 Jan, by 12:00</dd></div><div><dt>Resort</dt><dd><a href="tel:+529988728888">+52 998 872 8888</a></dd></div><div><dt>Hyatt, from the US</dt><dd><a href="tel:+18005974761">+1 800 597 4761</a></dd></div><div><dt>Address</dt><dd>El Cid Mza 20, Lote 1-1, Unidad 26, Puerto Morelos, Quintana Roo 77580</dd></div></dl>
+  <p class="cardmore"><a href="stays.html#jade">Rooms and details</a></p>
 </div>
-
-<div class="scroller"><table>
-<caption>Reference fares, per person, one way. Not in any total.</caption>
-<thead><tr><th>Date</th><th>Route</th><th>Flight</th><th>Times</th><th class="n">Per person</th></tr></thead><tbody><tr><td>Tue 29 Dec</td><td>DTW to MEX<br><small>all 7</small></td><td><strong>DL 646</strong></td><td>08:40 to 12:30</td><td class="n">$890</td></tr><tr class="pick"><td>Sun 3 Jan</td><td>MEX to CUN<br><small>the 6 continuing to the beach</small></td><td><strong>AM 536</strong></td><td>14:55 to 18:36</td><td class="n">$260.25</td></tr><tr><td>Sun 3 Jan</td><td>MEX to DTW<br><small>the 1 leaving after the city</small></td><td>Delta</td><td>13:55 to 19:15</td><td class="n">$1,893</td></tr><tr><td>Fri 8 Jan</td><td>CUN to DTW<br><small>the 6 from the beach</small></td><td><strong>DL 1911</strong></td><td>15:15 to 19:12</td><td class="n">$564</td></tr></tbody></table></div>
-<p>The stated preference cannot be met on the outbound. Mexico City is 4h50 nonstop and 7 to 8 hours connecting, so every afternoon departure from Detroit lands between 21:50 and 01:15. Checked flying out 28 December instead: same result, plus an extra Airbnb night. Decision is to keep the 08:40 nonstop, because 29 December is one of only two free evenings in Mexico City and trading it for $728 per person is a poor deal.</p>
-<div class="note">
-  <div class="nh">The one real risk on the outbound</div>
-  <p>Exactly one nonstop per day on roughly 130 seats, in holiday week. Seat availability is the real risk, not fare. See party_size_ceiling: this flight will not sell to a party of five or more in one booking.</p>
-</div><h2 id="costs"><span class="num">04</span>What it costs you</h2>
-<p class="lede">Two blocks, and they are what you owe Ryan rather than what the week costs you. Flights are yours. Full line by line breakdown on the <a href="costs.html">costs page</a>.</p>
-<div class="scroller"><table>
-<thead><tr><th>Block</th><th class="n">Doing both legs</th><th class="n">City only<br><small>own room</small></th></tr></thead><tbody>
-<tr><td>Mexico City</td><td class="n">$943</td><td class="n">$304</td></tr>
-<tr><td>Riviera Maya</td><td class="n">$1,403</td><td class="n">n/a</td></tr>
-<tr class="sum"><td>What you owe Ryan</td><td class="n">$2,346</td><td class="n">$304</td></tr>
-<tr><td>Flights</td><td class="n">Your own</td><td class="n">Your own</td></tr>
-<tr><td>Drinks and tip at Pujol<br><small>Estimated, but owed to Ryan</small></td><td class="n">$80</td><td class="n">$80</td></tr>
-<tr><td>Food and transport on the ground<br><small>Estimated, your own money</small></td><td class="n">$259.67</td><td class="n">$228</td></tr>
-</tbody></table></div>
-
-<div class="note warn">
-  <div class="nh">Estimates are never added to a total</div>
-  <p>Every total on this page counts only the lines marked booked or quoted. Lines marked estimate are never added in. The totals are what you owe Ryan, because he fronted the bookings on one card and everybody settles up with him. There are two kinds of estimate here and they are not the same thing. The estimates blocks are money you spend yourself on the ground, in cash or on your own card, and the figure is there so the week does not surprise anybody. The owed_estimates block is money that lands on Ryan's card and that you will therefore owe him, but which cannot be pinned to a number yet. Only one line is in it: drinks and tip at Pujol, because the restaurant has no pairing and the bill depends on what the table orders. Keeping it out of the total is the rule working correctly, not an oversight. Treating the total as the final Pujol number is the mistake to avoid.</p>
-</div><h2 id="todo"><span class="num">05</span>What still has to happen</h2>
-<p class="lede">The first five are this week, and the first two because waiting makes them worse rather than just more expensive. Everything else is on the <a href="tasks.html">to do page</a>.</p>
-<ol class="tasks"><li><span class="tt">Everybody book Detroit to Mexico City, and tell the group when you have</span><span class="tw">Flights are each person's own to book and pay for, but the 29 December outbound is the one where waiting hurts everybody. Exactly one nonstop a day from Detroit, roughly 130 seats, holiday week. Seats are the risk, not the fare. DL 646 at 08:40 is the flight. Krysta and Ryan booked theirs on 1 November and took the last two seats in the 890 bucket, so expect 1,056 or higher now. Four groups still to book. Say in the group chat once you have booked, so nobody is quietly left without a seat on the only nonstop.</span></li><li><span class="tt">The last three book AM 536 to Cancun, AM Plus Classic</span><span class="tw">Krysta and Ryan ticketed this leg on 3 November at 260.25 each, so the flight and the fare are no longer a proposal. Christian reported himself on it on 5 November. Three seats left to fill: Haley, Eddie and Bubba. Haley and Eddie booked both of their Delta legs on 5 November and this is the only thing missing from their trip, so they are the ones to ask first. Aeromexico AM 536, MEX to CUN on 3 January, departing 14:55 from Terminal 2 and landing 18:36 at Terminal 4. Buy AM Plus Classic at 260.25, not the cheapest fare shown. No Main Cabin fare on this route includes a checked bag, Flex included, so the cheap fares are not as cheap as they look. AM Plus Classic is the cheapest fare that includes one, and it adds an extra-legroom seat. AM Plus is not sold on the 13:55, which is why the time moved. Booking link is on the flights page. Price it on aeromexico.com and nowhere else: this fare has been recorded wrong twice from third-party ladders. Re-checked on 3 November and unchanged to the cent.</span></li><li><span class="tt">Book one private van, Cancun airport to Dreams Jade and back</span><span class="tw">Priced 3 November and it is the cheap option only while all six are on one flight, which they are: AM 536, landing 18:36 on 3 January. One Toyota Hiace class van, private, round trip, $100 on the Premium fare at eTransfers, which is $16.67 each at six. Premium rather than the $94 Economy fare because it cancels free up to 24 hours before and nothing on the beach leg is committed yet. Do not plan on Uber. It is not permitted to pick up at Cancun airport, and the app's airport product dispatches a union taxi at taxi prices. Give the operator the flight number so the driver tracks the arrival. AMSTAR, the resort's own operator, was emailed on 3 November and quoted $184 round trip for a van of up to six on 4 November. That is $84 above eTransfers for the same journey, so the resort's provider does not win on price. Full comparison in docs/transport.md. Waiting on one answer before anything is booked. The return is not one departure: one passenger flies at 13:50 and four at 15:15. The plan is to absorb that with a single pickup sized to the earlier flight, leaving the resort about 10:15, rather than paying for a second run. A follow-up to AMSTAR is drafted and waiting to send, asking whether that single early pickup is still $184 or carries a surcharge, and what two pickups would cost as a fallback. That plan also means single_b's unreported return no longer holds this up. Any Friday departure at or after 15:15 rides the same van. Only something earlier than 13:50 would put a second vehicle back on the table.</span></li><li><span class="tt">Decide the New Year's Eve plan</span><span class="tw">Second largest line after lodging and it gates everything else on the 31st. Three approaches priced in <a href="nye.html">the New Year's Eve options</a>. Recommendation is the potluck pickup run, with a private chef as the zero-effort fallback.</span></li></ol>
+</div><h2 id="flights"><span class="num">04</span>Flights</h2>
+<p class="lede">All six of us going on to the beach are booked. Tap a date for who is on what. Times are local to each airport.</p>
+<details class="fold"><summary><span class="fdate">Tue 29 Dec</span> Into Mexico City</summary><ul class="flist"><li><strong>Own flight</strong> TIJ to MEX, lands 11:20<small>Bubba</small></li><li><strong>DL 646</strong> DTW to MEX, leaves 08:40, lands 12:30<small>Krysta, Ryan, Haley and Eddie</small></li><li><strong>DL 7952</strong> LAX to MEX, leaves 07:00, lands 12:45<small>Christian</small></li></ul></details>
+<details class="fold"><summary><span class="fdate">Sun 3 Jan</span> Mexico City to Cancun, six of us together</summary><ul class="flist"><li><strong>AM 536</strong> MEX to CUN, leaves 14:55, lands 18:36<small>Krysta, Ryan, Haley, Eddie, Christian and Bubba</small></li></ul></details>
+<details class="fold"><summary><span class="fdate">Fri 8 Jan</span> Home from Cancun</summary><ul class="flist"><li><strong>Own flight</strong> CUN to TIJ, leaves 15:21<small>Bubba</small></li><li><strong>DL 641</strong> CUN to ATL, leaves 13:50, lands 16:34<small>Christian</small></li><li><strong>DL 1911</strong> CUN to DTW, leaves 15:15, lands 19:12<small>Krysta, Ryan, Haley and Eddie</small></li><li><strong>DL 895</strong> ATL to LAX, leaves 17:59, lands 20:02<small>Christian</small></li></ul></details>
+<p>The van is booked both ways: it meets us at Cancun Terminal 4 on Sun 3 Jan, and leaves the resort at 10:45 on Fri 8 Jan. <a href="flights.html">Everything about the flights and the van</a>.</p>
 <footer>
-  <p>Built from <code>data/</code> in <a href="https://github.com/ryankolean/happy-birthday-krysta">ryankolean/happy-birthday-krysta</a>. Lodging and flights last verified 2026-10-02. Casa KM is booked and partly paid, and all three of Ryan and Krysta's flights are ticketed. Everything else is still open.</p>
-  <p>Figures marked <span class="tag quoted">quoted</span> are live prices from the operator's own site. <span class="tag estimate">estimate</span> is a real market price for a comparable thing, never quoted for us. <span class="tag open">open</span> means undecided and the number is a placeholder.</p>
+  <p>Built from <code>data/</code> in <a href="https://github.com/ryankolean/happy-birthday-krysta">ryankolean/happy-birthday-krysta</a>. Last updated 2026-12-22. Both stays and the van are booked.</p>
 </footer>
 </div>
 </body>

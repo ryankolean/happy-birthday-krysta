@@ -8,10 +8,22 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="assets/style.css?v=41db9d18">
+<link rel="stylesheet" href="assets/style.css?v=5e354aa2">
 </head>
 <body>
-<nav class="topnav"><div class="navinner"><a href="index.html">The trip</a><a href="itinerary.html">Itinerary</a><a href="flights.html">Flights</a><a href="stays.html">Accommodations</a><a href="map.html">Map</a><a href="tacos.html" aria-current="page">Taco walk</a><a href="results.html">Taco votes</a><a href="riviera-map.html">Puerto Morelos map</a><a href="costs.html">Costs</a><a href="dining.html">Birthday</a><a href="nye.html">New Year's Eve</a><a href="decisions.html">Decisions</a><a href="open-questions.html">Open questions</a><a href="tasks.html">To do</a></div></nav>
+<nav class="topnav"><div class="navinner"><div class="navlinks"><a href="index.html">The trip</a><a href="itinerary.html">Itinerary</a><a href="flights.html">Flights</a><a href="stays.html">Accommodations</a><a href="dining.html">Birthday</a><a href="nye.html">New Year's Eve</a></div><details class="navmenu"><summary>Maps</summary><div class="navpanel"><a href="map.html">Mexico City map</a><a href="riviera-map.html">Puerto Morelos map</a></div></details><details class="navmenu here"><summary>More</summary><div class="navpanel"><a href="decisions.html">Decisions</a><a href="open-questions.html">Open questions</a><a href="tasks.html">To do</a><a href="costs.html">Costs</a><a href="results.html">Taco votes</a><a href="tacos.html" aria-current="page">Taco walk</a></div></details></div></nav>
+<script>(function () {
+  var menus = [].slice.call(document.querySelectorAll('.navmenu'));
+  function close(except) { menus.forEach(function (m) { if (m !== except) m.open = false; }); }
+  menus.forEach(function (m) { m.addEventListener('toggle', function () { if (m.open) close(m); }); });
+  document.addEventListener('click', function (e) { close(e.target.closest ? e.target.closest('.navmenu') : null); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape') return;
+    menus.forEach(function (m) { if (m.open) { m.open = false; m.querySelector('summary').focus(); } });
+  });
+  var row = document.querySelector('.navlinks'), here = row.querySelector('[aria-current]');
+  if (here) row.scrollLeft = here.offsetLeft - row.offsetLeft - 20;
+})();</script>
 <div class="wrap">
 <header class="masthead">
   <p class="eyebrow">Taco walk, Wed 30 Dec</p>
@@ -121,8 +133,7 @@
   }
 </script>
 <footer>
-  <p>Built from <code>data/</code> in <a href="https://github.com/ryankolean/happy-birthday-krysta">ryankolean/happy-birthday-krysta</a>. Lodging and flights last verified 2026-10-02. Casa KM is booked and partly paid, and all three of Ryan and Krysta's flights are ticketed. Everything else is still open.</p>
-  <p>Figures marked <span class="tag quoted">quoted</span> are live prices from the operator's own site. <span class="tag estimate">estimate</span> is a real market price for a comparable thing, never quoted for us. <span class="tag open">open</span> means undecided and the number is a placeholder.</p>
+  <p>Built from <code>data/</code> in <a href="https://github.com/ryankolean/happy-birthday-krysta">ryankolean/happy-birthday-krysta</a>. Last updated 2026-12-22. Both stays and the van are booked.</p>
 </footer>
 </div>
 </body>

@@ -70,7 +70,7 @@ const PAGE_REFS = [
   [/(?:docs\/)?open-questions\.md/g, 'open-questions.html', 'the open questions'],
   [/(?:docs\/)?decisions\.md/g, 'decisions.html', 'the decision log'],
   [/data\/tasks\.yml/g, 'tasks.html', 'the to do list'],
-  [/data\/flights\.yml/g, 'index.html#flights', 'the flights table'],
+  [/data\/flights\.yml/g, 'flights.html', 'the flights table'],
   [/data\/places\.yml/g, 'map.html', 'the map'],
 ];
 
@@ -107,28 +107,67 @@ const artistLine = (a) =>
 const artistList = (list) =>
   !list || !list.length ? '' : `<ul class="artists">${list.map((a) => `<li>${artistLine(a)}</li>`).join('')}</ul>`;
 
+// The top row is what somebody packing for the trip opens. The maps get one
+// dropdown, and everything that was about planning the trip rather than being
+// on it goes in the other.
 const PAGES = [
   { file: 'index.html', label: 'The trip' },
   { file: 'itinerary.html', label: 'Itinerary' },
   { file: 'flights.html', label: 'Flights' },
   { file: 'stays.html', label: 'Accommodations' },
-  { file: 'map.html', label: 'Map' },
-  { file: 'tacos.html', label: 'Taco walk' },
-  { file: 'results.html', label: 'Taco votes' },
-  { file: 'riviera-map.html', label: 'Puerto Morelos map' },
-  { file: 'costs.html', label: 'Costs' },
   { file: 'dining.html', label: 'Birthday' },
   { file: 'nye.html', label: "New Year's Eve" },
-  { file: 'decisions.html', label: 'Decisions' },
-  { file: 'open-questions.html', label: 'Open questions' },
-  { file: 'tasks.html', label: 'To do' },
+];
+const MENUS = [
+  {
+    label: 'Maps',
+    pages: [
+      { file: 'map.html', label: 'Mexico City map' },
+      { file: 'riviera-map.html', label: 'Puerto Morelos map' },
+    ],
+  },
+  {
+    label: 'More',
+    pages: [
+      { file: 'decisions.html', label: 'Decisions' },
+      { file: 'open-questions.html', label: 'Open questions' },
+      { file: 'tasks.html', label: 'To do' },
+      { file: 'costs.html', label: 'Costs' },
+      { file: 'results.html', label: 'Taco votes' },
+      { file: 'tacos.html', label: 'Taco walk' },
+    ],
+  },
 ];
 
+// Native details elements, so both menus still open with scripting off. This
+// only adds what they lack: one open at a time, and closing on a tap outside
+// or on Escape.
+const NAV_JS = `(function () {
+  var menus = [].slice.call(document.querySelectorAll('.navmenu'));
+  function close(except) { menus.forEach(function (m) { if (m !== except) m.open = false; }); }
+  menus.forEach(function (m) { m.addEventListener('toggle', function () { if (m.open) close(m); }); });
+  document.addEventListener('click', function (e) { close(e.target.closest ? e.target.closest('.navmenu') : null); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape') return;
+    menus.forEach(function (m) { if (m.open) { m.open = false; m.querySelector('summary').focus(); } });
+  });
+  var row = document.querySelector('.navlinks'), here = row.querySelector('[aria-current]');
+  if (here) row.scrollLeft = here.offsetLeft - row.offsetLeft - 20;
+})();`;
+
 function shell({ title, current, body }) {
-  const nav = PAGES.map(
-    (p) =>
-      `<a href="${p.file}"${p.file === current ? ' aria-current="page"' : ''}>${esc(p.label)}</a>`
-  ).join('');
+  const link = (p) =>
+    `<a href="${p.file}"${p.file === current ? ' aria-current="page"' : ''}>${esc(p.label)}</a>`;
+  const nav =
+    `<div class="navlinks">${PAGES.map(link).join('')}</div>` +
+    MENUS.map(
+      (m) =>
+        `<details class="navmenu${m.pages.some((p) => p.file === current) ? ' here' : ''}"><summary>${esc(m.label)}</summary><div class="navpanel">${m.pages.map(link).join('')}</div></details>`
+    ).join('');
+  // The tags only appear beside a price, so only pages with prices explain them.
+  const legend = ['costs.html', 'flights.html'].includes(current)
+    ? `\n  <p>Figures marked <span class="tag quoted">quoted</span> were live prices from the operator's own site. <span class="tag estimate">estimate</span> is a real market price for a comparable thing, never quoted for us.</p>`
+    : '';
 
   return `<!doctype html>
 <html lang="en">
@@ -144,11 +183,11 @@ function shell({ title, current, body }) {
 </head>
 <body>
 <nav class="topnav"><div class="navinner">${nav}</div></nav>
+<script>${NAV_JS}</script>
 <div class="wrap">
 ${body}
 <footer>
-  <p>Built from <code>data/</code> in <a href="https://github.com/ryankolean/happy-birthday-krysta">ryankolean/happy-birthday-krysta</a>. Lodging and flights last verified ${esc(iso(trip.verified))}. Casa KM is booked and partly paid, and all three of Ryan and Krysta's flights are ticketed. Everything else is still open.</p>
-  <p>Figures marked <span class="tag quoted">quoted</span> are live prices from the operator's own site. <span class="tag estimate">estimate</span> is a real market price for a comparable thing, never quoted for us. <span class="tag open">open</span> means undecided and the number is a placeholder.</p>
+  <p>Built from <code>data/</code> in <a href="https://github.com/ryankolean/happy-birthday-krysta">ryankolean/happy-birthday-krysta</a>. Last updated ${esc(iso(trip.verified))}. Both stays and the van are booked.</p>${legend}
 </footer>
 </div>
 </body>
@@ -216,25 +255,25 @@ body {
 img { max-width: 100%; }
 [hidden] { display: none !important; }
 
-/* nav */
+/* nav. The scrolling lives on .navlinks and not on the bar, because a bar
+   that clips its overflow would also clip the two dropdowns. */
 .topnav {
   position: sticky;
   top: env(safe-area-inset-top, 0px);
-  z-index: 10;
+  z-index: 1100; /* above Leaflet's own controls, which go to 1000 */
   background: var(--paper);
   border-bottom: 1px solid var(--rule-firm);
-  overflow-x: auto;
-  -webkit-overflow-scrolling: touch;
 }
 .navinner {
   display: flex;
-  gap: 2px;
   max-width: 960px;
   margin: 0 auto;
   padding: 0 20px;
   white-space: nowrap;
 }
-.topnav a {
+.navlinks { display: flex; gap: 2px; flex: 1 1 auto; min-width: 0; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+.navlinks::-webkit-scrollbar { display: none; }
+.navlinks a, .navmenu summary {
   flex: none;
   padding: 13px 12px;
   font-size: 12.5px;
@@ -244,8 +283,53 @@ img { max-width: 100%; }
   text-decoration: none;
   border-bottom: 2px solid transparent;
 }
-.topnav a:hover { color: var(--ink); }
-.topnav a[aria-current="page"] { color: var(--teal); border-bottom-color: var(--teal); }
+.navlinks a:hover, .navmenu summary:hover { color: var(--ink); }
+.navlinks a[aria-current="page"], .navmenu.here summary { color: var(--teal); border-bottom-color: var(--teal); }
+.navmenu { position: relative; flex: none; border-left: 1px solid var(--rule); }
+.navmenu summary { cursor: pointer; list-style: none; color: var(--ink); }
+.navmenu summary::-webkit-details-marker { display: none; }
+.navmenu summary::after {
+  content: ""; display: inline-block; width: 5px; height: 5px; margin: 0 1px 3px 8px;
+  border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(45deg);
+}
+.navmenu[open] summary::after { transform: rotate(225deg); margin-bottom: 0; }
+.navpanel {
+  position: absolute; right: 0; top: 100%; min-width: 190px; padding: 6px 0;
+  background: var(--raise); border: 1px solid var(--rule-firm); box-shadow: 0 8px 24px rgba(0, 0, 0, 0.14);
+}
+.navpanel a { display: block; padding: 11px 16px; font-size: 14px; color: var(--ink); text-decoration: none; }
+.navpanel a:hover { background: var(--teal-soft); }
+.navpanel a[aria-current="page"] { color: var(--teal); font-weight: 600; }
+summary:focus-visible { outline: 2px solid var(--marigold); outline-offset: -2px; }
+.wrap [id] { scroll-margin-top: 64px; }
+
+/* cards */
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr)); gap: 20px; margin-block: 18px 8px; }
+.card { background: var(--raise); border: 1px solid var(--rule-firm); padding: 20px; min-width: 0; }
+.card.cdmx { border-top: 3px solid var(--teal); }
+.card.riviera { border-top: 3px solid var(--sea); }
+.card h3 { font-family: var(--f-display); font-weight: 400; font-size: 1.5rem; line-height: 1.15; letter-spacing: 0; text-transform: none; margin: 0; }
+.cardhead { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.cardsub { font-size: 14px; color: var(--muted); margin: 6px 0 14px; }
+.card p:last-child { margin-bottom: 0; }
+.cardmore { font-size: 14px; }
+.card dl { margin: 0 0 14px; font-size: 14px; }
+.card dl div { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 12px; padding: 8px 0; border-top: 1px solid var(--rule); }
+.card dt { color: var(--muted); }
+.card dd { margin: 0; color: var(--ink); overflow-wrap: anywhere; }
+.hl { list-style: none; margin: 0 0 16px; padding: 0; font-size: 14.5px; }
+.hl li { padding: 9px 0; border-top: 1px solid var(--rule); }
+.hl .t { display: block; font-family: var(--f-mono); font-size: 11px; color: var(--muted); }
+
+/* folds */
+.fold { border-top: 1px solid var(--rule-firm); }
+.fold > summary { cursor: pointer; padding: 13px 0; font-weight: 500; color: var(--ink); }
+.fold + :not(.fold) { border-top: 1px solid var(--rule-firm); padding-top: 16px; margin-top: 0; }
+.fold .fdate { font-family: var(--f-mono); font-size: 12px; color: var(--teal); margin: 0 8px 0 4px; }
+.flist { list-style: none; margin: 0 0 14px; padding: 0 0 0 18px; font-size: 14.5px; }
+.flist li { padding: 7px 0; }
+.flist strong { color: var(--ink); }
+.flist small { display: block; color: var(--muted); }
 
 .wrap {
   max-width: 960px;
@@ -277,21 +361,6 @@ h1 em { font-style: italic; color: var(--marigold); }
   text-transform: uppercase; color: var(--muted); margin-bottom: 2px;
 }
 
-/* number tiles */
-.totals {
-  display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-  gap: 1px; background: var(--rule-firm);
-  border: 1px solid var(--rule-firm); margin-block: 32px 12px;
-}
-.tot { background: var(--raise); padding: 22px 20px 20px; }
-.tot.lead { background: var(--teal-soft); }
-.tot .k { font-size: 10px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 10px; }
-.tot .v {
-  font-family: var(--f-mono); font-size: 1.8rem; font-weight: 500;
-  font-variant-numeric: tabular-nums; letter-spacing: -0.02em;
-  color: var(--ink); line-height: 1;
-}
-.tot .n { font-size: 12.5px; color: var(--muted); margin-top: 9px; line-height: 1.45; }
 .caveat { font-size: 13px; color: var(--muted); margin: 0 0 8px; }
 
 /* sections */
@@ -302,6 +371,7 @@ h2 {
   text-wrap: balance; margin: 54px 0 6px; padding-top: 22px;
   border-top: 1px solid var(--rule-firm);
 }
+.masthead + h2 { margin-top: 10px; border-top: none; }
 h2:first-child { margin-top: 0; border-top: none; padding-top: 0; }
 h2 .num { font-family: var(--f-mono); font-size: 11px; font-weight: 500; letter-spacing: 0.1em; color: var(--teal); display: block; margin-bottom: 10px; }
 h3 { font-family: var(--f-body); font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink); margin: 32px 0 12px; }
@@ -350,13 +420,14 @@ ul.artists a { font-family: var(--f-mono); font-size: 0.92em; }
   gap: 1px; background: var(--rule-firm);
   border: 1px solid var(--rule-firm); margin-block: 18px 12px;
 }
-.day { background: var(--raise); padding: 13px 13px 15px; border-top: 3px solid var(--rule-firm); min-height: 108px; }
+.day { display: block; color: inherit; text-decoration: none; background: var(--raise); padding: 13px 13px 15px; border-top: 3px solid var(--rule-firm); min-height: 108px; }
 .day.cdmx { border-top-color: var(--teal); }
 .day.riviera { border-top-color: var(--sea); }
 .day.birthday { border-top-color: var(--marigold); background: var(--marigold-soft); }
 .day .dnum { font-family: var(--f-mono); font-size: 11px; font-weight: 500; color: var(--muted); letter-spacing: 0.04em; margin-bottom: 7px; }
 .day .dwhat { font-size: 13px; line-height: 1.4; color: var(--ink); font-weight: 500; }
 .day .dsub { font-size: 11.5px; line-height: 1.4; color: var(--muted); margin-top: 5px; }
+a.day:hover .dwhat { text-decoration: underline; }
 .day.birthday .dwhat { color: var(--marigold); font-weight: 600; }
 .legend { display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: 12px; color: var(--muted); margin-bottom: 10px; }
 .legend span { display: flex; align-items: center; gap: 7px; }
@@ -730,142 +801,150 @@ const CSS_HASH = createHash('sha256').update(CSS).digest('hex').slice(0, 8);
 
 // ---------- index ----------
 
-function tile(k, v, n, lead) {
-  return `<div class="tot${lead ? ' lead' : ''}"><div class="k">${esc(k)}</div><div class="v">${esc(v)}</div><div class="n">${esc(n)}</div></div>`;
+const telHref = (n) => 'tel:' + String(n).replace(/[^+\d]/g, '');
+const telLink = (n) => `<a href="${esc(telHref(n))}">${esc(n)}</a>`;
+
+// The two stays as cards. Everything on them comes from data/lodging.yml, and
+// the full rooms and rules live on stays.html.
+function stayCard({ name, sub, url, linkText, rows, more }) {
+  return `<div class="card">
+  <div class="cardhead"><h3>${esc(name)}</h3><span class="tag ok">booked</span></div>
+  <p class="cardsub">${esc(sub)}</p>
+  <p><a class="bigline" href="${esc(url)}">${esc(linkText)}</a></p>
+  <dl>${rows.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${v}</dd></div>`).join('')}</dl>
+  <p class="cardmore"><a href="${esc(more)}">Rooms and details</a></p>
+</div>`;
+}
+
+// Who is on which plane on one date, soonest first. Groups on the same flight
+// collapse into one line, because that is the question being asked.
+function flightsOn(date) {
+  const by = new Map();
+  for (const g of flightTracker.bookings || []) {
+    for (const s of g.segments || []) {
+      if (iso(s.date) !== date) continue;
+      const key = s.flight || `${g.group}-${s.from}-${s.to}`;
+      if (!by.has(key)) by.set(key, { ...s, who: [] });
+      by.get(key).who.push(g.label);
+    }
+  }
+  return [...by.values()].sort((a, b) =>
+    // By landing time, because that is the order people turn up in. Only a leg
+    // whose landing time nobody passed on falls back to its departure.
+    String(a.arrive_local || a.depart_local).localeCompare(String(b.arrive_local || b.depart_local))
+  );
+}
+
+const joinNames = (list) => {
+  const names = list.flatMap((l) => l.split(' and '));
+  return names.length < 2 ? names.join('') : `${names.slice(0, -1).join(', ')} and ${names.at(-1)}`;
+};
+
+function flightFold(date, title) {
+  const rows = flightsOn(date).map((s) => {
+    const times = [s.depart_local && `leaves ${s.depart_local}`, s.arrive_local && `lands ${s.arrive_local}`]
+      .filter(Boolean)
+      .join(', ');
+    return `<li><strong>${esc(s.flight || 'Own flight')}</strong> ${esc(s.from)} to ${esc(s.to)}, ${esc(times)}<small>${esc(joinNames(s.who))}</small></li>`;
+  });
+  return `<details class="fold"><summary><span class="fdate">${esc(shortDate(date))}</span> ${esc(title)}</summary><ul class="flist">${rows.join('')}</ul></details>`;
 }
 
 function buildIndex() {
   const cdmxLeg = trip.legs.find((l) => l.id === 'cdmx');
   const rivLeg = trip.legs.find((l) => l.id === 'riviera');
+  const jade = lodging.properties.find((p) => p.id === 'jade');
+  const casakm = lodging.cdmx_front_runner;
+  const van = flightTracker.transfer;
 
   let b = `<header class="masthead">
-  <p class="eyebrow">Group briefing / updated ${esc(iso(trip.verified))}</p>
+  <p class="eyebrow">Mexico City, then Puerto Morelos</p>
   <h1>Eleven days in Mexico for <em>Krysta's 35th</em></h1>
   <div class="dateline">
     <div><b>Dates</b>${esc(shortDate(trip.start))} to ${esc(shortDate(trip.end))} 2027</div>
     <div><b>Mexico City</b>${cdmxLeg.travelers} people, ${cdmxLeg.nights} nights</div>
-    <div><b>Riviera Maya</b>${rivLeg.travelers} people, ${rivLeg.nights} nights</div>
+    <div><b>Puerto Morelos</b>${rivLeg.travelers} people, ${rivLeg.nights} nights</div>
     <div><b>The birthday</b>${esc(longDate(trip.birthday))}</div>
   </div>
-</header>
+</header>`;
 
-<div class="totals">
-${tile('You owe Ryan, both legs', usd(budget.per_person.both_legs), 'Shared bookings only, for the 6 doing both legs.', true)}
-${tile('Mexico City', usd(budget.cdmx.per_person), 'Your share of the house, Pujol and lucha libre.')}
-${tile('Riviera Maya', usd(budget.riviera.per_person), 'Your share of four all-inclusive rooms. Not booked yet.')}
-${tile('Flights', 'Your own', 'Everybody books and pays for their own. No fare is in any figure here.')}
-</div>
-<p class="caveat">All figures are per person, and they are what you owe Ryan rather than what the trip costs you. Excludes ${esc(budget.excludes.join(', '))}. Peso figures converted at ${esc(trip.exchange_rate.range)} MXN/USD.</p>
-
-<div class="note warn">
-  <div class="nh">Read this if you are flying home from Mexico City</div>
-  <p>${nt(budget.flag_for_solo_b)}</p>
-</div>`;
-
-  // calendar
+  // the eleven days
   b += `<h2 id="calendar"><span class="num">01</span>The eleven days at a glance</h2>
 <div class="legend">
   <span><i style="background:var(--teal)"></i>Mexico City</span>
-  <span><i style="background:var(--sea)"></i>Riviera Maya</span>
+  <span><i style="background:var(--sea)"></i>Puerto Morelos</span>
   <span><i style="background:var(--marigold)"></i>The birthday</span>
   <span><i style="background:var(--rule-firm)"></i>Travel day</span>
 </div>
 <div class="cal">`;
   for (const d of itinerary.days) {
     const cls = d.kind === 'birthday' ? 'birthday' : d.kind === 'travel' ? '' : d.leg;
-    b += `<div class="day ${cls}"><div class="dnum">${esc(shortDate(d.date))}</div><div class="dwhat">${esc(d.title)}</div>${d.summary ? `<div class="dsub">${esc(d.summary)}</div>` : ''}</div>`;
+    b += `<a class="day ${cls}" href="itinerary.html#${esc(iso(d.date))}"><div class="dnum">${esc(shortDate(d.date))}</div><div class="dwhat">${esc(d.title)}</div>${d.summary ? `<div class="dsub">${esc(d.summary)}</div>` : ''}</a>`;
+  }
+  b += `</div>
+<p class="caveat">Tap a day for the times.</p>`;
+
+  // the two places
+  b += `<h2 id="places"><span class="num">02</span>Where we are going</h2>
+<div class="cards">`;
+  for (const [leg, name, mapLabel] of [
+    [cdmxLeg, 'Mexico City', 'Mexico City map'],
+    [rivLeg, 'Puerto Morelos', 'Puerto Morelos map'],
+  ]) {
+    b += `<div class="card ${esc(leg.id)}">
+  <h3>${esc(name)}</h3>
+  <p class="cardsub">${esc(shortDate(leg.arrive))} to ${esc(shortDate(leg.depart))}. ${esc(leg.why)}.</p>
+  <ul class="hl">${leg.highlights
+    .map(
+      (h) =>
+        `<li><span class="t">${esc(h.when)}</span><a href="${esc(h.href)}">${esc(h.what)}</a>${h.booked ? ' <span class="tag ok">booked</span>' : ''}</li>`
+    )
+    .join('')}</ul>
+  <p><a class="bigline" href="${esc(leg.map)}">Open the ${esc(mapLabel)}</a></p>
+</div>`;
   }
   b += `</div>`;
 
-  // lodging
-  b += `<h2 id="lodging"><span class="num">02</span>Where we are staying</h2>
-<p class="lede">Mexico City is booked. Dreams Jade is priced live and not booked.</p>`;
-
-  const jade = lodging.properties.find((p) => p.id === 'jade');
-  const casakm = lodging.cdmx_front_runner;
-  const jadeRec = jade.combinations.find((c) => c.recommended);
-
-  b += `<div class="scroller"><table>
-<caption>Lodging is booked whole and split evenly. Both columns shown so the arithmetic is visible.</caption>
-<thead><tr><th>Property</th><th>Dates</th><th>Found</th><th class="n">Whole place</th><th class="n">Each</th></tr></thead><tbody>
-<tr class="pick"><td><strong>${esc(casakm.name)}</strong><br><small>${esc(casakm.neighborhood)}, ${casakm.bedrooms}BR, ${casakm.baths} baths, private rooftop</small></td>
-<td>${esc(shortDate(casakm.checkin))} to ${esc(shortDate(casakm.checkout))}<br><small>${casakm.guests} guests</small></td>
-<td><span class="tag ok">booked</span><br><small>${esc(iso(casakm.booked))}</small></td>
-<td class="n"><small>${usd(casakm.total_usd)}</small></td>
-<td class="n"><strong>${usd(casakm.per_person_usd)}</strong></td></tr>
-<tr><td><strong>${esc(jadeRec.label)}</strong><br><small>${esc(jade.name)}, ${jade.adults} adults as ${esc(jade.group_shape)}</small></td>
-<td>${esc(shortDate(jade.checkin))} to ${esc(shortDate(jade.checkout))}<br><small>${jade.nights} nights</small></td>
-<td><span class="tag estimate">not booked</span><br><small>quoted ${esc(iso(jade.repriced))}</small></td>
-<td class="n"><small>${usd(jadeRec.direct_usd ?? jadeRec.flexible_usd)}</small></td>
-<td class="n"><strong>${usd(jadeRec.direct_per_person_usd ?? jadeRec.flexible_per_person_usd)}</strong></td></tr>
-</tbody></table></div>`;
-
-  b += `<p class="lede" style="margin-top:14px">Everywhere we might eat, drink or go is plotted on <a href="map.html">the map</a>, colour coded and with the walk from the house.</p>
-
-<h3>Beds at ${esc(casakm.name)}, so nobody is surprised</h3>
-<p>${casakm.bedrooms} bedrooms and ${casakm.baths} bathrooms: ${esc(casakm.bed_config.map((x) => x.bed).join(', ').toLowerCase())}, and every bedroom has its own full bathroom. ${nt(casakm.room_plan)} Checkout is ${esc(casakm.checkout_time)} and the rooftop is private.</p>
-<p><a href="${esc(casakm.url)}">View ${esc(casakm.name)}</a> &middot; <a href="${esc(jade.url)}">View Dreams Jade</a> &middot; <a href="stays.html">Full booking details</a></p>
-
-<div class="note warn">
-  <div class="nh">Two things worth knowing</div>
-  <p><strong>The beach build is settled: four Ocean View Kings.</strong> ${nt(jade.layout_problem)}</p>
-  <p><strong>Mexico City is committed.</strong> ${esc(casakm.cancellation.actual)}. ${nt(casakm.cancellation.warning)}</p>
+  // stays
+  b += `<h2 id="lodging"><span class="num">03</span>Where we are staying</h2>
+<div class="cards">
+${stayCard({
+  name: casakm.name,
+  sub: `${casakm.neighborhood}, Mexico City. ${casakm.bedrooms} bedrooms and a private rooftop.`,
+  url: casakm.url,
+  linkText: 'Open the Airbnb listing',
+  more: 'stays.html#casa-km',
+  rows: [
+    ['Check in', `${esc(shortDate(casakm.checkin))}, from ${esc(casakm.checkin_time)}`],
+    ['Check out', `${esc(shortDate(casakm.checkout))}, by ${esc(casakm.checkout_time)}`],
+    ['Getting in', esc(casakm.entry)],
+    ['Contact', esc(casakm.contact)],
+    ['Good to know', casakm.good_to_know.map(esc).join('<br>')],
+  ],
+})}
+${stayCard({
+  name: jade.name,
+  sub: 'Puerto Morelos. All-inclusive, four Ocean View Junior Suites with King beds.',
+  url: jade.url,
+  linkText: 'Open the resort site',
+  more: 'stays.html#jade',
+  rows: [
+    ['Check in', `${esc(shortDate(jade.checkin))}, from ${esc(jade.checkin_time)}`],
+    ['Check out', `${esc(shortDate(jade.checkout))}, by ${esc(jade.checkout_time)}`],
+    ['Resort', telLink(jade.contact.resort_direct)],
+    ['Hyatt, from the US', telLink(jade.contact.hyatt_inclusive_us)],
+    ['Address', esc(jade.contact.address)],
+  ],
+})}
 </div>`;
 
   // flights
-  b += `<h2 id="flights"><span class="num">03</span>Flights</h2>
-<p class="lede"><strong>Everybody books and pays for their own flights.</strong> No fare is in any total on this site. The fares below were priced ${esc(iso(flights.priced))} and are a reference point, not a bill.</p>
-
-<div class="note">
-  <div class="nh">Be on the same Mexico City to Cancun flight</div>
-  <p>${nt(budget.flights.mex_cun_callout)}</p>
-</div>
-
-<div class="note">
-  <div class="nh">Krysta and Ryan are booked on all three legs</div>
-  <p>${nt(budget.flights.krysta_and_ryan)}</p>
-</div>
-
-<div class="scroller"><table>
-<caption>Reference fares, per person, one way. Not in any total.</caption>
-<thead><tr><th>Date</th><th>Route</th><th>Flight</th><th>Times</th><th class="n">Per person</th></tr></thead><tbody>`;
-  for (const f of flights.flights) {
-    const pick = f.id === 'to_beach' ? ' class="pick"' : '';
-    b += `<tr${pick}><td>${esc(shortDate(f.date))}</td><td>${esc(f.route)}<br><small>${esc(f.who)}</small></td><td>${f.number ? `<strong>${esc(f.number)}</strong>` : esc(f.carrier)}</td><td>${esc(f.depart)} to ${esc(f.arrive)}</td><td class="n">${usd(f.price_usd)}</td></tr>`;
-  }
-  b += `</tbody></table></div>
-<p>${nt(flights.afternoon_departure_problem)}</p>
-<div class="note">
-  <div class="nh">The one real risk on the outbound</div>
-  <p>${nt(flights.flights[0].risk)}</p>
-</div>`;
-
-  // costs summary
-  b += `<h2 id="costs"><span class="num">04</span>What it costs you</h2>
-<p class="lede">Two blocks, and they are what you owe Ryan rather than what the week costs you. Flights are yours. Full line by line breakdown on the <a href="costs.html">costs page</a>.</p>
-<div class="scroller"><table>
-<thead><tr><th>Block</th><th class="n">Doing both legs</th><th class="n">City only<br><small>own room</small></th></tr></thead><tbody>
-<tr><td>Mexico City</td><td class="n">${usd(budget.cdmx.per_person)}</td><td class="n">${usd(budget.cdmx.per_person_own_lodging)}</td></tr>
-<tr><td>Riviera Maya</td><td class="n">${usd(budget.riviera.per_person)}</td><td class="n">n/a</td></tr>
-<tr class="sum"><td>What you owe Ryan</td><td class="n">${usd(budget.per_person.both_legs)}</td><td class="n">${usd(budget.per_person.city_only)}</td></tr>
-<tr><td>Flights</td><td class="n">Your own</td><td class="n">Your own</td></tr>
-<tr><td>Drinks and tip at Pujol<br><small>Estimated, but owed to Ryan</small></td><td class="n">${usd(budget.cdmx.owed_estimates_per_person)}</td><td class="n">${usd(budget.cdmx.owed_estimates_per_person)}</td></tr>
-<tr><td>Food and transport on the ground<br><small>Estimated, your own money</small></td><td class="n">${usd(budget.cdmx.estimates_per_person + budget.riviera.estimates_per_person)}</td><td class="n">${usd(budget.cdmx.estimates_per_person)}</td></tr>
-</tbody></table></div>
-
-<div class="note warn">
-  <div class="nh">Estimates are never added to a total</div>
-  <p>${nt(budget.estimates_note)}</p>
-</div>`;
-
-  // what needs doing
-  b += `<h2 id="todo"><span class="num">05</span>What still has to happen</h2>
-<p class="lede">The first five are this week, and the first two because waiting makes them worse rather than just more expensive. Everything else is on the <a href="tasks.html">to do page</a>.</p>
-<ol class="tasks">`;
-  for (const t of tasks.this_week) {
-    b += `<li><span class="tt">${esc(t.title)}</span><span class="tw">${nt(t.why_now)}</span></li>`;
-  }
-  b += `</ol>`;
+  b += `<h2 id="flights"><span class="num">04</span>Flights</h2>
+<p class="lede">All six of us going on to the beach are booked. Tap a date for who is on what. Times are local to each airport.</p>
+${flightFold('2026-12-29', 'Into Mexico City')}
+${flightFold('2027-01-03', 'Mexico City to Cancun, six of us together')}
+${flightFold('2027-01-08', 'Home from Cancun')}
+<p>The van is booked both ways: it meets us at ${esc(van.arrive.where)} on ${esc(shortDate(van.arrive.date))}, and leaves the resort at ${esc(van.depart.time)} on ${esc(shortDate(van.depart.date))}. <a href="flights.html">Everything about the flights and the van</a>.</p>`;
 
   return shell({ title: "Krysta's 35th in Mexico", current: 'index.html', body: b });
 }
@@ -887,7 +966,7 @@ function buildItinerary() {
 
   for (const d of itinerary.days) {
     const cls = d.kind === 'birthday' ? ' birthday' : '';
-    b += `<div class="block${cls}">
+    b += `<div class="block${cls}" id="${esc(iso(d.date))}">
   <div class="bhead"><span class="bdate">${esc(shortDate(d.date))}</span><span class="btitle">${esc(d.title)}</span></div>`;
     if (d.summary) b += `<p class="bsum">${esc(d.summary)}</p>`;
     if (d.events) {
@@ -1005,7 +1084,7 @@ function buildCosts() {
 <tr><td>Cancun to Detroit, 8 January</td><td class="n">${usd(f.reference_fares_usd.cun_dtw_8_jan)}</td></tr>
 <tr><td>Mexico City to Detroit, 3 January, nonstop</td><td class="n">${usd(f.reference_fares_usd.mex_dtw_3_jan_nonstop)}</td></tr>
 </tbody></table></div>
-<p>Flight numbers, times and the alternatives considered are in <a href="index.html#flights">the flights table on the front page</a>.</p>
+<p>Flight numbers, times and the alternatives considered are in <a href="flights.html">the flights page</a>.</p>
 
 <h2>Mexico City</h2>
 <p class="lede">${nt(budget.cdmx.lodging_note)}</p>
@@ -1033,7 +1112,7 @@ ${estTable('Your own money, not money owed to Ryan. Shown so the week does not s
 </div>
 
 <h2>Riviera Maya</h2>
-<p class="lede">${esc(jade.name)}, ${r.travelers} people as ${esc(r.group_shape)}. All-inclusive. Four Ocean View Junior Suites with King beds, quoted direct by the resort on ${esc(iso(jade.repriced))}. The build is decided, nothing is booked.</p>
+<p class="lede">${esc(jade.name)}, ${r.travelers} people as ${esc(r.group_shape)}. All-inclusive. Four Ocean View Junior Suites with King beds, quoted direct by the resort on ${esc(iso(jade.repriced))}. Booked.</p>
 
 <div class="note warn">
   <div class="nh">Four rooms, four Kings, one category</div>
@@ -1109,9 +1188,9 @@ function buildTasks() {
   let b = `<header class="masthead">
   <p class="eyebrow">As of ${esc(iso(tasks.as_of))}</p>
   <h1>What still has to happen</h1>
-  <div class="dateline"><div><b>Booked so far</b>Casa KM, and 2 of 7 on the long-haul flights</div></div>
+  <div class="dateline"><div><b>Booked</b>Both stays, the van, and flights for the six on the beach leg</div></div>
 </header>`;
-  b += taskBlock('This week', tasks.this_week, false);
+  b += taskBlock('Before we fly', tasks.this_week, false);
   b += taskBlock('On a date', tasks.dated, true);
   b += taskBlock('Decisions needed', tasks.decisions_needed, false);
   b += taskBlock('Housekeeping', tasks.housekeeping, false);
@@ -1141,9 +1220,9 @@ function buildStays() {
   </div>
 </header>
 
-<p class="lede">Casa KM in Mexico City, booked ${esc(iso(casakm.booked))}. Dreams Jade in Puerto Morelos, quoted direct and not booked yet. What either one costs and when the money moves are on <a href="costs.html">the costs page</a>. This page is the two places.</p>
+<p class="lede">Casa KM in Mexico City, booked ${esc(iso(casakm.booked))}. Dreams Jade in Puerto Morelos, booked ${esc(iso(jade.booked))}.</p>
 
-<h2><span class="num">01</span>${esc(casakm.name)}<span class="tag ok">booked</span></h2>
+<h2 id="casa-km"><span class="num">01</span>${esc(casakm.name)} <span class="tag ok">booked</span></h2>
 <p class="lede">${esc(casakm.subtitle)}. ${esc(casakm.neighborhood)}, Mexico City.</p>
 
 <p><a class="bigline" href="${esc(casakm.url)}">Open the Airbnb listing</a></p>
@@ -1151,6 +1230,8 @@ function buildStays() {
 <div class="scroller"><table><tbody>
 <tr><th>Check in</th><td>${esc(longDate(casakm.checkin))}, from ${esc(casakm.checkin_time)}</td></tr>
 <tr><th>Check out</th><td>${esc(longDate(casakm.checkout))}, before ${esc(casakm.checkout_time)}</td></tr>
+<tr><th>Getting in</th><td>${esc(casakm.entry)}</td></tr>
+<tr><th>Contact</th><td>${esc(casakm.contact)}</td></tr>
 <tr><th>Nights</th><td>${casakm.nights}</td></tr>
 <tr><th>Guests</th><td>${casakm.guests} of us, and ${casakm.capacity} is the hard maximum</td></tr>
 <tr><th>Layout</th><td>${casakm.bedrooms} bedrooms, ${casakm.beds} beds, ${casakm.baths} bathrooms<br><small>${esc(casakm.baths_note)}</small></td></tr>
@@ -1198,10 +1279,10 @@ ${bullets(casakm.why_chosen)}
   ${bullets(casakm.flags)}
 </div>
 
-<h2><span class="num">02</span>${esc(jade.name)}<span class="tag estimate">not booked</span></h2>
+<h2 id="jade"><span class="num">02</span>${esc(jade.name)} <span class="tag ok">booked</span></h2>
 <p class="lede">Puerto Morelos, between Cancun and Playa del Carmen. ${jade.adults} of us, as ${esc(jade.group_shape)}. ${esc(jade.board)} Scored ${jade.review_score} on ${jade.review_count} reviews.</p>
 
-<p><a class="bigline" href="${esc(jade.url)}">Open the listing</a></p>
+<p><a class="bigline" href="${esc(jade.url)}">Open the resort site</a></p>
 
 <div class="scroller"><table><tbody>
 <tr><th>Check in</th><td>${esc(longDate(jade.checkin))}, from ${esc(jade.checkin_time)}</td></tr>
@@ -1209,7 +1290,8 @@ ${bullets(casakm.why_chosen)}
 <tr><th>Nights</th><td>${jade.nights}</td></tr>
 <tr><th>Guests</th><td>${jade.adults} adults, as ${esc(jade.group_shape)}</td></tr>
 <tr><th>Board</th><td>${esc(jade.board)}</td></tr>
-<tr><th>Reservations</th><td>Hyatt Inclusive Collection ${esc(jade.contact.hyatt_inclusive_us)}<br>Resort direct ${esc(jade.contact.resort_direct)}</td></tr>
+<tr><th>Reservations</th><td>Resort direct ${telLink(jade.contact.resort_direct)}<br>Hyatt, from the US ${telLink(jade.contact.hyatt_inclusive_us)}</td></tr>
+<tr><th>Address</th><td>${esc(jade.contact.address)}</td></tr>
 </tbody></table></div>
 
 <div class="note">
@@ -1528,8 +1610,8 @@ const tagsHtml = (p) => {
 // entries carry `region: riviera`. Distances on each map are from that
 // region's own `stay` pin.
 const MAPS = {
-  cdmx: { file: 'map.html', title: 'Where everything is', base: 'the house', openViewKm: 4, fallback: [19.4185, -99.1626] },
-  riviera: { file: 'riviera-map.html', title: 'Puerto Morelos', base: 'the resort', openViewKm: 6, fallback: [20.8478, -86.8756] },
+  cdmx: { file: 'map.html', title: 'Mexico City map', base: 'the house', openViewKm: 4, fallback: [19.4185, -99.1626] },
+  riviera: { file: 'riviera-map.html', title: 'Puerto Morelos map', base: 'the resort', openViewKm: 6, fallback: [20.8478, -86.8756] },
 };
 
 // Pin construction in the browser, shared by the map and the taco walk so a
@@ -1810,13 +1892,13 @@ ${badgeKey}
 <p class="caveat">Michelin badges come from the guide's own Mexico selection, read on 10 November 2026: every restaurant it lists in the Mexico City boroughs and in Puerto Morelos. A place here with no badge is not in the guide. The protein discs are not a sweep like that, and mark the places whose notes already say what the order is.</p>
 <div id="map" role="application" aria-label="Map of trip locations"></div>
 <p class="caveat" id="faraway"></p>
-${region === 'cdmx' ? `<p class="caveat">Map data from OpenStreetMap. ${esc(stay ? stay.name : 'The house')} is not booked yet, and Airbnb only shows an approximate area until it is, so the house pin is their published circle rather than a street address. The exact address deliberately stays out of this repo.</p>
+${region === 'cdmx' ? `<p class="caveat">Map data from OpenStreetMap. The house pin is the middle of ${esc(stay ? stay.neighborhood : 'the neighbourhood')} rather than the house, on purpose. The exact address stays off this site.</p>
 
 <div class="note warn">
   <div class="nh">What basing in ${esc(stay ? stay.neighborhood : 'this area')} costs in walking</div>
   <p><strong>${walkable} of ${others.length}</strong> places are within a 2.5 km walk and ${nearView} sit inside the opening view. From the Oasis it was 48 of 67, because that house stood inside the Roma and Condesa restaurant cluster instead of ${romaKm} km south of it.</p>
   <p>${rosettaWalk} Budget for rides in the evenings: an Uber across that gap runs roughly MX$60 to MX$90.</p>
-  <p><strong>These walks are a worst case, not the real ones.</strong> The pin is the middle of ${esc(stay ? stay.neighborhood : 'the neighbourhood')} rather than the house, on purpose, and it sits about half a kilometre further from Roma than the flat actually does. Measured from the listing's own circle, 27 of ${others.length} are inside a 2.5 km walk rather than ${walkable}. Treat the figures below as the pessimistic end until the booking is confirmed.</p>
+  <p><strong>These walks are a worst case, not the real ones.</strong> The pin is the middle of ${esc(stay ? stay.neighborhood : 'the neighbourhood')} rather than the house, on purpose, and it sits about half a kilometre further from Roma than the flat actually does. Measured from the listing's own circle, 27 of ${others.length} are inside a 2.5 km walk rather than ${walkable}. Treat the figures below as the pessimistic end.</p>
 </div>` : `<p class="caveat">Map data from OpenStreetMap. Distances are straight-line from ${esc(stay ? stay.name : 'the resort')}; most of these are a short taxi, not a walk.</p>`}
 ${unresolved.length ? `<div class="note warn"><div class="nh">Not yet on the map</div><p>${unresolved.map((p) => esc(p.name)).join(', ')}. Add a more specific address in <code>data/places.yml</code> and run <code>npm run geocode</code>.</p></div>` : ''}
 
@@ -2768,7 +2850,6 @@ function buildFlights() {
   const tz = flightTracker.timezones || {};
   const all = flightTracker.bookings || [];
   const booked = all.filter((b) => b.status === 'booked');
-  const waiting = all.filter((b) => b.status === 'pending');
   const selfRun = all.filter((b) => b.status === 'own_arrangement');
   const heads = booked.reduce((n, b) => n + (b.size || 0), 0);
   const selfHeads = selfRun.reduce((n, b) => n + (b.size || 0), 0);
@@ -2779,14 +2860,60 @@ function buildFlights() {
   <h1>Who is on which flight</h1>
   <div class="dateline">
     <div><b>Booked</b>${heads} of ${total}</div>
-    <div><b>Still to report</b>${total - heads}</div>
-    <div><b>Paid so far</b>${usd(flightTracker.pricing_rollup?.paid_so_far_usd)}</div>
+    <div><b>Together</b>AM 536, ${esc(shortDate('2027-01-03'))}</div>
   </div>
 </header>
 <p class="lede">Every time shown is the local clock at that airport. Nothing here is converted into your own time zone, because the only times that matter are the ones on the departure board in front of you.</p>`;
 
+  // the van
+  const van = flightTracker.transfer;
+  b += `<h2 id="transfer"><span class="num">01</span>The van in Cancun <span class="tag ok">booked</span></h2>
+<div class="scroller"><table><tbody>
+<tr><th>Arriving</th><td><strong>${esc(shortDate(van.arrive.date))}, ${esc(van.arrive.time)}, ${esc(van.arrive.where)}</strong><br><small>${nt(van.arrive.how)}</small></td></tr>
+<tr><th>Leaving</th><td><strong>${esc(shortDate(van.depart.date))}, ${esc(van.depart.time)}, ${esc(van.depart.where)}</strong><br><small>${nt(van.depart.how)}</small></td></tr>
+<tr><th>${esc(van.operator)}</th><td>${telLink(van.phone)}<br>From the US ${telLink(van.phone_us)}</td></tr>
+</tbody></table></div>`;
+
+  // booked
+  b += `<h2><span class="num">02</span>Who is on what</h2>`;
+  for (const g of booked) {
+    b += `<div class="scroller"><table>
+<caption>${esc(g.label)}, ${g.size} ${g.size === 1 ? 'seat' : 'seats'}</caption>
+<thead><tr><th>Flight</th><th>Date</th><th>Route</th><th>Departs</th><th>Arrives</th><th class="n">In the air</th></tr></thead><tbody>`;
+    for (const s of g.segments || []) {
+      const metal = [s.aircraft, s.operated_by && `operated by ${s.operated_by}`]
+        .filter(Boolean)
+        .join(', ');
+      // One booking can hold two cabins. Krysta and Ryan fly Comfort out and
+      // First home on the same record, so the cabin belongs on the segment
+      // rather than once at the top of the group.
+      const cabin = s.cabin ? `<br><small><strong>${esc(s.cabin)}</strong></small>` : '';
+      b += `<tr><td><strong>${esc(s.flight || 'Own flight')}</strong>${cabin}<br><small>${esc(metal)}</small></td>
+<td>${esc(shortDate(s.date))}</td>
+<td>${esc(s.from)} to ${esc(s.to)}<br><small>${s.stops === 0 ? 'nonstop' : s.stops ? esc(String(s.stops)) + ' stop' : ''}</small></td>
+<td><strong>${esc(s.depart_local || 'not given')}</strong><br><small>local in ${esc(s.from)}</small></td>
+<td><strong>${esc(s.arrive_local || 'not given')}</strong><br><small>local in ${esc(s.to)}</small></td>
+<td class="n">${esc(s.elapsed)}</td></tr>`;
+    }
+    b += `</tbody></table></div>`;
+    if (g.arrives_with_the_hosts) {
+      b += `<div class="note"><div class="nh">He lands fifteen minutes after Krysta and Ryan</div><p>${nt(g.arrives_with_the_hosts)}</p></div>`;
+    }
+    if (g.atl_connection_is_tight) {
+      b += `<div class="note warn"><div class="nh">An hour and twenty five minutes at Atlanta</div><p>${nt(g.atl_connection_is_tight)}</p></div>`;
+    }
+    b += `<details class="fold"><summary>Ticket details for ${esc(g.label)}</summary><p>${nt(g.ticket)}</p></details>`;
+  }
+
+  for (const g of selfRun) {
+    b += `<div class="note">
+  <div class="nh">${esc(g.label)} is arranging their own</div>
+  <p>${nt(g.note)}</p>
+</div>`;
+  }
+
   // the clock explainer
-  b += `<h2><span class="num">01</span>What time it actually is</h2>
+  b += `<h2><span class="num">03</span>What time it actually is</h2>
 <div class="scroller"><table>
 <caption>Local clock at each airport across this trip.</caption>
 <thead><tr><th>Airport</th><th>Zone</th><th class="n">Offset</th><th>Why</th></tr></thead><tbody>`;
@@ -2799,77 +2926,13 @@ function buildFlights() {
   <p>Across these dates Detroit and Atlanta are on EST and Cancun never leaves UTC-5, so those three read the same. Mexico City sits an hour behind them and Los Angeles sits three hours behind. That is why the outbound looks like a 3 hour 50 minute hop on the clock when it is really 4 hours 50 in the air, why the flight home from Cancun reads honestly, and why the Atlanta to Los Angeles leg reads as a two hour hop when it is five hours in the air.</p>
 </div>`;
 
-  // booked
-  b += `<h2><span class="num">02</span>Booked</h2>`;
-  for (const g of booked) {
-    // Somebody can be ticketed without telling us the fare. Everyone pays for
-    // their own seats, so that is a normal state and not a gap to fill with
-    // "TBD each".
-    const money =
-      g.paid_per_person_usd != null
-        ? `<p><strong>${esc(g.cabin)}.</strong> ${usd(g.paid_usd_total)} for ${g.size}, ${usd(g.paid_per_person_usd)} each. Booked ${esc(iso(g.booked_on))}.</p>`
-        : `<p><strong>Booked ${esc(iso(g.booked_on))}.</strong> ${nt(g.pricing?.note)}</p>`;
-    b += `<div class="note">
-  <div class="nh">${esc(g.label)}, ${g.size} ${g.size === 1 ? 'seat' : 'seats'}</div>
-  <p>${nt(g.ticket)}</p>
-  ${money}
-</div>
-<div class="scroller"><table>
-<caption>${esc(g.label)}. Times are local to each airport.</caption>
-<thead><tr><th>Flight</th><th>Date</th><th>Route</th><th>Departs</th><th>Arrives</th><th class="n">In the air</th></tr></thead><tbody>`;
-    for (const s of g.segments || []) {
-      const metal = [s.aircraft, s.operated_by && `operated by ${s.operated_by}`]
-        .filter(Boolean)
-        .join(', ');
-      // One booking can hold two cabins. Krysta and Ryan fly Comfort out and
-      // First home on the same record, so the cabin belongs on the segment
-      // rather than once at the top of the group.
-      const cabin = s.cabin ? `<br><small><strong>${esc(s.cabin)}</strong></small>` : '';
-      b += `<tr><td><strong>${esc(s.flight)}</strong>${cabin}<br><small>${esc(metal)}</small></td>
-<td>${esc(shortDate(s.date))}</td>
-<td>${esc(s.from)} to ${esc(s.to)}<br><small>${s.stops === 0 ? 'nonstop' : esc(String(s.stops)) + ' stop'}</small></td>
-<td><strong>${esc(s.depart_local)}</strong><br><small>local in ${esc(s.from)}</small></td>
-<td><strong>${esc(s.arrive_local)}</strong><br><small>local in ${esc(s.to)}</small></td>
-<td class="n">${esc(s.elapsed)}</td></tr>`;
-    }
-    b += `</tbody></table></div>`;
-    if (g.arrives_with_the_hosts) {
-      b += `<div class="note"><div class="nh">He lands fifteen minutes after Krysta and Ryan</div><p>${nt(g.arrives_with_the_hosts)}</p></div>`;
-    }
-    if (g.atl_connection_is_tight) {
-      b += `<div class="note warn"><div class="nh">An hour and twenty five minutes at Atlanta</div><p>${nt(g.atl_connection_is_tight)}</p></div>`;
-    }
-    if (g.still_to_book) {
-      b += `<div class="note"><div class="nh">Still to book</div><p>${nt(g.still_to_book)}</p></div>`;
-    }
-  }
-
-  // waiting
-  b += `<h2><span class="num">03</span>Still to report</h2>
-<p class="lede">These are the people whose flights nobody has yet. If that is you, the list further down is everything needed.</p>
-<div class="scroller"><table>
-<thead><tr><th>Who</th><th class="n">Seats</th><th>Legs they need</th><th class="n">Budget each</th><th>Status</th></tr></thead><tbody>`;
-  for (const g of waiting) {
-    const p = g.pricing || {};
-    b += `<tr><td><strong>${esc(g.label)}</strong>${g.note ? `<br><small>${nt(g.note)}</small>` : ''}</td>
-<td class="n">${g.size}</td>
-<td><small>${(g.legs_needed || []).map((l) => esc(l)).join(', ')}</small></td>
-<td class="n">${usd(p.expected_per_person_usd)}${p.warning ? '<br><small>weak number</small>' : ''}</td>
-<td><span class="tag open">${esc(g.status)}</span></td></tr>`;
-  }
-  b += `</tbody></table></div>`;
-  for (const g of selfRun) {
-    b += `<div class="note">
-  <div class="nh">${esc(g.label)} is arranging their own</div>
-  <p>${nt(g.note)}</p>
-</div>`;
-  }
+  // Kept because it explains the choices, folded because nobody needs it now.
+  b += `<details class="fold"><summary>How the flights were chosen, and the fares at the time</summary>`;
 
   // pricing
   const pr = flightTracker.pricing_reference || {};
-  const roll = flightTracker.pricing_rollup || {};
-  b += `<h2><span class="num">04</span>What a seat costs now</h2>
-<p class="lede">Nobody owes this to anybody. Everyone books and pays for their own flights, so these are reference figures to sanity check a quote against before you buy.</p>
+  b += `<h3>What a seat cost</h3>
+<p>Reference figures from November. All six are booked, so nothing here needs acting on.</p>
 <div class="scroller"><table>
 <caption>Per person, one way each, priced ${esc(iso(pr.as_of))}. <span class="tag quoted">quoted</span></caption>
 <thead><tr><th>Leg</th><th class="n">Per person</th></tr></thead><tbody>
@@ -2886,44 +2949,26 @@ function buildFlights() {
   <div class="nh">Bags</div>
   <p>${nt(pr.bags)}</p>
 </div>
-<div class="scroller"><table>
-<caption>Where the trip's air spend stands, across the ${roll.travellers_tracked} whose flights we coordinate.</caption>
-<thead><tr><th>&nbsp;</th><th class="n">USD</th></tr></thead><tbody>
-<tr><td>Paid so far</td><td class="n">${usd(roll.paid_so_far_usd)}</td></tr>
-<tr><td>Still to be spent</td><td class="n">${usd(roll.expected_remaining_usd)}</td></tr>
-<tr class="sum"><td>Expected total, air only</td><td class="n"><strong>${usd(roll.expected_trip_total_usd)}</strong></td></tr>
-</tbody></table></div>
-<p>${nt(roll.note)}</p>`;
+`;
 
   // coordination
   const co = flightTracker.coordination || {};
-  b += `<h2><span class="num">05</span>The Cancun leg, and the bag trap</h2>`;
+  b += `<h3>The Cancun leg, and the bag trap</h3>`;
   if (co.mex_cun_2027_01_03) {
     b += `<div class="note"><div class="nh">Be on the same aircraft</div><p>${nt(co.mex_cun_2027_01_03)}</p></div>`;
   }
   if (co.mex_cun_baggage) {
     b += `<div class="note"><div class="nh">Read this before you book the Cancun hop</div><p>${nt(co.mex_cun_baggage)}</p></div>`;
   }
-  const bl = flights.booking_links || {};
   const beach = (flights.flights || []).find((l) => l.id === 'to_beach') || {};
   const rej = beach.rejected_main_cabin || {};
-  const href = (u) => esc(String(u || '').trim());
   if (beach.hosts_ticketed) {
     b += `<div class="note">
   <div class="nh">Krysta and Ryan are already on this flight</div>
   <p>${nt(beach.hosts_ticketed)}</p>
 </div>`;
   }
-  b += `<div class="note">
-  <div class="nh">Book it</div>
-  <p>These open Aeromexico's own booking engine already set to this route and date, so the fares load straight away. Pick <strong>${esc(beach.number || beach.carrier)}</strong>, the <strong>${esc(beach.depart)}</strong> departure, and the <strong>AM Plus Classic</strong> fare. Delta cannot sell this route at all, so do not go looking for it there.</p>
-  <ul>
-    <li><a href="${href(bl.mex_cun_two)}">Mexico City to Cancun, 3 January, for 2</a></li>
-    <li><a href="${href(bl.mex_cun_six)}">Mexico City to Cancun, 3 January, for 6</a></li>
-  </ul>
-  <p>For a different party size, change <code>A2</code> near the end of the link to the number of adults. The fare comes back identical at 1, 2 and 6, so the count does not move the per-person price.</p>
-</div>
-<div class="scroller"><table>
+  b += `<div class="scroller"><table>
 <caption>Per person, priced on aeromexico.com ${esc(iso(beach.repriced || flights.priced))}. Every fare sold on this departure, not just the one to buy. <span class="tag quoted">quoted</span></caption>
 <thead><tr><th>Fare</th><th class="n">Each</th><th>Checked bag</th><th>Departure</th></tr></thead><tbody>
 <tr class="pick"><td><strong>AM Plus Classic</strong><br><small>the plan, bag and legroom seat included</small></td><td class="n">${usd(beach.price_usd)}</td><td>Included</td><td><strong>${esc(beach.depart)}</strong></td></tr>
@@ -2943,20 +2988,7 @@ function buildFlights() {
     b += `<div class="note"><div class="nh">Do not book the outbound as one group</div><p>${nt(co.dtw_mex_2026_12_29)}</p></div>`;
   }
 
-  // what to send
-  b += `<h2><span class="num">06</span>What to send Ryan</h2>
-<div class="note">
-  <div class="nh">For each leg you have booked</div>
-  <ul>`;
-  for (const item of flightTracker.collect_from_everyone || []) {
-    b += `<li>${nt(item)}</li>`;
-  }
-  b += `</ul>
-</div>
-<div class="note">
-  <div class="nh">Not confirmation numbers</div>
-  <p>Flight numbers and times are fine to share and fine to keep here. Record locators are not: this page is generated from a file in a git repository, and anybody holding a locator and a surname can change or cancel a booking. Keep yours to yourself.</p>
-</div>`;
+  b += `</details>`;
 
   return shell({ title: 'Who is on which flight', current: 'flights.html', body: b });
 }

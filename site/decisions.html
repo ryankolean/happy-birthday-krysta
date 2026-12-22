@@ -8,13 +8,29 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="assets/style.css?v=41db9d18">
+<link rel="stylesheet" href="assets/style.css?v=5e354aa2">
 </head>
 <body>
-<nav class="topnav"><div class="navinner"><a href="index.html">The trip</a><a href="itinerary.html">Itinerary</a><a href="flights.html">Flights</a><a href="stays.html">Accommodations</a><a href="map.html">Map</a><a href="tacos.html">Taco walk</a><a href="results.html">Taco votes</a><a href="riviera-map.html">Puerto Morelos map</a><a href="costs.html">Costs</a><a href="dining.html">Birthday</a><a href="nye.html">New Year's Eve</a><a href="decisions.html" aria-current="page">Decisions</a><a href="open-questions.html">Open questions</a><a href="tasks.html">To do</a></div></nav>
+<nav class="topnav"><div class="navinner"><div class="navlinks"><a href="index.html">The trip</a><a href="itinerary.html">Itinerary</a><a href="flights.html">Flights</a><a href="stays.html">Accommodations</a><a href="dining.html">Birthday</a><a href="nye.html">New Year's Eve</a></div><details class="navmenu"><summary>Maps</summary><div class="navpanel"><a href="map.html">Mexico City map</a><a href="riviera-map.html">Puerto Morelos map</a></div></details><details class="navmenu here"><summary>More</summary><div class="navpanel"><a href="decisions.html" aria-current="page">Decisions</a><a href="open-questions.html">Open questions</a><a href="tasks.html">To do</a><a href="costs.html">Costs</a><a href="results.html">Taco votes</a><a href="tacos.html">Taco walk</a></div></details></div></nav>
+<script>(function () {
+  var menus = [].slice.call(document.querySelectorAll('.navmenu'));
+  function close(except) { menus.forEach(function (m) { if (m !== except) m.open = false; }); }
+  menus.forEach(function (m) { m.addEventListener('toggle', function () { if (m.open) close(m); }); });
+  document.addEventListener('click', function (e) { close(e.target.closest ? e.target.closest('.navmenu') : null); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape') return;
+    menus.forEach(function (m) { if (m.open) { m.open = false; m.querySelector('summary').focus(); } });
+  });
+  var row = document.querySelector('.navlinks'), here = row.querySelector('[aria-current]');
+  if (here) row.scrollLeft = here.offsetLeft - row.offsetLeft - 20;
+})();</script>
 <div class="wrap">
 <div class="prose" style="padding-top:44px"><h1>Decision log</h1>
 <p>What was decided, and what it beat. Newest first.</p>
+<h2>The site is for the trip now, not for planning it, 22 December 2026</h2>
+<p><strong>With a week to go, the front page leads with the eleven days, then the two places, the two stays and the flights.</strong> Costs, decisions, open questions, the to do list and both taco pages move into a More menu, and the two maps share a Maps menu. It beat keeping fourteen tabs in one scrolling row, where the map a person wants on a pavement sat between two planning pages.</p>
+<p><strong>No money on the front page.</strong> The bookings are made and the costs page still has every figure for anybody who wants one.</p>
+<p><strong>What closed since the last entry.</strong> Dreams Jade was booked direct on 4 November and confirmed on 5 November. Casa KM was paid off on 14 December. The Cancun van was booked on 9 December with Amstar rather than eTransfers, in the larger vehicle and at a higher price, with pickup at 10:45 on the way home. That reverses the 3 November entry below on the operator and not on the plan, which is still one van each way.</p>
 <h2>Correction: nobody settles their own room at the Dreams Jade desk, 10 November 2026</h2>
 <p><strong>The 3 November entry below contains one wrong sentence and it is worth correcting rather than quietly editing.</strong> It reads &quot;Each couple and each single settles its own room at the desk.&quot; That is the resort&#39;s billing schedule written down as if it were this group&#39;s arrangement. It is not, and it never was.</p>
 <p><strong>The set amount is $2,346 per person and the resort&#39;s full $8,420 is inside it.</strong> That figure was built by back-checking against the four charges that actually land on Ryan&#39;s card: Casa KM at $3,836.93 over six, Dreams Jade at $8,420 over six, Pujol at $1,414 over seven and the lucha libre at $715.53 over seven. It reconciles to $6.46 of rounding across the whole trip. The working is now in <code>data/budget.yml</code> under <code>set_amount_back_check</code>, so it can be rechecked in one place instead of re-derived.</p>
@@ -366,8 +382,7 @@
 <p><strong>The current property goes the other way.</strong> Booking quotes Dreams Jade pre-tax, printing &quot;Included: City tax&quot; and &quot;Excluded: 16% VAT&quot;, so every beach figure on this site is the displayed price times 1.16. The room catalogue stores both numbers and the verification script asserts the relationship on every rate row, so the mistake cannot now be made silently in either direction.</p>
 </div>
 <footer>
-  <p>Built from <code>data/</code> in <a href="https://github.com/ryankolean/happy-birthday-krysta">ryankolean/happy-birthday-krysta</a>. Lodging and flights last verified 2026-10-02. Casa KM is booked and partly paid, and all three of Ryan and Krysta's flights are ticketed. Everything else is still open.</p>
-  <p>Figures marked <span class="tag quoted">quoted</span> are live prices from the operator's own site. <span class="tag estimate">estimate</span> is a real market price for a comparable thing, never quoted for us. <span class="tag open">open</span> means undecided and the number is a placeholder.</p>
+  <p>Built from <code>data/</code> in <a href="https://github.com/ryankolean/happy-birthday-krysta">ryankolean/happy-birthday-krysta</a>. Last updated 2026-12-22. Both stays and the van are booked.</p>
 </footer>
 </div>
 </body>

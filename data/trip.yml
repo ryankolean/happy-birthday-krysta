@@ -17,6 +17,23 @@ legs:
     lodging_travelers: 6
     base: Roma Norte
     why: New Year's Eve and the birthday both happen here
+    # Rendered on the front page. Keep each one to a line and give it a page.
+    highlights:
+      - when: Tue 29 Dec
+        what: Lucha libre, with tacos and mezcal first
+        href: itinerary.html#2026-12-29
+        booked: true
+      - when: Wed 30 Dec
+        what: Taco day through Roma Norte and Condesa
+        href: tacos.html
+      - when: Thu 31 Dec
+        what: New Year's Eve at the house
+        href: nye.html
+      - when: Sat 2 Jan
+        what: Birthday lunch at Pujol, 14:30
+        href: dining.html
+        booked: true
+    map: map.html
 
   - id: riviera
     name: Riviera Maya
@@ -26,6 +43,21 @@ legs:
     travelers: 6
     base: Puerto Morelos
     why: Beach decompression after the city
+    highlights:
+      - when: Sun 3 Jan
+        what: Land in Cancun together, van to the resort
+        href: flights.html#transfer
+        booked: true
+      - when: Every day
+        what: The beach, all-inclusive, nothing scheduled
+        href: stays.html#jade
+      - when: In the village
+        what: Seafood, the leaning lighthouse and the reef, a short taxi away
+        href: riviera-map.html
+      - when: Worth the drive
+        what: The cenotes, 30 to 40 minutes inland
+        href: riviera-map.html
+    map: riviera-map.html
 
 # Used for every USD conversion in this repo.
 exchange_rate:
@@ -59,4 +91,4 @@ taxes:
 # ones moved. Removed 27 October 2026.
 money: see data/budget.yml
 
-verified: 2026-10-02
+verified: 2026-12-22

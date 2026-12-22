@@ -8,10 +8,22 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="assets/style.css?v=41db9d18">
+<link rel="stylesheet" href="assets/style.css?v=5e354aa2">
 </head>
 <body>
-<nav class="topnav"><div class="navinner"><a href="index.html">The trip</a><a href="itinerary.html">Itinerary</a><a href="flights.html">Flights</a><a href="stays.html" aria-current="page">Accommodations</a><a href="map.html">Map</a><a href="tacos.html">Taco walk</a><a href="results.html">Taco votes</a><a href="riviera-map.html">Puerto Morelos map</a><a href="costs.html">Costs</a><a href="dining.html">Birthday</a><a href="nye.html">New Year's Eve</a><a href="decisions.html">Decisions</a><a href="open-questions.html">Open questions</a><a href="tasks.html">To do</a></div></nav>
+<nav class="topnav"><div class="navinner"><div class="navlinks"><a href="index.html">The trip</a><a href="itinerary.html">Itinerary</a><a href="flights.html">Flights</a><a href="stays.html" aria-current="page">Accommodations</a><a href="dining.html">Birthday</a><a href="nye.html">New Year's Eve</a></div><details class="navmenu"><summary>Maps</summary><div class="navpanel"><a href="map.html">Mexico City map</a><a href="riviera-map.html">Puerto Morelos map</a></div></details><details class="navmenu"><summary>More</summary><div class="navpanel"><a href="decisions.html">Decisions</a><a href="open-questions.html">Open questions</a><a href="tasks.html">To do</a><a href="costs.html">Costs</a><a href="results.html">Taco votes</a><a href="tacos.html">Taco walk</a></div></details></div></nav>
+<script>(function () {
+  var menus = [].slice.call(document.querySelectorAll('.navmenu'));
+  function close(except) { menus.forEach(function (m) { if (m !== except) m.open = false; }); }
+  menus.forEach(function (m) { m.addEventListener('toggle', function () { if (m.open) close(m); }); });
+  document.addEventListener('click', function (e) { close(e.target.closest ? e.target.closest('.navmenu') : null); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape') return;
+    menus.forEach(function (m) { if (m.open) { m.open = false; m.querySelector('summary').focus(); } });
+  });
+  var row = document.querySelector('.navlinks'), here = row.querySelector('[aria-current]');
+  if (here) row.scrollLeft = here.offsetLeft - row.offsetLeft - 20;
+})();</script>
 <div class="wrap">
 <header class="masthead">
   <p class="eyebrow">Two places, and only two</p>
@@ -22,9 +34,9 @@
   </div>
 </header>
 
-<p class="lede">Casa KM in Mexico City, booked 2026-10-18. Dreams Jade in Puerto Morelos, quoted direct and not booked yet. What either one costs and when the money moves are on <a href="costs.html">the costs page</a>. This page is the two places.</p>
+<p class="lede">Casa KM in Mexico City, booked 2026-10-18. Dreams Jade in Puerto Morelos, booked 2026-11-04.</p>
 
-<h2><span class="num">01</span>Casa KM<span class="tag ok">booked</span></h2>
+<h2 id="casa-km"><span class="num">01</span>Casa KM <span class="tag ok">booked</span></h2>
 <p class="lede">4BR Penthouse with Private Rooftop. Del Valle Norte, Mexico City.</p>
 
 <p><a class="bigline" href="https://www.airbnb.com/rooms/881238784886784781">Open the Airbnb listing</a></p>
@@ -32,6 +44,8 @@
 <div class="scroller"><table><tbody>
 <tr><th>Check in</th><td>Tuesday 29 Dec 2026, from 16:00</td></tr>
 <tr><th>Check out</th><td>Sunday 3 Jan 2027, before 11:00</td></tr>
+<tr><th>Getting in</th><td>Self check-in with a smart lock. Ryan has the address and the code.</td></tr>
+<tr><th>Contact</th><td>Through the Airbnb message thread, which Ryan holds.</td></tr>
 <tr><th>Nights</th><td>5</td></tr>
 <tr><th>Guests</th><td>6 of us, and 7 is the hard maximum</td></tr>
 <tr><th>Layout</th><td>4 bedrooms, 4 beds, 4.5 bathrooms<br><small>Every bedroom has its own full bathroom, plus a guest half bath.</small></td></tr>
@@ -79,10 +93,10 @@
   <ul><li>Quiet hours run 22:00 to 08:00. This was not in the listing's rules summary and surfaced only on the confirmation. The New Year's Eve plan puts midnight on the rooftop, which sits squarely inside that window, so that plan needs either rethinking or an explicit agreement with the host. See the New Year's Eve page.</li><li>Exterior security cameras on the property, so treat the outside as recorded</li><li>Seven guests maximum, which leaves one spare place</li><li>Three levels joined by interior stairs, and the elevator only reaches the middle one</li><li>No air conditioning and no central heating, just portable fans and extra blankets. January nights run about 45F.</li><li>Del Valle Norte reads as far out but is not; Pujol is 4.7 km and most of the week is walkable</li></ul>
 </div>
 
-<h2><span class="num">02</span>Dreams Jade Resort &amp; Spa<span class="tag estimate">not booked</span></h2>
+<h2 id="jade"><span class="num">02</span>Dreams Jade Resort &amp; Spa <span class="tag ok">booked</span></h2>
 <p class="lede">Puerto Morelos, between Cancun and Playa del Carmen. 6 of us, as 2 couples and 2 singles. All-inclusive. Meals, drinks and gratuities are in the room rate. Scored 8 on 153 reviews.</p>
 
-<p><a class="bigline" href="https://www.booking.com/hotel/mx/now-jade-riviera-cancun.html">Open the listing</a></p>
+<p><a class="bigline" href="https://www.hyatt.com/dreams/en-US/drjrc-dreams-jade-riviera-cancun">Open the resort site</a></p>
 
 <div class="scroller"><table><tbody>
 <tr><th>Check in</th><td>Sunday 3 Jan 2027, from 15:00</td></tr>
@@ -90,7 +104,8 @@
 <tr><th>Nights</th><td>5</td></tr>
 <tr><th>Guests</th><td>6 adults, as 2 couples and 2 singles</td></tr>
 <tr><th>Board</th><td>All-inclusive. Meals, drinks and gratuities are in the room rate.</td></tr>
-<tr><th>Reservations</th><td>Hyatt Inclusive Collection +1 800 597 4761<br>Resort direct +52 998 872 8888</td></tr>
+<tr><th>Reservations</th><td>Resort direct <a href="tel:+529988728888">+52 998 872 8888</a><br>Hyatt, from the US <a href="tel:+18005974761">+1 800 597 4761</a></td></tr>
+<tr><th>Address</th><td>El Cid Mza 20, Lote 1-1, Unidad 26, Puerto Morelos, Quintana Roo 77580</td></tr>
 </tbody></table></div>
 
 <div class="note">
@@ -100,7 +115,7 @@
 
 <div class="note">
   <div class="nh">Four rooms, four Kings, one category</div>
-  <p>DECIDED 2 November 2026. Four rooms, every one of them a Junior Suite with Ocean View, every one with a King bed. Two rooms for the two couples and one each for the two single travellers. All four booked in the same category and requested adjacent. No mixed categories, and that is now the resort's rule rather than a preference: they confirmed on 2 November that all four rooms must be in one category for the front desk to even attempt to place the group together. Any cheaper build buys a group scattered across the property. Quoted direct. Nothing is booked yet, and what the four rooms cost is on the costs page rather than here.</p>
+  <p>DECIDED 2 November 2026. Four rooms, every one of them a Junior Suite with Ocean View, every one with a King bed. Two rooms for the two couples and one each for the two single travellers. All four booked in the same category and requested adjacent. No mixed categories, and that is now the resort's rule rather than a preference: they confirmed on 2 November that all four rooms must be in one category for the front desk to even attempt to place the group together. Any cheaper build buys a group scattered across the property. Booked direct. The resort confirmed all four reservations in writing on 5 November, with the King beds, the adjacent rooms and the birthday noted on them as requests.</p>
 </div>
 
 <h3>Why 3 January and not earlier</h3>
@@ -111,8 +126,7 @@
   <p>Both legs sit inside the one set amount everybody pays Ryan, and his card answers every hotel and resort bill on this trip. The derivation, the figure and the dates are on <a href="costs.html">the costs page</a>; the booking deadlines are on <a href="tasks.html">the to do list</a>.</p>
 </div>
 <footer>
-  <p>Built from <code>data/</code> in <a href="https://github.com/ryankolean/happy-birthday-krysta">ryankolean/happy-birthday-krysta</a>. Lodging and flights last verified 2026-10-02. Casa KM is booked and partly paid, and all three of Ryan and Krysta's flights are ticketed. Everything else is still open.</p>
-  <p>Figures marked <span class="tag quoted">quoted</span> are live prices from the operator's own site. <span class="tag estimate">estimate</span> is a real market price for a comparable thing, never quoted for us. <span class="tag open">open</span> means undecided and the number is a placeholder.</p>
+  <p>Built from <code>data/</code> in <a href="https://github.com/ryankolean/happy-birthday-krysta">ryankolean/happy-birthday-krysta</a>. Last updated 2026-12-22. Both stays and the van are booked.</p>
 </footer>
 </div>
 </body>

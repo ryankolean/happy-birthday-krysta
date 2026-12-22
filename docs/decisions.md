@@ -2,6 +2,14 @@
 
 What was decided, and what it beat. Newest first.
 
+## The site is for the trip now, not for planning it, 22 December 2026
+
+**With a week to go, the front page leads with the eleven days, then the two places, the two stays and the flights.** Costs, decisions, open questions, the to do list and both taco pages move into a More menu, and the two maps share a Maps menu. It beat keeping fourteen tabs in one scrolling row, where the map a person wants on a pavement sat between two planning pages.
+
+**No money on the front page.** The bookings are made and the costs page still has every figure for anybody who wants one.
+
+**What closed since the last entry.** Dreams Jade was booked direct on 4 November and confirmed on 5 November. Casa KM was paid off on 14 December. The Cancun van was booked on 9 December with Amstar rather than eTransfers, in the larger vehicle and at a higher price, with pickup at 10:45 on the way home. That reverses the 3 November entry below on the operator and not on the plan, which is still one van each way.
+
 ## Correction: nobody settles their own room at the Dreams Jade desk, 10 November 2026
 
 **The 3 November entry below contains one wrong sentence and it is worth correcting rather than quietly editing.** It reads "Each couple and each single settles its own room at the desk." That is the resort's billing schedule written down as if it were this group's arrangement. It is not, and it never was.

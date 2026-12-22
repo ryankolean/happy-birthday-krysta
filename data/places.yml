@@ -1069,8 +1069,8 @@ places:
     lat: 20.8288961
     lon: -86.8950965
     neighborhood: Puerto Morelos
-    note: Riviera leg, 3 to 8 January 2027. Priced live, not booked. A resort, so its public address is fine on the map.
-    url: https://www.booking.com/hotel/mx/now-jade-riviera-cancun.html
+    note: Riviera leg, 3 to 8 January 2027. Booked. A resort, so its public address is fine on the map.
+    url: https://www.hyatt.com/dreams/en-US/drjrc-dreams-jade-riviera-cancun
 
   # ---------- museums and sights, TRAVEL-25, checked 6 November 2026 ----------
 

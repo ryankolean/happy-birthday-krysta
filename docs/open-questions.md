@@ -5,13 +5,13 @@ What is unresolved, and what each one costs. Close these in `decisions.md` and u
 ## Gating everything else
 
 ### What happens on New Year's Eve
-Approach is decided on [the New Year's Eve page](nye.html), nothing is ordered. The 2026 takeaway menus do not publish until late November, which means this cannot be closed before then. **Cost of being wrong:** up to $293 each, the difference between the potluck and the St. Regis gala.
+Dinner at the house is the plan, on [the New Year's Eve page](nye.html). Two things have no answer on file: whether anything has been ordered, which has to happen by 28 December, and whether the host is fine with the rooftop at midnight, since quiet hours start at 22:00.
+
+### Which terminal the Tijuana flight leaves from on 8 January
+The van is booked to Terminal 3. If the 15:21 leaves from another one, that is a second stop at the driver's discretion.
 
 ### Em's holiday release
 Tock says "Em has not opened reservations for 2 ene." Probing shows 19 December open and 31 December not, so the holiday week is withheld rather than sold out. Nobody knows the release date. Phone +52 55 6450 1302. **No longer blocking anything**, since [the birthday lunch](dining.html) is booked at Pujol.
-
-### Whether a Hyatt Privé advisor beats booking direct
-Direct now has a written quote, so the Booking.com comparison is closed: $8,420 for the four rooms, $635 under Booking's flexible rate. What is still untested is Privé, Hyatt's advisor-only program, which reportedly adds a property credit of about $100 per stay plus a confirmed upgrade at the same rate. Four reservations might mean four credits. Every source for it is an agency or affiliate blog rather than Hyatt. **Spread:** possibly $400 of credit, possibly nothing. Worth one conversation before paying, not worth delaying the hold.
 
 ### The Quintana Roo state tourist tax
 Charged per visitor, separate from the hotel bill. Dreams Jade was asked on 30 October and its answer covers its own bill only, which is correct and does not settle this: Visitax is paid to the state rather than to the hotel. Now carried as an estimate at **$15 a head** rather than at nothing. No 2027 figure is published and it is indexed to the UMA, so re-check in December and pay online rather than at the airport desk. **Spread:** $14 to $28 each.
@@ -19,19 +19,13 @@ Charged per visitor, separate from the hotel bill. Dreams Jade was asked on 30 O
 ### Tulum beach club day
 Unpriced. Table minimums in early January have never been quoted, so there is no per-head figure. Three hours of driving round trip. May not survive on its own merits.
 
-### LAX origin
-Unpriced. If anyone is flying from Los Angeles that is a separate search, and LAX to MEX has far more Delta frequency than Detroit.
-
 ### Whether the one traveller leaving early takes a connection home
-The MEX to DTW nonstop is $1,893 and connections that day run $774 to $956. **Saving:** about $1,040. This was two people until 12 October; now it is one. They have not been asked.
+They arrange their own flights, so this is theirs to close. The nonstop was $1,893 in September and connections ran $774 to $956.
 
 ## Logistics
 
 ### What Krysta and Ryan are actually getting tattooed, and where
 Two shops in the village are researched and on [the Puerto Morelos map](riviera-map.html): MTL Tattoo Caribe, 5.0 from 115 reviews and open Thursday 11 am to 7 pm with several artists, and Tattoo Shack, 5.0 from 71 reviews and open noon to 9 pm with one. What is missing is not the shop. It is the design. Neither can quote a price or hold a chair on 7 January without a rough size, placement and style, and the rating only says a shop is clean and pleasant rather than that it draws the right thing, so the pick has to come off the portfolios. All six artists across the two shops have public Instagram accounts and they are on the map entries, Eilo among them as a guest rather than a resident. **Cost of leaving it:** walking in cold on a peak season Thursday and being told no, or taking whoever is free instead of whoever is right.
-
-### Firm yes or no from all 7
-With a date by which a maybe becomes a no. Nothing non-refundable should be signed before this.
 
 ### Silver Medallion benefits on these routes
 Whether complimentary Comfort+ extends to Mexico at Silver, and the international checked-bag allowance. Priority boarding and waived same-day change fees are safe. At Silver the group is lowest upgrade priority, so do not count on it on a sold-out holiday A319.
@@ -109,4 +103,4 @@ Street addresses, confirmation numbers, record locators, card details, full lega
 Published business numbers and public listing URLs are fine.
 
 ### Still open
-Whether to put the exact Airbnb address on the site once booked. Right now only the listing URL and the neighborhood are published, which is the right line. Resist moving it.
+Nothing. The exact Airbnb address stays off the site: only the listing URL and the neighborhood are published. Resist moving it.

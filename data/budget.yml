@@ -243,7 +243,7 @@ riviera:
       per_person: 1403
       unit_price: 8420
       unit_label: four rooms, 5 nights, split 6 ways
-      status: quoted
+      status: booked
       verified: 2026-11-02
       supersedes: the 1509 Booking.com figure carried from 28 October
       note: >
@@ -262,7 +262,7 @@ riviera:
         declined to match Booking, saying its rates are public and net. The
         $715 buys a cancellation policy better than either, so it is worth
         paying. See non_refundable_exposure at the foot of this file.
-        Nothing is booked yet.
+        Booked, and confirmed by the resort on 5 November.
 
   per_person: 1403
 
@@ -433,40 +433,16 @@ riviera:
 
   estimates:
     - item: CUN airport transfer, round trip
-      per_person: 16.67
-      status: quoted
-      verified: 2026-11-03
-      unit_price: 100
-      unit_label: one private van, both directions, split 6 ways
-      supersedes: the 25 estimate carried from 2 November
+      per_person: 37.83
+      status: booked
+      verified: 2026-12-14
+      unit_price: 227
+      unit_label: one private 10 seat van, both directions, split 6 ways
+      supersedes: the 100 eTransfers quote carried from 3 November
       note: >
-        Quoted on eTransfers' own site for the real dates, 3 to 8 January,
-        at six passengers: a Toyota Hiace class van seating 8 with room for 8
-        bags, private and never shared, at $94 round trip for the vehicle on
-        the Economy fare or $100 on Premium. Take Premium. The $6 buys free
-        cancellation up to 24 hours before pickup, and nothing about the
-        beach leg is booked yet.
-        $100 across six is $16.67 each, against the $25 this line carried as
-        an estimate. The price is per vehicle rather than per person, it is
-        the same whatever time the flight lands, and taxes, tolls and luggage
-        are in it. Holiday week did not move it: the same $94 shows for a
-        random November date.
-        The arrival holds. All six are on AM 536, landing 18:36, so that is
-        one van. The departure splits across two flights, the 13:50 and the
-        15:15, but the plan is to absorb that with a single pickup sized to
-        the earlier one rather than to buy a second run. If that holds, so
-        does this figure. If the group ends up wanting two pickups, or if
-        single_b books something earlier than 13:50, add most of a one-way
-        fare and this line is understated. Neither operator has priced the
-        two-pickup version yet.
-        The resort runs no transfer of its own. Its authorised operator is
-        AMSTAR, whose details are in private/jade-quote.md. It was emailed on
-        3 November and quoted 184 round trip on 4 November for a van of up to
-        six, taxes in, tips out, 48 hour cancellation and full payment at
-        booking. That is 30.67 a head against 16.67, so the resort's own
-        provider loses on price by 84 on the vehicle. The reports that put
-        AMSTAR above the market were right.
-        Uber is not an option at this airport. See docs/transport.md.
+        Booked with Amstar, the resort's own operator, and paid on Ryan's card
+        on 9 December. The larger van, because two people have two checked
+        bags each on the way home. Not part of the set amount.
 
     - item: Quintana Roo state tourist tax
       per_person: 15
@@ -490,7 +466,7 @@ riviera:
         official state portal rather than at the airport desk.
         Re-check the real 2027 figure in December before anybody travels.
 
-  estimates_per_person: 31.67
+  estimates_per_person: 52.83
 
   board_included:
     note: >
@@ -610,7 +586,7 @@ split_mechanism:
 non_refundable_exposure:
   - what: Casa KM Airbnb, booked 18 October
     terms: >
-      Committed. $1,585.51 already paid, $2,251.42 due 14 December, and only a
+      Committed. Paid in full on 14 December, and only a
       partial refund until 16:00 on 22 December. Nothing after that.
   - what: Lucha libre with El Taco Club, booked 23 October
     terms: >
@@ -626,7 +602,7 @@ non_refundable_exposure:
       correction, not because the terms changed.
   - what: Dreams Jade, booked direct
     terms: >
-      Nothing booked. The terms below are the resort's own, quoted in writing
+      Booked on 4 November. The terms below are the resort's own, quoted in writing
       on 2 November and completed on 3 November, and they beat both Booking
       rates.
       Cancellation: free if received at least 3 days before arrival. Later

@@ -6,11 +6,9 @@ Planning repo for Krysta's 35th birthday trip to Mexico, **29 December 2026 to 8
 
 | | |
 |---|---|
-| **Mexico City** | 29 Dec to 3 Jan, 5 nights, 8 people |
+| **Mexico City** | 29 Dec to 3 Jan, 5 nights, 7 people |
 | **Riviera Maya** | 3 Jan to 8 Jan, 5 nights, 6 people |
 | **The birthday** | Saturday 2 January |
-| **Per person, doing both legs** | about $4,876 |
-| **Per person, city only** | about $4,741 |
 
 Every figure in this repo is **per person**. Group totals are deliberately not tracked: people pay for themselves, and a whole-trip number nobody writes a cheque for only made the figures harder to read.
 
@@ -74,7 +72,7 @@ If a place comes back unresolved, the map page names it and the fix is a more sp
 
 ## Status
 
-Nothing is booked. Both properties were verified available on 2 October 2026. The two things gating everything else are the **New Year's Eve plan** and the **DTW to MEX flight**, which has exactly one nonstop a day on a 130-seat aircraft in holiday week.
+Both stays, the Cancun van and the flights for all six on the beach leg are booked. The birthday lunch and lucha libre are booked too. The main thing still open is **New Year's Eve**.
 
 See `data/tasks.yml` for what is urgent and `docs/open-questions.md` for what is unresolved.
 
@@ -82,12 +80,13 @@ See `data/tasks.yml` for what is urgent and `docs/open-questions.md` for what is
 
 **Live at [ryankolean.github.io/happy-birthday-krysta](https://ryankolean.github.io/happy-birthday-krysta/)**
 
-Eight pages, generated from `data/` and `docs/` by `scripts/build.mjs`, deployed by GitHub Actions on every push to `main`.
+Fifteen pages, generated from `data/` and `docs/` by `scripts/build.mjs`, deployed by GitHub Actions on every push to `main`.
 
 ```bash
 npm install
 npm run build     # writes site/
 npm run serve     # builds, then serves site/ on :4199
+npm test          # builds, then checks the pages; CI runs it before every deploy
 ```
 
 **Never hand-edit anything under `site/`.** It is generated output and the next build overwrites it. Change `data/*.yml` or `docs/*.md` instead.

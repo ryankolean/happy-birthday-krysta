@@ -1,5 +1,5 @@
-# Two properties, and only two. Casa KM in Mexico City is booked and partly
-# paid. Dreams Jade in Puerto Morelos is priced live and not booked.
+# Two properties, and only two, both booked. Casa KM in Mexico City is paid in
+# full. Dreams Jade in Puerto Morelos is confirmed on a paid deposit.
 # Everything that was ever a runner up has been cut from this file.
 
 properties:
@@ -8,8 +8,10 @@ properties:
     name: Dreams Jade Resort & Spa
     room_type: Junior Suite with Ocean View King Bed
     platform: direct with the resort, priced against Booking.com
-    url: https://www.booking.com/hotel/mx/now-jade-riviera-cancun.html
-    status: quoted
+    url: https://www.hyatt.com/dreams/en-US/drjrc-dreams-jade-riviera-cancun
+    status: booked
+    booked: 2026-11-04
+    confirmed: 2026-11-05   # resort confirmed all four reservations in writing
     repriced: 2026-11-02
     checkin: 2027-01-03
     checkout: 2027-01-08
@@ -22,9 +24,6 @@ properties:
     review_score: 8.0
     review_count: 153
     operator: Hyatt Inclusive Collection
-    url_note: >
-      The Booking.com slug is the resort's old name, Now Jade Riviera Cancun.
-      It is the same property. Hyatt rebranded it to Dreams Jade.
 
     # Chosen 28 October 2026. See docs/decisions.md.
     why_this_property: >
@@ -202,7 +201,7 @@ properties:
       bed: King in all four
       adults: 6
       total_usd: 8420
-      booked: false
+      booked: true
       assignment:
         - room: 1
           who: hosts
@@ -287,8 +286,9 @@ properties:
       preference: they confirmed on 2 November that all four rooms must be in
       one category for the front desk to even attempt to place the group
       together. Any cheaper build buys a group scattered across the property.
-      Quoted direct. Nothing is booked yet, and what the four rooms cost is on
-      the costs page rather than here.
+      Booked direct. The resort confirmed all four reservations in writing on
+      5 November, with the King beds, the adjacent rooms and the birthday
+      noted on them as requests.
 
     # Seen on Booking.com 28 October 2026 for 3 to 8 January 2027, 5 nights.
     # quoted_usd is what Booking displays, pre-VAT. all_in_usd is quoted x 1.16.
@@ -570,10 +570,10 @@ properties:
     contact:
       hyatt_inclusive_us: "+1 800 597 4761"
       resort_direct: "+52 998 872 8888"
-      direct_unverified: >
-        The resort direct number comes from travel trade directories. Hyatt's
-        own site blocks automated checks, so it has not been confirmed against
-        a Hyatt page. Use the Hyatt Inclusive Collection line first.
+      address: El Cid Mza 20, Lote 1-1, Unidad 26, Puerto Morelos, Quintana Roo 77580
+      direct_verified: >
+        The resort number and address are both in the signature of the
+        reservations desk's own emails, November 2026.
 
     why_jan_3: >
       Unchanged from the previous property. The beach leg starts on 3 January
@@ -631,7 +631,7 @@ cdmx_front_runner:
       status: paid
     - date: 2026-12-14
       amount_usd: 2251.42
-      status: scheduled
+      status: paid
   rate_rose_before_booking: >
     Quoted all in at $2,944 on 12 October, paid $3,836.93 on 18 October, which
     is $893 more. The receipt is $634.20 a night before tax against roughly
@@ -646,6 +646,12 @@ cdmx_front_runner:
   reviews: 139
   checkin_time: "16:00"
   checkout_time: "11:00"
+  entry: Self check-in with a smart lock. Ryan has the address and the code.
+  contact: Through the Airbnb message thread, which Ryan holds.
+  good_to_know:
+    - Quiet hours run 22:00 to 08:00
+    - No heating or air conditioning, and nights run about 45F, so pack a layer
+    - The elevator stops at the middle level, then it is stairs
   wifi_mbps: 433
   parking: 2 covered spaces
   bed_config:
@@ -677,10 +683,8 @@ cdmx_front_runner:
   cancellation:
     actual: Free for 24 hours after booking, then partial refund only until 16:00 on 22 December 2026, listing local time
     warning: >
-      The free window has already closed. Until 22 December only a partial
-      refund is available and after that nothing, so the money is committed.
-      The second payment of $2,251.42 lands on 14 December, eight days ahead
-      of that cliff.
+      Paid in full since 14 December. Nothing comes back after 16:00 on
+      22 December.
   why_chosen:
     - Four bedrooms, each with its own full bathroom, so both couples and both singles get a private bath
     - Bedroom 4 is purpose-built for a single guest, which suits one of the two singles

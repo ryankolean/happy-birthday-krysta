@@ -8,34 +8,38 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="assets/style.css?v=41db9d18">
+<link rel="stylesheet" href="assets/style.css?v=5e354aa2">
 </head>
 <body>
-<nav class="topnav"><div class="navinner"><a href="index.html">The trip</a><a href="itinerary.html">Itinerary</a><a href="flights.html" aria-current="page">Flights</a><a href="stays.html">Accommodations</a><a href="map.html">Map</a><a href="tacos.html">Taco walk</a><a href="results.html">Taco votes</a><a href="riviera-map.html">Puerto Morelos map</a><a href="costs.html">Costs</a><a href="dining.html">Birthday</a><a href="nye.html">New Year's Eve</a><a href="decisions.html">Decisions</a><a href="open-questions.html">Open questions</a><a href="tasks.html">To do</a></div></nav>
+<nav class="topnav"><div class="navinner"><div class="navlinks"><a href="index.html">The trip</a><a href="itinerary.html">Itinerary</a><a href="flights.html" aria-current="page">Flights</a><a href="stays.html">Accommodations</a><a href="dining.html">Birthday</a><a href="nye.html">New Year's Eve</a></div><details class="navmenu"><summary>Maps</summary><div class="navpanel"><a href="map.html">Mexico City map</a><a href="riviera-map.html">Puerto Morelos map</a></div></details><details class="navmenu"><summary>More</summary><div class="navpanel"><a href="decisions.html">Decisions</a><a href="open-questions.html">Open questions</a><a href="tasks.html">To do</a><a href="costs.html">Costs</a><a href="results.html">Taco votes</a><a href="tacos.html">Taco walk</a></div></details></div></nav>
+<script>(function () {
+  var menus = [].slice.call(document.querySelectorAll('.navmenu'));
+  function close(except) { menus.forEach(function (m) { if (m !== except) m.open = false; }); }
+  menus.forEach(function (m) { m.addEventListener('toggle', function () { if (m.open) close(m); }); });
+  document.addEventListener('click', function (e) { close(e.target.closest ? e.target.closest('.navmenu') : null); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape') return;
+    menus.forEach(function (m) { if (m.open) { m.open = false; m.querySelector('summary').focus(); } });
+  });
+  var row = document.querySelector('.navlinks'), here = row.querySelector('[aria-current]');
+  if (here) row.scrollLeft = here.offsetLeft - row.offsetLeft - 20;
+})();</script>
 <div class="wrap">
 <header class="masthead">
-  <p class="eyebrow">Updated 2026-11-05</p>
+  <p class="eyebrow">Updated 2026-12-22</p>
   <h1>Who is on which flight</h1>
   <div class="dateline">
-    <div><b>Booked</b>5 of 6</div>
-    <div><b>Still to report</b>1</div>
-    <div><b>Paid so far</b>$7,409.58</div>
+    <div><b>Booked</b>6 of 6</div>
+    <div><b>Together</b>AM 536, Sun 3 Jan</div>
   </div>
 </header>
-<p class="lede">Every time shown is the local clock at that airport. Nothing here is converted into your own time zone, because the only times that matter are the ones on the departure board in front of you.</p><h2><span class="num">01</span>What time it actually is</h2>
-<div class="scroller"><table>
-<caption>Local clock at each airport across this trip.</caption>
-<thead><tr><th>Airport</th><th>Zone</th><th class="n">Offset</th><th>Why</th></tr></thead><tbody><tr><td><strong>DTW</strong></td><td><code>America/Detroit</code></td><td class="n">UTC-05:00</td><td><small>EST in December and January, DST is not in effect</small></td></tr><tr><td><strong>MEX</strong></td><td><code>America/Mexico_City</code></td><td class="n">UTC-06:00</td><td><small>no DST, UTC-6 all year since 2022</small></td></tr><tr><td><strong>CUN</strong></td><td><code>America/Cancun</code></td><td class="n">UTC-05:00</td><td><small>no DST, UTC-5 all year</small></td></tr><tr><td><strong>ATL</strong></td><td><code>America/New_York</code></td><td class="n">UTC-05:00</td><td><small>EST in January, same clock as Detroit and Cancun</small></td></tr><tr><td><strong>LAX</strong></td><td><code>America/Los_Angeles</code></td><td class="n">UTC-08:00</td><td><small>PST on both of these dates, three hours behind Detroit</small></td></tr></tbody></table></div>
-<div class="note">
-  <div class="nh">Detroit, Atlanta and Cancun share a clock. Mexico City and Los Angeles do not</div>
-  <p>Across these dates Detroit and Atlanta are on EST and Cancun never leaves UTC-5, so those three read the same. Mexico City sits an hour behind them and Los Angeles sits three hours behind. That is why the outbound looks like a 3 hour 50 minute hop on the clock when it is really 4 hours 50 in the air, why the flight home from Cancun reads honestly, and why the Atlanta to Los Angeles leg reads as a two hour hop when it is five hours in the air.</p>
-</div><h2><span class="num">02</span>Booked</h2><div class="note">
-  <div class="nh">Krysta and Ryan, 2 seats</div>
-  <p>Two records. One Delta multi-city record covering both long legs, changeable and nonrefundable, booked direct on delta.com. One Aeromexico record covering the Cancun hop, changeable for a fee and nonrefundable, booked direct on aeromexico.com on 3 November. Delta cannot sell the Mexican domestic route, which is why it could never be one booking. The Delta record was reissued on 5 November 2026 to move the flight home into Delta First. Same two flights, same dates, same times: only the cabin on the Cancun to Detroit leg changed. A reissue mints a new record locator and new ticket numbers, so anything written down from the 1 November booking is stale. The current ones are in the private file.</p>
-  <p><strong>Delta Comfort Classic to Mexico City, Delta First Classic home from Cancun, AM Plus Classic on AM 536.</strong> $3,915.04 for 2, $1,957.52 each. Booked 2026-11-01.</p>
-</div>
-<div class="scroller"><table>
-<caption>Krysta and Ryan. Times are local to each airport.</caption>
+<p class="lede">Every time shown is the local clock at that airport. Nothing here is converted into your own time zone, because the only times that matter are the ones on the departure board in front of you.</p><h2 id="transfer"><span class="num">01</span>The van in Cancun <span class="tag ok">booked</span></h2>
+<div class="scroller"><table><tbody>
+<tr><th>Arriving</th><td><strong>Sun 3 Jan, 18:36, Cancun Terminal 4</strong><br><small>Off AM 536. Meet them outside the terminal, blue shirts and Amstar banners.</small></td></tr>
+<tr><th>Leaving</th><td><strong>Fri 8 Jan, 10:45, Dreams Jade lobby</strong><br><small>One pickup for all six. Drops at Terminal 3, where Delta leaves from.</small></td></tr>
+<tr><th>Amstar</th><td><a href="tel:+529988819500">+52 998 881 9500</a><br>From the US <a href="tel:+18773294461">+1 877 329 4461</a></td></tr>
+</tbody></table></div><h2><span class="num">02</span>Who is on what</h2><div class="scroller"><table>
+<caption>Krysta and Ryan, 2 seats</caption>
 <thead><tr><th>Flight</th><th>Date</th><th>Route</th><th>Departs</th><th>Arrives</th><th class="n">In the air</th></tr></thead><tbody><tr><td><strong>DL 646</strong><br><small><strong>Delta Comfort Classic</strong></small><br><small>Airbus A319</small></td>
 <td>Tue 29 Dec</td>
 <td>DTW to MEX<br><small>nonstop</small></td>
@@ -51,30 +55,25 @@
 <td>CUN to DTW<br><small>nonstop</small></td>
 <td><strong>15:15</strong><br><small>local in CUN</small></td>
 <td><strong>19:12</strong><br><small>local in DTW</small></td>
-<td class="n">3h57</td></tr></tbody></table></div><div class="note">
-  <div class="nh">Haley and Eddie, 2 seats</div>
-  <p>One Delta multi-city record covering both long legs, changeable and nonrefundable, booked direct on delta.com on 5 November 2026. Reported by Eddie the same day, with the receipt, so these times are read off a ticket rather than off a timetable. Same two flights as Krysta and Ryan, same cabins: DL 646 out in Comfort, DL 1911 home in First. They bought theirs outright on the day, which is why their fare is 50 a head above the hosts' reissued one. Nobody owes anybody anything over it. The Cancun hop in the middle is still to buy.</p>
-  <p><strong>Delta Comfort Classic to Mexico City, Delta First Classic home from Cancun.</strong> $3,494.54 for 2, $1,747.27 each. Booked 2026-11-05.</p>
-</div>
-<div class="scroller"><table>
-<caption>Haley and Eddie. Times are local to each airport.</caption>
+<td class="n">3h57</td></tr></tbody></table></div><details class="fold"><summary>Ticket details for Krysta and Ryan</summary><p>Two records. One Delta multi-city record covering both long legs, changeable and nonrefundable, booked direct on delta.com. One Aeromexico record covering the Cancun hop, changeable for a fee and nonrefundable, booked direct on aeromexico.com on 3 November. Delta cannot sell the Mexican domestic route, which is why it could never be one booking. The Delta record was reissued on 5 November 2026 to move the flight home into Delta First. Same two flights, same dates, same times: only the cabin on the Cancun to Detroit leg changed. A reissue mints a new record locator and new ticket numbers, so anything written down from the 1 November booking is stale. The current ones are in the private file.</p></details><div class="scroller"><table>
+<caption>Haley and Eddie, 2 seats</caption>
 <thead><tr><th>Flight</th><th>Date</th><th>Route</th><th>Departs</th><th>Arrives</th><th class="n">In the air</th></tr></thead><tbody><tr><td><strong>DL 646</strong><br><small><strong>Delta Comfort Classic</strong></small><br><small>Airbus A319</small></td>
 <td>Tue 29 Dec</td>
 <td>DTW to MEX<br><small>nonstop</small></td>
 <td><strong>08:40</strong><br><small>local in DTW</small></td>
 <td><strong>12:30</strong><br><small>local in MEX</small></td>
-<td class="n">4h50</td></tr><tr><td><strong>DL 1911</strong><br><small><strong>Delta First Classic</strong></small><br><small>A321neo</small></td>
+<td class="n">4h50</td></tr><tr><td><strong>AM 536</strong><br><small></small></td>
+<td>Sun 3 Jan</td>
+<td>MEX to CUN<br><small>nonstop</small></td>
+<td><strong>14:55</strong><br><small>local in MEX</small></td>
+<td><strong>18:36</strong><br><small>local in CUN</small></td>
+<td class="n">2h41</td></tr><tr><td><strong>DL 1911</strong><br><small><strong>Delta First Classic</strong></small><br><small>A321neo</small></td>
 <td>Fri 8 Jan</td>
 <td>CUN to DTW<br><small>nonstop</small></td>
 <td><strong>15:15</strong><br><small>local in CUN</small></td>
 <td><strong>19:12</strong><br><small>local in DTW</small></td>
-<td class="n">3h57</td></tr></tbody></table></div><div class="note"><div class="nh">Still to book</div><p>AM 536, Mexico City to Cancun on 3 January, the 14:55. Two seats, AM Plus Classic at 260.25 each, bought direct on aeromexico.com because Delta cannot sell the route. Do not buy a Main Cabin fare on it: none of them includes a checked bag, Flex included. The hosts and Christian are already ticketed on this flight, so the time is settled.</p></div><div class="note">
-  <div class="nh">Christian, 1 seat</div>
-  <p>Four segments, reported by Christian on 5 November 2026, all sold under Delta flight numbers. He flies from Los Angeles rather than Detroit, so the only leg he shares with the group is the Cancun hop in the middle. The outbound is a Delta-numbered codeshare that Aeromexico operates as AM 649, which means he checks in with Aeromexico at LAX Terminal 3 and a Delta counter there cannot help him. Christian sent flight numbers and dates, not times. Every time below is the published schedule for his exact dates, read from OAG data on 5 November 2026, not copied off his confirmation. Good enough to coordinate against, not good enough to stake an airport pickup on, so check it against his confirmation before anybody drives anywhere.</p>
-  <p><strong>Booked 2026-11-05.</strong> Christian has not said what he paid, and there is no reason to ask. Everyone on this trip books and pays for their own seats. The 1,880.25 reference figure never applied to him in the first place: it was built on a Detroit origin and he is flying from Los Angeles.</p>
-</div>
-<div class="scroller"><table>
-<caption>Christian. Times are local to each airport.</caption>
+<td class="n">3h57</td></tr></tbody></table></div><details class="fold"><summary>Ticket details for Haley and Eddie</summary><p>One Delta multi-city record covering both long legs, changeable and nonrefundable, booked direct on delta.com on 5 November 2026. Reported by Eddie the same day, with the receipt, so these times are read off a ticket rather than off a timetable. Same two flights as Krysta and Ryan, same cabins: DL 646 out in Comfort, DL 1911 home in First. They bought theirs outright on the day, which is why their fare is 50 a head above the hosts' reissued one. Nobody owes anybody anything over it. The Cancun hop is on its own Aeromexico booking.</p></details><div class="scroller"><table>
+<caption>Christian, 1 seat</caption>
 <thead><tr><th>Flight</th><th>Date</th><th>Route</th><th>Departs</th><th>Arrives</th><th class="n">In the air</th></tr></thead><tbody><tr><td><strong>DL 7952</strong><br><small>Boeing 737-800, operated by Aeromexico as AM 649</small></td>
 <td>Tue 29 Dec</td>
 <td>LAX to MEX<br><small>nonstop</small></td>
@@ -95,18 +94,35 @@
 <td>ATL to LAX<br><small>nonstop</small></td>
 <td><strong>17:59</strong><br><small>local in ATL</small></td>
 <td><strong>20:02</strong><br><small>local in LAX</small></td>
-<td class="n">5h03</td></tr></tbody></table></div><div class="note"><div class="nh">He lands fifteen minutes after Krysta and Ryan</div><p>He lands at MEX Terminal 2 at 12:45 on 29 December, fifteen minutes after Krysta and Ryan land at the same terminal at 12:30 on DL 646. Same terminal, same quarter hour, which is one ride into the city for three people instead of two rides. That was luck rather than planning, and it is worth protecting: whoever arranges the airport transfer from MEX should wait the extra fifteen minutes.</p></div><div class="note warn"><div class="nh">An hour and twenty five minutes at Atlanta</div><p>One hour twenty five minutes at Atlanta on the way home, and it is the thinnest thing in anybody's itinerary. DL 641 lands at 16:34 into the international arrivals hall and DL 895 leaves Concourse S at 17:59, so inside that window he clears United States immigration and customs and crosses from the international terminal to the domestic concourses. Delta sold it, so it clears Atlanta's own minimum connection time. But 8 January is a Friday in the holiday return wave and Atlanta is the busiest airport in the world, so the margin is real rather than comfortable. If CUN pushes back late he misses it. This is his booking and not ours to change. The useful thing he should know is that Delta runs several more ATL to LAX departures that evening, so a miss is a rebooking rather than a night in Atlanta.</p></div><h2><span class="num">03</span>Still to report</h2>
-<p class="lede">These are the people whose flights nobody has yet. If that is you, the list further down is everything needed.</p>
-<div class="scroller"><table>
-<thead><tr><th>Who</th><th class="n">Seats</th><th>Legs they need</th><th class="n">Budget each</th><th>Status</th></tr></thead><tbody><tr><td><strong>Bubba</strong></td>
-<td class="n">1</td>
-<td><small>out, to_beach, home</small></td>
-<td class="n">$1,880.25</td>
-<td><span class="tag open">pending</span></td></tr></tbody></table></div><div class="note">
+<td class="n">5h03</td></tr></tbody></table></div><div class="note"><div class="nh">He lands fifteen minutes after Krysta and Ryan</div><p>He lands at MEX Terminal 2 at 12:45 on 29 December, fifteen minutes after Krysta and Ryan land at the same terminal at 12:30 on DL 646. Same terminal, same quarter hour, which is one ride into the city for three people instead of two rides. That was luck rather than planning, and it is worth protecting: whoever arranges the airport transfer from MEX should wait the extra fifteen minutes.</p></div><div class="note warn"><div class="nh">An hour and twenty five minutes at Atlanta</div><p>One hour twenty five minutes at Atlanta on the way home, and it is the thinnest thing in anybody's itinerary. DL 641 lands at 16:34 into the international arrivals hall and DL 895 leaves Concourse S at 17:59, so inside that window he clears United States immigration and customs and crosses from the international terminal to the domestic concourses. Delta sold it, so it clears Atlanta's own minimum connection time. But 8 January is a Friday in the holiday return wave and Atlanta is the busiest airport in the world, so the margin is real rather than comfortable. If CUN pushes back late he misses it. This is his booking and not ours to change. The useful thing he should know is that Delta runs several more ATL to LAX departures that evening, so a miss is a rebooking rather than a night in Atlanta.</p></div><details class="fold"><summary>Ticket details for Christian</summary><p>Four segments, reported by Christian on 5 November 2026, all sold under Delta flight numbers. He flies from Los Angeles rather than Detroit, so the only leg he shares with the group is the Cancun hop in the middle. The outbound is a Delta-numbered codeshare that Aeromexico operates as AM 649, which means he checks in with Aeromexico at LAX Terminal 3 and a Delta counter there cannot help him. Christian sent flight numbers and dates, not times. Every time below is the published schedule for his exact dates, read from OAG data on 5 November 2026, not copied off his confirmation. Good enough to coordinate against, not good enough to stake an airport pickup on, so check it against his confirmation before anybody drives anywhere.</p></details><div class="scroller"><table>
+<caption>Bubba, 1 seat</caption>
+<thead><tr><th>Flight</th><th>Date</th><th>Route</th><th>Departs</th><th>Arrives</th><th class="n">In the air</th></tr></thead><tbody><tr><td><strong>Own flight</strong><br><small></small></td>
+<td>Tue 29 Dec</td>
+<td>TIJ to MEX<br><small></small></td>
+<td><strong>not given</strong><br><small>local in TIJ</small></td>
+<td><strong>11:20</strong><br><small>local in MEX</small></td>
+<td class="n"></td></tr><tr><td><strong>AM 536</strong><br><small></small></td>
+<td>Sun 3 Jan</td>
+<td>MEX to CUN<br><small>nonstop</small></td>
+<td><strong>14:55</strong><br><small>local in MEX</small></td>
+<td><strong>18:36</strong><br><small>local in CUN</small></td>
+<td class="n">2h41</td></tr><tr><td><strong>Own flight</strong><br><small></small></td>
+<td>Fri 8 Jan</td>
+<td>CUN to TIJ<br><small></small></td>
+<td><strong>15:21</strong><br><small>local in CUN</small></td>
+<td><strong>not given</strong><br><small>local in TIJ</small></td>
+<td class="n"></td></tr></tbody></table></div><details class="fold"><summary>Ticket details for Bubba</summary><p>Reported to Ryan on 28 November 2026. He flies from Tijuana rather than Detroit, so the leg he shares with the group is the Cancun hop. The airline and flight number for the two Tijuana legs have not been passed on, so check the terminal for the flight home before 8 January.</p></details><div class="note">
   <div class="nh">Matthew is arranging their own</div>
-  <p>Handling their own flights and their own room in the city, confirmed 1 November 2026. Nothing to collect and nothing to track here. They are in Mexico City only and not on the beach leg. The only money they settle with Ryan is the shared events and meals, which is 325 for Pujol and the lucha libre night. That lives in data/budget.yml, not in this file.</p>
-</div><h2><span class="num">04</span>What a seat costs now</h2>
-<p class="lede">Nobody owes this to anybody. Everyone books and pays for their own flights, so these are reference figures to sanity check a quote against before you buy.</p>
+  <p>Handling their own flights and their own room in the city, confirmed 1 November 2026. Nothing to collect and nothing to track here. They are in Mexico City only and not on the beach leg.</p>
+</div><h2><span class="num">03</span>What time it actually is</h2>
+<div class="scroller"><table>
+<caption>Local clock at each airport across this trip.</caption>
+<thead><tr><th>Airport</th><th>Zone</th><th class="n">Offset</th><th>Why</th></tr></thead><tbody><tr><td><strong>DTW</strong></td><td><code>America/Detroit</code></td><td class="n">UTC-05:00</td><td><small>EST in December and January, DST is not in effect</small></td></tr><tr><td><strong>MEX</strong></td><td><code>America/Mexico_City</code></td><td class="n">UTC-06:00</td><td><small>no DST, UTC-6 all year since 2022</small></td></tr><tr><td><strong>CUN</strong></td><td><code>America/Cancun</code></td><td class="n">UTC-05:00</td><td><small>no DST, UTC-5 all year</small></td></tr><tr><td><strong>ATL</strong></td><td><code>America/New_York</code></td><td class="n">UTC-05:00</td><td><small>EST in January, same clock as Detroit and Cancun</small></td></tr><tr><td><strong>LAX</strong></td><td><code>America/Los_Angeles</code></td><td class="n">UTC-08:00</td><td><small>PST on both of these dates, three hours behind Detroit</small></td></tr><tr><td><strong>TIJ</strong></td><td><code>America/Tijuana</code></td><td class="n">UTC-08:00</td><td><small>Same clock as Los Angeles</small></td></tr></tbody></table></div>
+<div class="note">
+  <div class="nh">Detroit, Atlanta and Cancun share a clock. Mexico City and Los Angeles do not</div>
+  <p>Across these dates Detroit and Atlanta are on EST and Cancun never leaves UTC-5, so those three read the same. Mexico City sits an hour behind them and Los Angeles sits three hours behind. That is why the outbound looks like a 3 hour 50 minute hop on the clock when it is really 4 hours 50 in the air, why the flight home from Cancun reads honestly, and why the Atlanta to Los Angeles leg reads as a two hour hop when it is five hours in the air.</p>
+</div><details class="fold"><summary>How the flights were chosen, and the fares at the time</summary><h3>What a seat cost</h3>
+<p>Reference figures from November. All six are booked, so nothing here needs acting on.</p>
 <div class="scroller"><table>
 <caption>Per person, one way each, priced 2026-11-01. <span class="tag quoted">quoted</span></caption>
 <thead><tr><th>Leg</th><th class="n">Per person</th></tr></thead><tbody>
@@ -123,26 +139,10 @@
   <div class="nh">Bags</div>
   <p>Add nothing for bags on the Delta legs if you hold Medallion status. Without status, add 45 on the outbound and 46 on the way home, so 91 per person. Nothing to add on the Aeromexico hop at all: AM Plus Classic includes a checked bag.</p>
 </div>
-<div class="scroller"><table>
-<caption>Where the trip's air spend stands, across the 6 whose flights we coordinate.</caption>
-<thead><tr><th>&nbsp;</th><th class="n">USD</th></tr></thead><tbody>
-<tr><td>Paid so far</td><td class="n">$7,409.58</td></tr>
-<tr><td>Still to be spent</td><td class="n">$2,400.75</td></tr>
-<tr class="sum"><td>Expected total, air only</td><td class="n"><strong>TBD</strong></td></tr>
-</tbody></table></div>
-<p>Air only, across the six whose flights this trip coordinates. The paid figure is two households: Krysta and Ryan at 3,915.04 for all three of their legs, and Haley and Eddie at 3,494.54 for their two Delta legs. Christian is ticketed on all four of his segments and is deliberately not in it: he has not said what he paid and nobody needs to know, because everyone pays for their own seats. The remaining figure is two things. Bubba's whole trip at the 1,880.25 beach-bound reference, and the Cancun hop Haley and Eddie have not bought yet, 260.25 each. That is 2,400.75. There is still no honest total, which is why it reads TBD rather than a number. One of the six is booked at an unreported price, so a total would have to either invent his fare or pretend he is still unbooked. The seventh traveller arranges their own flights and was never in this figure. It is a planning number, not a bill.</p><h2><span class="num">05</span>The Cancun leg, and the bag trap</h2><div class="note"><div class="nh">Be on the same aircraft</div><p>Six people are on this leg and it is the one that pays to share. One arrival at CUN means one transfer and one van to Puerto Morelos instead of six people trickling in across the afternoon. Settled on 1 November: the 14:55, landing 18:36. Aeromexico runs the route roughly hourly at a flat fare, so the time was never a price decision, but it turned out to be a baggage one. AM Plus is the only fare family here that includes a checked bag and it is not sold on the 13:55, which was the earlier pick.</p></div><div class="note"><div class="nh">Read this before you book the Cancun hop</div><p>Book the 14:55 and buy AM Plus Classic, 260.25. Not the cheapest fare shown, and not Main Cabin at all. The reason is baggage. No Main Cabin fare on this route includes a checked bag. Not Basic, not Classic, and not Flex, which is the expensive one. Every one of them charges for it separately, so the real Main Cabin price is 223.15 plus about 27 for a bag bought online, roughly 250. AM Plus Classic is 260.25 with the bag and an extra-legroom seat already in it. Ten dollars, and nothing left to buy at the airport. Do not be tempted by the cheapest fare on the page. That is Light, and it carries no checked bag and no carry-on at all, not even a bin item, which strands you with a personal item on the way to a five night beach stay. AM Plus is not sold on the 13:55, which is why the group moved an hour later. Nobody should rely on Ryan's Delta status here: Aeromexico excludes Basic purchases on domestic routes from SkyTeam and Delta member baggage benefits. Full working in <a href="index.html#flights">the flights table</a> under the to_beach leg.</p></div><div class="note">
+<h3>The Cancun leg, and the bag trap</h3><div class="note"><div class="nh">Be on the same aircraft</div><p>Six people are on this leg and it is the one that pays to share. One arrival at CUN means one transfer and one van to Puerto Morelos instead of six people trickling in across the afternoon. Settled on 1 November: the 14:55, landing 18:36. Aeromexico runs the route roughly hourly at a flat fare, so the time was never a price decision, but it turned out to be a baggage one. AM Plus is the only fare family here that includes a checked bag and it is not sold on the 13:55, which was the earlier pick.</p></div><div class="note"><div class="nh">Read this before you book the Cancun hop</div><p>Book the 14:55 and buy AM Plus Classic, 260.25. Not the cheapest fare shown, and not Main Cabin at all. The reason is baggage. No Main Cabin fare on this route includes a checked bag. Not Basic, not Classic, and not Flex, which is the expensive one. Every one of them charges for it separately, so the real Main Cabin price is 223.15 plus about 27 for a bag bought online, roughly 250. AM Plus Classic is 260.25 with the bag and an extra-legroom seat already in it. Ten dollars, and nothing left to buy at the airport. Do not be tempted by the cheapest fare on the page. That is Light, and it carries no checked bag and no carry-on at all, not even a bin item, which strands you with a personal item on the way to a five night beach stay. AM Plus is not sold on the 13:55, which is why the group moved an hour later. Nobody should rely on Ryan's Delta status here: Aeromexico excludes Basic purchases on domestic routes from SkyTeam and Delta member baggage benefits. Full working in <a href="flights.html">the flights table</a> under the to_beach leg.</p></div><div class="note">
   <div class="nh">Krysta and Ryan are already on this flight</div>
   <p>Krysta and Ryan bought this leg on 3 November 2026 at 260.25 each, 520.50 for the two, on exactly the fare recommended here. The flight is confirmed and ticketed. On the ticket the cabin reads Premium Economy, fare class W, which is what AM Plus is called in the booking system. Everyone else on the beach leg still has to book. Match the flight number and the fare, not just the time. Record locator, ticket numbers and seats are in private/aeromexico-mex-cun-booking.md and stay there.</p>
-</div><div class="note">
-  <div class="nh">Book it</div>
-  <p>These open Aeromexico's own booking engine already set to this route and date, so the fares load straight away. Pick <strong>AM 536</strong>, the <strong>14:55</strong> departure, and the <strong>AM Plus Classic</strong> fare. Delta cannot sell this route at all, so do not go looking for it there.</p>
-  <ul>
-    <li><a href="https://www.aeromexico.com/bf/en-us/book/options?itinerary=MEX_CUN_2027-01-03&amp;leg=1&amp;travelers=A2_C0_I0_PH0_PC0">Mexico City to Cancun, 3 January, for 2</a></li>
-    <li><a href="https://www.aeromexico.com/bf/en-us/book/options?itinerary=MEX_CUN_2027-01-03&amp;leg=1&amp;travelers=A6_C0_I0_PH0_PC0">Mexico City to Cancun, 3 January, for 6</a></li>
-  </ul>
-  <p>For a different party size, change <code>A2</code> near the end of the link to the number of adults. The fare comes back identical at 1, 2 and 6, so the count does not move the per-person price.</p>
-</div>
-<div class="scroller"><table>
+</div><div class="scroller"><table>
 <caption>Per person, priced on aeromexico.com 2026-11-03. Every fare sold on this departure, not just the one to buy. <span class="tag quoted">quoted</span></caption>
 <thead><tr><th>Fare</th><th class="n">Each</th><th>Checked bag</th><th>Departure</th></tr></thead><tbody>
 <tr class="pick"><td><strong>AM Plus Classic</strong><br><small>the plan, bag and legroom seat included</small></td><td class="n">$260.25</td><td>Included</td><td><strong>14:55</strong></td></tr>
@@ -157,18 +157,10 @@
   <div class="nh">Why the Cancun hop moved an hour later</div>
   <p>The plan was the 13:55 until 1 November. AM Plus is not sold on that departure at any passenger count, nor on the 08:55: the column reads &quot;Not available&quot;. The 14:55 is the first departure after the 11:00 checkout that sells it. The cost is one hour. The group lands 18:36 instead of 17:36 and reaches Puerto Morelos around 19:15, which is still a reasonable arrival for a leg with nothing scheduled on it.</p>
 </div>
-<div class="note"><div class="nh">Do not book the outbound as one group</div><p>Do not try to put the group on one booking. The Delta nonstop will not sell to a party of five or more in a single transaction, and every passenger added prices the whole booking at the highest bucket reached. Book in pairs against the same flight number. See party_size_ceiling in <a href="index.html#flights">the flights table</a>.</p></div><h2><span class="num">06</span>What to send Ryan</h2>
-<div class="note">
-  <div class="nh">For each leg you have booked</div>
-  <ul><li>Airline and flight number for each leg</li><li>Date of each leg</li><li>Airport codes, origin and destination, because MEX and NLU are both Mexico City</li><li>Scheduled departure time, local to the departure airport</li><li>Scheduled arrival time, local to the arrival airport</li><li>Whether the booking is ticketed or still a hold</li><li>Do not ask for confirmation numbers in a group thread</li></ul>
-</div>
-<div class="note">
-  <div class="nh">Not confirmation numbers</div>
-  <p>Flight numbers and times are fine to share and fine to keep here. Record locators are not: this page is generated from a file in a git repository, and anybody holding a locator and a surname can change or cancel a booking. Keep yours to yourself.</p>
-</div>
+<div class="note"><div class="nh">Do not book the outbound as one group</div><p>Do not try to put the group on one booking. The Delta nonstop will not sell to a party of five or more in a single transaction, and every passenger added prices the whole booking at the highest bucket reached. Book in pairs against the same flight number. See party_size_ceiling in <a href="flights.html">the flights table</a>.</p></div></details>
 <footer>
-  <p>Built from <code>data/</code> in <a href="https://github.com/ryankolean/happy-birthday-krysta">ryankolean/happy-birthday-krysta</a>. Lodging and flights last verified 2026-10-02. Casa KM is booked and partly paid, and all three of Ryan and Krysta's flights are ticketed. Everything else is still open.</p>
-  <p>Figures marked <span class="tag quoted">quoted</span> are live prices from the operator's own site. <span class="tag estimate">estimate</span> is a real market price for a comparable thing, never quoted for us. <span class="tag open">open</span> means undecided and the number is a placeholder.</p>
+  <p>Built from <code>data/</code> in <a href="https://github.com/ryankolean/happy-birthday-krysta">ryankolean/happy-birthday-krysta</a>. Last updated 2026-12-22. Both stays and the van are booked.</p>
+  <p>Figures marked <span class="tag quoted">quoted</span> were live prices from the operator's own site. <span class="tag estimate">estimate</span> is a real market price for a comparable thing, never quoted for us.</p>
 </footer>
 </div>
 </body>

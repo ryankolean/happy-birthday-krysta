@@ -12,11 +12,16 @@ days:
     events:
       - time: "08:40"
         what: DL 646 departs Detroit, lands Mexico City 12:30
-      - time: "14:30"
-        what: At the house in Del Valle Norte
+      - time: "14:00"
+        what: Out of the airport, late lunch near the house
         detail: >
-          Immigration plus transfer runs about 90 minutes. That leaves about
-          three and a quarter hours before the evening starts.
+          Immigration plus transfer runs about 90 minutes, which is ahead of
+          check-in. Lunch fills the gap.
+      - time: "16:00"
+        what: Check in at Casa KM
+        detail: >
+          Check-in opens at 16:00, self entry. That leaves about an hour and a
+          quarter to drop bags and change before leaving for the evening.
       - time: "17:45"
         what: Lucha libre with El Taco Club, booked
         detail: >
@@ -166,7 +171,7 @@ days:
     leg: travel
     kind: travel
     title: Travel day to Cancun
-    summary: One home at 13:55, six to Cancun at 14:55
+    summary: One home from Mexico City, six to Cancun at 14:55
     events:
       - time: "11:00"
         what: Checkout at Casa KM. Leave together around 11:30.
@@ -181,26 +186,19 @@ days:
       - time: "14:55"
         what: Six to Cancun on Aeromexico AM 536, AM Plus Classic
         detail: >
-          An hour later than the old plan. AM Plus is the only fare family on
-          this route that includes a checked bag, and it is not sold on the
-          13:55. The hour buys a bag and an extra-legroom seat for each of the
-          six. Krysta and Ryan are ticketed on it as of 3 November. The other
-          four book the same flight number and the same fare.
+          All six on the same flight, from Terminal 2.
       - time: "18:36"
         what: Land in Cancun
         detail: >
-          Transfer to Puerto Morelos is 27 km and about 27 minutes, so the
-          group is at Dreams Jade around 19:15.
+          The Amstar van is booked for all six. Look for the blue shirts and
+          Amstar banners outside Terminal 4. It is 27 km and about 27 minutes,
+          so the group is at Dreams Jade around 19:30.
       - time: evening
         what: Settle in at Dreams Jade
         detail: >
-          Nothing planned. The rooms are decided but not booked: four Ocean
-          View Junior Suites with King beds, one for each couple and one
-          each for the two single travellers.
-    warnings:
-      - Four of the six are not yet ticketed on AM 536, and Dreams Jade is quoted and decided but not booked
-      - Evening arrival now. Nothing is scheduled for this night, which is why the later flight was affordable
-      - The one flying home could save about $1,040 by taking a connection instead of the nonstop
+          Nothing planned. Four Ocean View Junior Suites with King beds are
+          booked, one for each couple and one each for the two single
+          travellers. Dinner is in the rate.
 
   - date: 2027-01-04
     weekday: Monday
@@ -211,7 +209,7 @@ days:
     events:
       - time: all day
         what: Nothing scheduled
-        detail: The village is a 16 minute walk with 19 restaurants inside a kilometre.
+        detail: The village is about 3 km away, roughly 8 minutes by taxi. Everything worth going for is on the Puerto Morelos map.
 
   - date: 2027-01-05
     weekday: Tuesday
@@ -223,7 +221,7 @@ days:
       - time: all day
         what: Nothing scheduled
         detail: >
-          The village is a 16 minute walk if anybody wants to leave the sand.
+          The village is a short taxi if anybody wants to leave the sand.
           Nothing is being planned for this day on purpose.
 
   - date: 2027-01-06
@@ -251,31 +249,25 @@ days:
     leg: travel
     kind: travel
     title: Home
-    summary: DL 1911 at 15:15
+    summary: One van at 10:45, then three flights
     events:
-      - time: "10:15"
-        what: One van for all six, provisional. Check out before it comes.
+      - time: "10:45"
+        what: One van for all six, booked. Check out before it comes.
         detail: >
-          The group does not leave Cancun together. Christian is on the 13:50
-          and four are on the 15:15, 85 minutes apart, so the plan is one
-          pickup sized to the earlier flight rather than two pickups. Three
-          hours before 13:50 is 10:50 at the airport, and the resort is 27
-          minutes away, so the van leaves about 10:15 and everybody checks
-          out ahead of it rather than at noon.
-          Cost of doing it this way: the four on the 15:15 get about four and
-          a half hours at the airport instead of three. Cost of not doing it:
-          two vehicles, two pickups and a second fare on checkout morning.
-          The time is provisional until the operator confirms it. Do not
-          shave Christian's margin to make the wait shorter, because his
-          Atlanta connection is already the thinnest thing in anybody's
-          itinerary at one hour twenty five.
+          Amstar picks up at the resort and drops at Terminal 3, timed to the
+          earliest flight, which is Christian's at 13:50. Everybody checks out
+          ahead of it rather than at noon.
       - time: "12:00"
         what: Checkout deadline at Dreams Jade
       - time: "13:50"
         what: DL 641 to Atlanta, Christian only
       - time: "15:15"
         what: DL 1911 to Detroit, lands 19:12
-        detail: Cancun in the first week of January genuinely needs three hours.
+      - time: "15:21"
+        what: Cancun to Tijuana, Bubba only
+        detail: >
+          Probably not Terminal 3. The van is booked to one terminal, so ask
+          the driver about a second stop on the way.
 
 does_not_fit:
   - item: Quintonil

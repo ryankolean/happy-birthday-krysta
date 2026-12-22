@@ -1,72 +1,29 @@
 # Open tasks, most urgent first. Update status here, not in docs/.
 # status: todo | doing | done | blocked
 
-as_of: 2026-11-10
+as_of: 2026-12-22
 
 this_week:
-  - id: book-dtw-mex
-    title: Everybody book Detroit to Mexico City, and tell the group when you have
-    status: doing
-    why_now: >
-      Flights are each person's own to book and pay for, but the 29 December
-      outbound is the one where waiting hurts everybody. Exactly one nonstop a
-      day from Detroit, roughly 130 seats, holiday week. Seats are the risk,
-      not the fare. DL 646 at 08:40 is the flight.
-      Krysta and Ryan booked theirs on 1 November and took the last two seats
-      in the 890 bucket, so expect 1,056 or higher now. Four groups still to
-      book.
-      Say in the group chat once you have booked, so nobody is quietly left
-      without a seat on the only nonstop.
-
-  - id: book-mex-cun
-    title: The last three book AM 536 to Cancun, AM Plus Classic
-    status: doing
-    why_now: >
-      Krysta and Ryan ticketed this leg on 3 November at 260.25 each, so the
-      flight and the fare are no longer a proposal. Christian reported himself
-      on it on 5 November. Three seats left to fill: Haley, Eddie and Bubba.
-      Haley and Eddie booked both of their Delta legs on 5 November and this
-      is the only thing missing from their trip, so they are the ones to ask
-      first.
-      Aeromexico AM 536, MEX to CUN on 3 January, departing 14:55 from
-      Terminal 2 and landing 18:36 at Terminal 4. Buy AM Plus Classic at
-      260.25, not the cheapest fare shown.
-      No Main Cabin fare on this route includes a checked bag, Flex included,
-      so the cheap fares are not as cheap as they look. AM Plus Classic is the
-      cheapest fare that includes one, and it adds an extra-legroom seat.
-      AM Plus is not sold on the 13:55, which is why the time moved.
-      Booking link is on the flights page. Price it on aeromexico.com and
-      nowhere else: this fare has been recorded wrong twice from third-party
-      ladders. Re-checked on 3 November and unchanged to the cent.
-
-  - id: book-cun-transfer
-    title: Book one private van, Cancun airport to Dreams Jade and back
+  - id: jade-balance
+    title: Dreams Jade balance at the front desk on 3 January
     status: todo
     why_now: >
-      Priced 3 November and it is the cheap option only while all six are on
-      one flight, which they are: AM 536, landing 18:36 on 3 January.
-      One Toyota Hiace class van, private, round trip, $100 on the Premium
-      fare at eTransfers, which is $16.67 each at six. Premium rather than
-      the $94 Economy fare because it cancels free up to 24 hours before and
-      nothing on the beach leg is committed yet.
-      Do not plan on Uber. It is not permitted to pick up at Cancun airport,
-      and the app's airport product dispatches a union taxi at taxi prices.
-      Give the operator the flight number so the driver tracks the arrival.
-      AMSTAR, the resort's own operator, was emailed on 3 November and
-      quoted $184 round trip for a van of up to six on 4 November. That is
-      $84 above eTransfers for the same journey, so the resort's provider
-      does not win on price. Full comparison in docs/transport.md.
-      Waiting on one answer before anything is booked. The return is not
-      one departure: one passenger flies at 13:50 and four at 15:15. The
-      plan is to absorb that with a single pickup sized to the earlier
-      flight, leaving the resort about 10:15, rather than paying for a
-      second run. A follow-up to AMSTAR is drafted and waiting to send,
-      asking whether that single early pickup is still $184 or carries a
-      surcharge, and what two pickups would cost as a fallback.
-      That plan also means single_b's unreported return no longer holds
-      this up. Any Friday departure at or after 15:15 rides the same van.
-      Only something earlier than 13:50 would put a second vehicle back on
-      the table.
+      $6,736 is due at check-in, on Ryan's card. Nobody else pays the resort
+      anything.
+
+  - id: casa-km-early-checkin
+    title: Ask Casa KM about an early check-in or a bag drop on 29 December
+    status: todo
+    why_now: >
+      Check-in opens at 16:00 and the group is out of the airport around
+      14:00, with lucha libre at 17:45.
+
+  - id: bubba-cun-terminal
+    title: Get the terminal for the 15:21 to Tijuana on 8 January
+    status: todo
+    why_now: >
+      The van is booked to Terminal 3, where Delta leaves from. A second stop
+      is up to the driver, so ask before the day.
 
   - id: decide-nye
     title: Decide the New Year's Eve plan
@@ -91,21 +48,13 @@ dated:
   - id: nye-quiet-hours
     title: Settle the rooftop at midnight with the host
     status: todo
-    date: 2026-11-01
+    date: 2026-12-29
     why: >
       The confirmation lists quiet hours 22:00 to 08:00, which the listing's
       rules summary did not show. Midnight on the rooftop on 31 December sits
       inside that window. Message Manuel and get an explicit yes in the Airbnb
       thread, in writing, before building the night around the roof. There are
       exterior cameras on the property, so this is not a rule to test quietly.
-
-  - id: casa-km-second-payment
-    title: Second Casa KM payment of $2,251.42 comes out
-    status: todo
-    date: 2026-12-14
-    why: >
-      Auto-charges to Google Pay. Collect from everyone before this date, not
-      after. It lands eight days before the 22 December refund cliff.
 
   - id: nye-menus-2026
     title: Pull the 2026 New Year's Eve takeaway menus
@@ -231,24 +180,6 @@ decisions_needed:
       party can move freely inside that range, but a ninth yes cannot be
       absorbed online and would mean emailing the restaurant directly.
 
-  - id: book-jade
-    title: Book the four Dreams Jade rooms direct, once the group confirms
-    status: todo
-    date: 2026-11-10
-    why_now: >
-      The build is decided and the price is quoted. What is left is the
-      group saying yes to the number and the two payment questions coming
-      back from the resort.
-      Four Junior Suites Ocean View, King bed in every one, 3 to 8 January,
-      $8,420 all in. Two rooms at double occupancy for the couples and two
-      at single occupancy for Christian and Bubba.
-      Four things must be on the reservations rather than assumed: the same
-      category on all four, a King in each, a note asking the front desk to
-      seat the group together, and Krysta's birthday on 2 January for the
-      complimentary amenity.
-      Holding costs nothing. Cancellation is free until three days before
-      arrival, so there is no reason to wait past the group's yes.
-
   - id: pick-jade-build
     title: Pick the room build at Dreams Jade
     status: done
@@ -276,19 +207,6 @@ decisions_needed:
       Neither changes the build, both change what people are asked to pay and
       when.
 
-  - id: book-via-prive
-    title: Decide whether to book Dreams Jade through a Hyatt Prive advisor
-    status: todo
-    detail: >
-      Prive is Hyatt's advisor-only program. Dreams is in it, five nights
-      clears its four-night minimum, and it reportedly adds a property credit
-      of roughly $100 per stay, a room upgrade confirmed at booking and a
-      welcome amenity, at the same rate as Hyatt's public flexible price.
-      Four reservations may mean four credits.
-      Every source for this is an agency or affiliate blog rather than Hyatt,
-      so get the credit and the upgrade in writing before paying. Worth one
-      conversation before booking direct.
-
   - id: solo-b-routing
     title: Decide the 3 January flight home from Mexico City
     status: todo
@@ -297,25 +215,6 @@ decisions_needed:
       save about $1,040 against the $1,893 Delta nonstop.
 
 housekeeping:
-  - id: collect-deposits
-    title: Collect the set amount from everyone
-    status: doing
-    detail: >
-      $2,346 a head for the six doing both legs, $304 for the one doing the
-      city only. Not a deposit and not an estimate: it is the four real
-      charges divided by the heads on each, and it reconciles to $6.46 of
-      rounding across the whole trip. Working in budget.yml
-      set_amount_back_check.
-      One traveller settled in full on 10 November, which is the first money
-      back and more than was asked for. Four groups to go. Who has paid is in
-      private/ledger.md and deliberately not in data/.
-      The forcing date is 14 December, when Casa KM takes $2,251.42 off Ryan's
-      card automatically whether or not anybody has paid him. That is the only
-      moment before the trip where the money has to actually be there.
-      A part payment is fine and is what "deposit" has always meant here.
-      There is no separate deposit figure to invent, because the total is
-      already exact.
-
   - id: tattoo-thursday
     title: Message both Puerto Morelos tattoo shops about Thursday 7 January
     status: todo
@@ -379,12 +278,49 @@ housekeeping:
       Post dress codes. Gin Gin Cibeles is formal attire and a couple of the
       others have codes.
 
+done:
+  - id: book-jade
+    title: Book the four Dreams Jade rooms direct
+    detail: >
+      Booked 4 November on a deposit of one night per room. The resort confirmed
+      all four reservations in writing on 5 November.
+
+  - id: book-cun-transfer
+    title: Book one private van, Cancun airport to Dreams Jade and back
+    detail: >
+      Booked with Amstar on 9 December, both directions. Pickup going home is
+      10:45 at the resort. See data/flight-tracker.yml.
+
+  - id: book-dtw-mex
+    title: Everybody book the flight into Mexico City
+    detail: >
+      All six on the beach leg are booked. The seventh arranges their own.
+
+  - id: book-mex-cun
+    title: Everybody on AM 536 to Cancun
+    detail: >
+      All six are on it, landing 18:36 on 3 January.
+
+  - id: casa-km-second-payment
+    title: Second Casa KM payment
+    detail: >
+      Came out on 14 December. The house is paid in full.
+
+  - id: book-via-prive
+    title: Decide whether to book Dreams Jade through a Hyatt Prive advisor
+    detail: >
+      No. Booked direct.
+
+  - id: collect-deposits
+    title: Collect the set amount from everyone
+    detail: >
+      Closed 22 December.
+
   - id: build-site
     title: Build the website from data/
-    status: todo
-    detail: Framework undecided. See docs/open-questions.md.
+    detail: >
+      Live, and rebuilt on every push.
 
-done:
   - id: book-lucha-dec29
     title: Book lucha libre for 29 December
     detail: >

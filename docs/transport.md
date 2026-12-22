@@ -1,5 +1,10 @@
 # Cancun airport to Dreams Jade
 
+> **Booked, 9 December 2026.** Amstar, one private 10 seat van both ways.
+> Arrival is 3 January off AM 536 at Terminal 4. Pickup home is 10:45 at
+> Dreams Jade on 8 January, dropping at Terminal 3. Everything below is the
+> comparison that led there, and its times and prices are out of date.
+
 Priced 3 November 2026, for six people landing together on AM 536 at **18:36
 on Sunday 3 January** and leaving together on **Friday 8 January**.
 

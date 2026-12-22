@@ -4,12 +4,12 @@
 # The September prices are kept in price_history below, because the two long
 # legs moved in opposite directions and the net is a saving.
 
-status: partly booked
+status: booked
 status_detail: >
-  Ryan and Krysta booked both long legs on 2026-11-01 as one Delta multi-city
-  record in Delta Comfort Classic: DL 646 outbound and DL 1911 home. Nobody
-  else has booked, and the Mexico City to Cancun leg is not bought for anyone.
-  Who is on what is tracked in data/flight-tracker.yml.
+  All six on the beach leg are booked as of 22 December 2026, and the
+  seventh arranges their own. Who is on what is in
+  data/flight-tracker.yml. The prices and buying advice below are the record
+  of how the choice was made.
 priced: 2026-11-01
 priced_previously: 2026-09-25
 preference: nonstop only, early to mid afternoon departures where possible
