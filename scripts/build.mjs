@@ -915,7 +915,7 @@ ${stayCard({
   linkText: 'Open the Airbnb listing',
   more: 'stays.html#casa-km',
   rows: [
-    ['Check in', `${esc(shortDate(casakm.checkin))}, from ${esc(casakm.checkin_time)}`],
+    ['Check in', `${esc(shortDate(casakm.checkin))}. ${esc(casakm.arrival_note)}`],
     ['Check out', `${esc(shortDate(casakm.checkout))}, by ${esc(casakm.checkout_time)}`],
     ['Getting in', esc(casakm.entry)],
     ['Contact', esc(casakm.contact)],
@@ -1228,7 +1228,7 @@ function buildStays() {
 <p><a class="bigline" href="${esc(casakm.url)}">Open the Airbnb listing</a></p>
 
 <div class="scroller"><table><tbody>
-<tr><th>Check in</th><td>${esc(longDate(casakm.checkin))}, from ${esc(casakm.checkin_time)}</td></tr>
+<tr><th>Check in</th><td>${esc(longDate(casakm.checkin))}. ${esc(casakm.arrival_note)}<br><small>The listing says ${esc(casakm.checkin_time)}</small></td></tr>
 <tr><th>Check out</th><td>${esc(longDate(casakm.checkout))}, before ${esc(casakm.checkout_time)}</td></tr>
 <tr><th>Getting in</th><td>${esc(casakm.entry)}</td></tr>
 <tr><th>Contact</th><td>${esc(casakm.contact)}</td></tr>

@@ -92,3 +92,11 @@ test('no build artefacts leaked into the copy', () => {
     assert.ok(!/\bundefined\b|\[object Object\]|\bNaN\b|\bnull\b/.test(text), f);
   }
 });
+
+test('arrival day goes straight from the airport to the house', () => {
+  const html = read('itinerary.html');
+  const day = html.slice(html.indexOf('id="2026-12-29"'), html.indexOf('id="2026-12-30"'));
+  assert.match(day, /Straight from the airport to Casa KM/);
+  assert.ok(!/late lunch near the house|16:00/.test(day));
+  assert.match(main, /come straight from the airport/);
+});

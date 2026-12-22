@@ -13,15 +13,11 @@ days:
       - time: "08:40"
         what: DL 646 departs Detroit, lands Mexico City 12:30
       - time: "14:00"
-        what: Out of the airport, late lunch near the house
+        what: Straight from the airport to Casa KM
         detail: >
-          Immigration plus transfer runs about 90 minutes, which is ahead of
-          check-in. Lunch fills the gap.
-      - time: "16:00"
-        what: Check in at Casa KM
-        detail: >
-          Check-in opens at 16:00, self entry. That leaves about an hour and a
-          quarter to drop bags and change before leaving for the evening.
+          The house will be ready early, so bags go straight there. Immigration
+          plus the ride runs about 90 minutes from landing. That leaves a few
+          hours to eat, settle in and change before the evening.
       - time: "17:45"
         what: Lucha libre with El Taco Club, booked
         detail: >

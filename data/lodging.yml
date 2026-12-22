@@ -645,6 +645,9 @@ cdmx_front_runner:
   rating: 4.99
   reviews: 139
   checkin_time: "16:00"
+  # The co-host confirmed on 22 December 2026 that the house is
+  # ready from Monday 28 December. The listing still says 16:00.
+  arrival_note: Ready early, so come straight from the airport
   checkout_time: "11:00"
   entry: Self check-in with a smart lock. Ryan has the address and the code.
   contact: Through the Airbnb message thread, which Ryan holds.
