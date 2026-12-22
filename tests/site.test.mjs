@@ -57,6 +57,7 @@ test('both stays read as booked, with links and numbers', () => {
   assert.match(stays, /href="https:\/\/www\.airbnb\.com\/rooms\/881238784886784781"/);
   assert.match(stays, /href="https:\/\/www\.hyatt\.com\/dreams\/[^"]+"/);
   assert.match(stays, /href="tel:\+529988728888"/);
+  assert.match(stays, /href="tel:\+18662373267"/);
 });
 
 test('flights on the home page are folded shut', () => {
