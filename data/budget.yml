@@ -196,7 +196,7 @@ cdmx:
     - item: Taco day, 30 December
       per_person: 40
       status: estimate
-      note: Replaces the Sabores food tour, which would have been about $115 each.
+      note: Replaces the Sabores food tour, which would have been about $115 each. The route is in data/taco-tour.yml.
 
     - item: Museums and city transport
       per_person: 50

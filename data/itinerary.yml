@@ -51,6 +51,8 @@ days:
     kind: city
     title: Taco day
     summary: Six taco stops, an afternoon on foot and an evening by car, no reservations
+    href: tacos.html
+    link_text: Open the taco walk, with the route, what to order and the backups
     events:
       - time: "11:15"
         what: Meet at the house, then Tacos de Canasta Don Quique at 11:30
