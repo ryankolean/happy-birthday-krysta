@@ -72,6 +72,8 @@ const PAGE_REFS = [
   [/data\/tasks\.yml/g, 'tasks.html', 'the to do list'],
   [/data\/flights\.yml/g, 'flights.html', 'the flights table'],
   [/data\/places\.yml/g, 'map.html', 'the map'],
+  [/data\/taco-tour\.yml/g, 'tacos.html', 'the taco walk'],
+  [/\btaco day\b/g, 'tacos.html', 'taco day'],
 ];
 
 // Runs on text that has already been escaped, so anything it inserts is the
@@ -969,6 +971,7 @@ function buildItinerary() {
     b += `<div class="block${cls}" id="${esc(iso(d.date))}">
   <div class="bhead"><span class="bdate">${esc(shortDate(d.date))}</span><span class="btitle">${esc(d.title)}</span></div>`;
     if (d.summary) b += `<p class="bsum">${esc(d.summary)}</p>`;
+    if (d.href) b += `<p class="bsum"><a href="${esc(d.href)}">${esc(d.link_text || 'The full plan')}</a></p>`;
     if (d.events) {
       b += `<ul class="runs">`;
       for (const e of d.events) {
@@ -2155,7 +2158,7 @@ function buildTacos() {
   </div>
 </header>
 
-<p class="lede">A canasta breakfast near the house, then a walk up through Roma Sur into Roma Norte. Add, drop and reorder stops below and the walking recomputes. Your version lives in this page's address, so <strong>copy the link</strong> to share it; nobody else's route changes until they open yours.</p>
+<p class="lede">A canasta breakfast near the house, then a walk up through Roma Sur into Roma Norte, a rest at the house, and two evening counters by car. Add, drop and reorder stops below and the walking recomputes. Your version lives in this page's address, so <strong>copy the link</strong> to share it; nobody else's route changes until they open yours.</p>
 
 <div class="tw-bar">
   <button type="button" class="tw-btn tw-btn--main" id="tw-copy">Copy link to this route</button>
@@ -2655,7 +2658,7 @@ function buildTacoSwipe() {
             : '') +
           (p.price_mxn ? `<h5>Price</h5><p>About ${esc(p.price_mxn)} MXN a taco.</p>` : '') +
           `<h5>Hours${hoursToday ? `, ${esc(hoursToday)} on ${esc(tourDayLabel)}` : ''}</h5>${week}` +
-          `<h5>On the plan</h5><p>${esc(role)}${seed?.at ? `, arriving ${esc(seed.at)}` : ''}.</p>` +
+          `<h5>On the plan</h5><p>${esc(role)}${seed?.at ? `, arriving ${esc(seed.at)}` : ''}. <a href="tacos.html">See the taco walk</a>.</p>` +
           (p.note ? `<h5>Notes</h5><p>${nt(p.note)}</p>` : '') +
           tagsHtml(p) +
           linkList(p) +

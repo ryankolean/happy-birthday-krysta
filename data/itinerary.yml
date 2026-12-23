@@ -50,16 +50,29 @@ days:
     leg: cdmx
     kind: city
     title: Taco day
-    summary: Street food on foot, all day, no reservations
+    summary: Six taco stops, an afternoon on foot and an evening by car, no reservations
+    href: tacos.html
+    link_text: Open the taco walk, with the route, what to order and the backups
     events:
-      - time: all day
-        what: Street food crawl through Roma Norte and Condesa, working outward
+      - time: "11:15"
+        what: Meet at the house, then Tacos de Canasta Don Quique at 11:30
         detail: >
           Replaces the guided Sabores food tour that was penciled in. Saves about
-          $115 each and is closer to what Krysta actually asked for.
-      - time: evening
-        what: Keep it casual, or Cuina on Tabasco 46, a four minute walk
-        detail: No tasting menu on a day spent eating tacos.
+          $115 each and is closer to what Krysta actually asked for. Don Quique
+          closes at 15:00 and on weekends, which is why it goes first.
+      - time: "12:40"
+        what: Los Parados, then Taqueria Orinoco at 13:50 and Carinito Tacos at 14:40, all on foot
+        detail: >
+          Los Parados is standing only, so go as a four and a three. Tacos
+          Atarantados next to Orinoco is the optional extra, skipped after about 15:30.
+      - time: "15:45"
+        what: Back to the house to rest
+      - time: "18:30"
+        what: Tacos El Paisa in San Rafael, then Los Cocuyos in Centro at about 19:30, by car
+        detail: >
+          This is dinner, so no restaurant tonight. El Califa de Leon is the
+          optional extra near El Paisa if the line is short. Bring 400 to 500 MXN
+          each in cash for the day.
       - time: late
         what: Drinks at Owl Bar, the Condesa speakeasy
         detail: Opens Wednesdays, 18:00 to 02:00.

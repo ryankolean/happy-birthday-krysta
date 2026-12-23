@@ -727,9 +727,12 @@ places:
     category: taco
     protein: [pork]
     address: Cordoba 113, Roma Norte, Cuauhtemoc, Ciudad de Mexico
+    # lat and lon: Google Maps' own pin for Cordoba 113, read 23 December 2026
+    lat: 19.4180039
+    lon: -99.1586315
     neighborhood: Roma Norte
-    hours: { mon: "13:00-01:00", tue: "13:00-01:00", wed: "13:00-01:00", thu: "13:00-01:00", fri: "13:00-02:00", sat: "13:00-02:00", sun: "13:00-01:00" }
-    hours_source: El Universal Menu, December 2024; nothing newer gives hours
+    hours: { mon: "08:00-01:00", tue: "08:00-01:00", wed: "08:00-01:00", thu: "08:00-02:00", fri: "08:00-05:00", sat: "08:00-05:00", sun: "08:00-00:00" }
+    hours_source: Google Maps (Cordoba 113), read 23 December 2026
     note: >
       Rated 8.5/10. Al pastor over real charcoal, which is rarer than it should
       be here. Monterrey-style. This pin is the Cordoba 113 branch the taco
@@ -814,10 +817,13 @@ places:
     category: taco
     url: https://taqueriaorinoco.com/
     protein: [pork]
-    address: Taqueria Orinoco, Roma Norte, Ciudad de Mexico
+    address: Avenida Alvaro Obregon 100, Roma Norte, Cuauhtemoc, Ciudad de Mexico
+    # lat and lon: Google Maps' own pin for the Alvaro Obregon 100 branch, read 23 December 2026
+    lat: 19.418174
+    lon: -99.1591691
     neighborhood: Roma Norte
-    hours: { mon: "12:00-04:00", tue: "12:00-04:00", wed: "12:00-04:00", thu: "12:00-04:00", fri: "12:00-04:00", sat: "12:00-04:00", sun: "12:00-04:00" }
-    hours_source: Time Out Mexico 2017 via TRAVEL-28, stale
+    hours: { mon: "13:00-03:30", tue: "13:00-03:30", wed: "13:00-03:30", thu: "13:00-04:00", fri: "13:00-05:30", sat: "13:00-05:30", sun: "13:00-03:30" }
+    hours_source: Google Maps (Alvaro Obregon 100), read 23 December 2026
     note: >
       Starred as actually eaten. Open very late. Al pastor off the trompo is
       the order, and a friend in the city in November picks the gringa
@@ -862,11 +868,12 @@ places:
     address: Bolivar 56, Centro, Cuauhtemoc, Ciudad de Mexico
     neighborhood: Centro
     hours: { mon: "00:00-23:59", tue: "00:00-23:59", wed: "00:00-23:59", thu: "00:00-23:59", fri: "00:00-23:59", sat: "00:00-23:59", sun: "00:00-23:59" }
-    hours_source: Michelin guide and Chilango, open 24 hours, read 13 November 2026; price is the pastor taco per El Imparcial, August 2025
+    hours_source: Michelin guide and Chilango, open 24 hours, read 13 November 2026, and Google Maps still shows 24 hours on 23 December 2026; price is the pastor taco per El Imparcial, August 2025
     note: >
       Open around the clock. Suadero and the offal cuts. Michelin gives
-      Simon Bolivar 67, but OpenStreetMap, Time Out and Chilango all put the
-      stand at 56, so the pin stays there.
+      Simon Bolivar 67 and Google Maps gives 59, but OpenStreetMap, Time Out
+      and Chilango all put the stand at 56. All three are on the same block,
+      so the pin stays at 56.
     source: instagram @itsalanbarr
 
   - name: Tacos El Paisa
@@ -987,11 +994,13 @@ places:
       - "frijol"
     category: taco
     address: Avenida Coyoacan 512, Del Valle, Benito Juarez, Ciudad de Mexico
-    precision: approximate
+    # lat and lon: Google Maps' own pin, read 23 December 2026
+    lat: 19.3907217
+    lon: -99.1660487
     neighborhood: Del Valle
-    hours: { mon: "09:00-14:00", tue: "09:00-14:00", wed: "09:00-14:00", thu: "09:00-14:00", fri: "09:00-14:00" }
-    hours_source: Time Out Mexico, August 2021, the newest source found; weekends not given
-    note: Taco tour stop 1 (canasta breakfast). Holiday closures unverified. Time Out had them at 7 MXN a taco in 2021; about 20 to 30 MXN now is an estimate. Cash.
+    hours: { mon: "09:00-15:00", tue: "09:00-15:00", wed: "09:00-15:00", thu: "09:00-15:00", fri: "09:00-15:00" }
+    hours_source: Google Maps, read 23 December 2026, closed Saturday and Sunday; only 24 and 25 December flagged as possibly different
+    note: Taco tour stop 1 (canasta breakfast). A review had them at 9 MXN a taco in November 2023. Cash.
 
   - name: Tacos Joven
     # known_for and order: Chilango 20 Feb 2026, researched 13 November 2026
