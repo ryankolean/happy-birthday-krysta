@@ -2155,7 +2155,7 @@ function buildTacos() {
   </div>
 </header>
 
-<p class="lede">A canasta breakfast near the house, then a walk up through Roma Sur into Roma Norte. Add, drop and reorder stops below and the walking recomputes. Your version lives in this page's address, so <strong>copy the link</strong> to share it; nobody else's route changes until they open yours.</p>
+<p class="lede">A canasta breakfast near the house, then a walk up through Roma Sur into Roma Norte, a rest at the house, and two evening counters by car. Add, drop and reorder stops below and the walking recomputes. Your version lives in this page's address, so <strong>copy the link</strong> to share it; nobody else's route changes until they open yours.</p>
 
 <div class="tw-bar">
   <button type="button" class="tw-btn tw-btn--main" id="tw-copy">Copy link to this route</button>
