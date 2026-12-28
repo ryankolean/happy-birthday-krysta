@@ -43,7 +43,7 @@ test('the planning pages are only in the menu, not in the top row', () => {
 
 test('the home page leads with the eleven days', () => {
   const order = [...main.matchAll(/<h2 id="([^"]+)"/g)].map((m) => m[1]);
-  assert.deepEqual(order, ['calendar', 'places', 'lodging', 'flights']);
+  assert.deepEqual(order, ['calendar', 'places', 'weather', 'lodging', 'flights']);
   assert.equal([...main.matchAll(/class="day /g)].length, 11);
 });
 
@@ -58,6 +58,14 @@ test('both stays read as booked, with links and numbers', () => {
   assert.match(stays, /href="https:\/\/www\.hyatt\.com\/dreams\/[^"]+"/);
   assert.match(stays, /href="tel:\+529988728888"/);
   assert.match(stays, /href="tel:\+18662373267"/);
+});
+
+test('the forecast covers every day at both stops and says when it was read', () => {
+  const w = main.slice(main.indexOf('id="weather"'), main.indexOf('id="lodging"'));
+  assert.equal([...w.matchAll(/class="wx"/g)].length, 2);
+  assert.equal([...w.matchAll(/% chance of rain/g)].length, 12);
+  assert.match(w, /Forecast from AccuWeather, read \w{3} \d+ \w{3}/);
+  assert.equal([...w.matchAll(/href="https:\/\/www\.accuweather\.com\//g)].length, 2);
 });
 
 test('flights on the home page are folded shut', () => {

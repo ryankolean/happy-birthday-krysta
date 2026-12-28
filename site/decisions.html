@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="assets/style.css?v=5e354aa2">
+<link rel="stylesheet" href="assets/style.css?v=413dfb26">
 </head>
 <body>
 <nav class="topnav"><div class="navinner"><div class="navlinks"><a href="index.html">The trip</a><a href="itinerary.html">Itinerary</a><a href="flights.html">Flights</a><a href="stays.html">Accommodations</a><a href="dining.html">Birthday</a><a href="nye.html">New Year's Eve</a></div><details class="navmenu"><summary>Maps</summary><div class="navpanel"><a href="map.html">Mexico City map</a><a href="riviera-map.html">Puerto Morelos map</a></div></details><details class="navmenu here"><summary>More</summary><div class="navpanel"><a href="decisions.html" aria-current="page">Decisions</a><a href="open-questions.html">Open questions</a><a href="tasks.html">To do</a><a href="costs.html">Costs</a><a href="results.html">Taco votes</a><a href="tacos.html">Taco walk</a></div></details></div></nav>
@@ -27,6 +27,9 @@
 <div class="wrap">
 <div class="prose" style="padding-top:44px"><h1>Decision log</h1>
 <p>What was decided, and what it beat. Newest first.</p>
+<h2>A forecast on the front page, 28 December 2026</h2>
+<p><strong>The front page now carries the weather for both stops, between where we are going and where we are staying.</strong> One card per stop, one row per day, for exactly the days the group is there.</p>
+<p><strong>It is a dated snapshot, not a live feed.</strong> The page prints the source and the day it was read, and each card links to the current forecast. It beat calling a weather service from the page, which would add an outside dependency the day before the group flies.</p>
 <h2>The house goes on the map by street, 28 December 2026</h2>
 <p><strong>Casa KM&#39;s pin is the building on Adolfo Prieto rather than the middle of Colonia del Valle.</strong> Decided the day before the group flew, because the site is what everybody opens on a pavement and a neighbourhood centroid does not get anyone to a door. It reverses the rule that had stood in CLAUDE.md since the first commit.</p>
 <p><strong>The apartment number is not on the site and the street is.</strong> That was the choice: the full address including the unit, the street alone, or keeping everything in the group chat. The street won because the site is public and permanent, and a public page saying which building six people are in for five nights is a different exposure from one saying which apartment. The unit, the door code and the host&#39;s phone stay in <code>private/casa-km-booking.md</code>.</p>

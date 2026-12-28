@@ -17,6 +17,7 @@ const travelers = load('travelers.yml');
 const flights = load('flights.yml');
 const flightTracker = load('flight-tracker.yml');
 const lodging = load('lodging.yml');
+const weather = load('weather.yml');
 const placesDoc = load('places.yml');
 const geocache = JSON.parse(readFileSync(join(root, 'data', 'geocache.json'), 'utf8'));
 const itinerary = load('itinerary.yml');
@@ -322,6 +323,15 @@ summary:focus-visible { outline: 2px solid var(--marigold); outline-offset: -2px
 .hl { list-style: none; margin: 0 0 16px; padding: 0; font-size: 14.5px; }
 .hl li { padding: 9px 0; border-top: 1px solid var(--rule); }
 .hl .t { display: block; font-family: var(--f-mono); font-size: 11px; color: var(--muted); }
+
+/* forecast rows */
+.wx { list-style: none; margin: 0 0 16px; padding: 0; font-size: 14.5px; }
+.wx li { display: grid; grid-template-columns: 76px minmax(0, 1fr) auto; gap: 12px; align-items: baseline; padding: 9px 0; border-top: 1px solid var(--rule); }
+.wx .t { font-family: var(--f-mono); font-size: 11px; color: var(--muted); }
+.wx .sky { color: var(--ink); }
+.wx small { display: block; font-size: 12.5px; color: var(--muted); }
+.wx .deg { font-family: var(--f-mono); font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.wx .deg b { color: var(--ink); font-weight: 600; }
 
 /* folds */
 .fold { border-top: 1px solid var(--rule-firm); }
@@ -852,6 +862,27 @@ function flightFold(date, title) {
   return `<details class="fold"><summary><span class="fdate">${esc(shortDate(date))}</span> ${esc(title)}</summary><ul class="flist">${rows.join('')}</ul></details>`;
 }
 
+// One stop's forecast. The days have to be exactly the days we are there, so a
+// date that moves in trip.yml breaks the build instead of leaving a gap.
+function weatherCard(w) {
+  const leg = trip.legs.find((l) => l.id === w.leg);
+  const want = itinerary.days.map((d) => iso(d.date)).filter((d) => d >= iso(leg.arrive) && d <= iso(leg.depart));
+  const got = w.days.map((d) => iso(d.date));
+  if (got.join() !== want.join()) throw new Error(`weather.yml: ${w.leg} has ${got.join(', ')}, the trip has ${want.join(', ')}`);
+  return `<div class="card ${esc(w.leg)}">
+  <h3>${esc(w.place)}</h3>
+  <p class="cardsub">${esc(shortDate(leg.arrive))} to ${esc(shortDate(leg.depart))}. ${esc(w.gist)}</p>
+  <ul class="wx">${w.days
+    .map(
+      (d) =>
+        `<li><span class="t">${esc(shortDate(d.date))}</span><span class="sky">${esc(d.sky)}<small>${esc(d.rain)}% chance of rain</small></span><span class="deg"><b>${esc(d.high)}°</b> ${esc(d.low)}°</span></li>`
+    )
+    .join('')}</ul>
+  <p>${esc(w.pack)}</p>
+  <p><a class="bigline" href="${esc(w.url)}">Latest ${esc(w.place)} forecast</a></p>
+</div>`;
+}
+
 function buildIndex() {
   const cdmxLeg = trip.legs.find((l) => l.id === 'cdmx');
   const rivLeg = trip.legs.find((l) => l.id === 'riviera');
@@ -907,8 +938,15 @@ function buildIndex() {
   }
   b += `</div>`;
 
+  // weather
+  b += `<h2 id="weather"><span class="num">03</span>What the weather looks like</h2>
+<div class="cards">
+${weather.legs.map(weatherCard).join('\n')}
+</div>
+<p class="caveat">High and low in Fahrenheit. Forecast from ${esc(weather.source)}, read ${esc(shortDate(weather.as_of))}. This page does not update it. ${esc(tidy(weather.outlook))}</p>`;
+
   // stays
-  b += `<h2 id="lodging"><span class="num">03</span>Where we are staying</h2>
+  b += `<h2 id="lodging"><span class="num">04</span>Where we are staying</h2>
 <div class="cards">
 ${stayCard({
   name: casakm.name,
@@ -941,7 +979,7 @@ ${stayCard({
 </div>`;
 
   // flights
-  b += `<h2 id="flights"><span class="num">04</span>Flights</h2>
+  b += `<h2 id="flights"><span class="num">05</span>Flights</h2>
 <p class="lede">All six of us going on to the beach are booked. Tap a date for who is on what. Times are local to each airport.</p>
 ${flightFold('2026-12-29', 'Into Mexico City')}
 ${flightFold('2027-01-03', 'Mexico City to Cancun, six of us together')}

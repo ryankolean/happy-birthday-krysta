@@ -1,0 +1,45 @@
+# The forecast on the front page, one block per leg, in the order of trip.yml.
+#
+# This is a snapshot. Nothing on the site refreshes it, so every date it was
+# read and where it came from is printed next to it. To update it, open each
+# `url`, copy the days across, and move `as_of`.
+#
+# Temperatures are Fahrenheit. `rain` is the percent chance for the day.
+# `sky` is the source's wording shortened, not a judgement of our own.
+
+source: AccuWeather
+as_of: 2026-12-28
+
+# Cross checked against meteoblue the same day. Highs and lows agree within
+# four degrees at both stops. Rain agrees too, except on 8 January, where
+# AccuWeather says 4 percent and meteoblue says 55.
+outlook: >
+  The beach days are six to eleven days out from that reading, so treat the
+  rain there as a guide and tap through for the latest before you go.
+
+legs:
+  - leg: cdmx
+    place: Mexico City
+    gist: Sunny, dry and mild by day, cold at night.
+    pack: Bring a real layer for evenings. The house has no heating.
+    url: https://www.accuweather.com/en/mx/mexico-city/242560/daily-weather-forecast/242560
+    days:
+      - { date: 2026-12-29, sky: Sun and some cloud, high: 71, low: 47, rain: 1 }
+      - { date: 2026-12-30, sky: Hazy sun, high: 72, low: 44, rain: 0 }
+      - { date: 2026-12-31, sky: Hazy sun, high: 75, low: 45, rain: 0 }
+      - { date: 2027-01-01, sky: Hazy sun, high: 76, low: 47, rain: 0 }
+      - { date: 2027-01-02, sky: Hazy sun, high: 77, low: 48, rain: 0 }
+      - { date: 2027-01-03, sky: Hazy sun, high: 76, low: 48, rain: 1 }
+
+  - leg: riviera
+    place: Puerto Morelos
+    gist: Low 80s and warm at night, with a better than even chance of rain most days.
+    pack: Bring a light rain jacket. Thursday looks the wettest.
+    url: https://www.accuweather.com/en/mx/puerto-morelos/235060/daily-weather-forecast/235060
+    days:
+      - { date: 2027-01-03, sky: "Mostly cloudy, early rain", high: 81, low: 67, rain: 55 }
+      - { date: 2027-01-04, sky: "Sun and cloud, early shower", high: 82, low: 68, rain: 55 }
+      - { date: 2027-01-05, sky: "Partly sunny, a shower", high: 82, low: 70, rain: 55 }
+      - { date: 2027-01-06, sky: "Partly sunny, showers", high: 83, low: 69, rain: 55 }
+      - { date: 2027-01-07, sky: Rain, high: 83, low: 69, rain: 75 }
+      - { date: 2027-01-08, sky: Mostly sunny, high: 81, low: 67, rain: 4 }
