@@ -2,6 +2,15 @@
 
 What was decided, and what it beat. Newest first.
 
+## The house goes on the map by street, 28 December 2026
+
+**Casa KM's pin is the building on Adolfo Prieto rather than the middle of Colonia del Valle.** Decided the day before the group flew, because the site is what everybody opens on a pavement and a neighbourhood centroid does not get anyone to a door. It reverses the rule that had stood in CLAUDE.md since the first commit.
+
+**The apartment number is not on the site and the street is.** That was the choice: the full address including the unit, the street alone, or keeping everything in the group chat. The street won because the site is public and permanent, and a public page saying which building six people are in for five nights is a different exposure from one saying which apartment. The unit, the door code and the host's phone stay in `private/casa-km-booking.md`.
+
+**What it cost to be vague until now.** Every walking figure on the map page was a deliberate worst case, measured from a point about half a kilometre further from Roma than the flat actually is, with a paragraph explaining that the real numbers were better. Both the pessimism and the paragraph are gone.
+
+**Coordinates are hand set.** No geocoder resolves the street number; OpenStreetMap has Calle Adolfo Prieto as four segments over a kilometre with no house numbers on any of them. The pin uses the booking confirmation's own directions link, cross checked against Google's point for number 128, which sits 63 metres away on the same block.
 ## Taco day route set: six stops, two halves, 23 December 2026
 
 **Wednesday 30 December, meet at 11:15.** Don Quique, Los Parados, Taqueria Orinoco and Carinito Tacos on foot through the afternoon, a rest at the house from about 15:45, then Tacos El Paisa at 18:30 and Los Cocuyos at about 19:30 by car. Tacos Atarantados and El Califa de Leon are optional extras beside the route.

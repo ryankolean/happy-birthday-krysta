@@ -6,7 +6,9 @@ Planning repo for Krysta's 35th birthday trip to Mexico, 29 Dec 2026 to 8 Jan 20
 
 **This repo is private and must stay that way unless the PII question in `docs/open-questions.md` is resolved first.** A public trip itinerary broadcasts the exact dates eight people's homes are empty.
 
-**Never commit:** street addresses, confirmation numbers, flight record locators, card or payment details, surnames, dates of birth, passport numbers, phone numbers of travelers, home addresses. Those go in `private/`, which is gitignored. Repo history is forever, so this discipline starts at the first commit.
+**Never commit:** confirmation numbers, flight record locators, card or payment details, surnames, dates of birth, passport numbers, phone numbers of travelers, home addresses, and the apartment number of anywhere we are staying. Those go in `private/`, which is gitignored. Repo history is forever, so this discipline starts at the first commit.
+
+The one street address that is committed is Casa KM's, and only the street: see the map rule below. A traveller's own home address is never committed under any circumstances.
 
 **First names are fine, surnames are not.** Ryan decided this on 1 November 2026, because roles alone made the data unreadable when coordinating seven people. A first name plus a trip date is weak identification; a full legal name plus the dates a house is empty is not. So a bare first name is fine in `data/` and on the site, while `Firstname Lastname` is not and lives only in `private/roster.md`. The role ids stay as the keys, because the whole repo is wired to them.
 
@@ -55,9 +57,11 @@ Categories are fixed in the `categories` block at the top of `places.yml`. Addin
 
 **`michelin` is what the guide says, not what the restaurant says.** It was set by reading the guide's own Mexico selection on 10 November 2026 and matching it against this file, so a missing key means the guide does not list the place. Do not set it from a note, a news story or a reel: the first pass did, and it both starred El Califa de Leon, which lost its star in the 2026 guide, and left La Once Mil blank, which is the taqueria that took it. `data/places.yml` says how to redo the read. `protein` is the opposite kind of field: set it where the note already says what the order is, and leave it alone otherwise.
 
-**Never put the exact Airbnb address on the map.** The `stay` pin is deliberately the middle of whichever neighbourhood we are staying in, with `precision: approximate`, and the page says so. That stays true after booking. Airbnb's own published circle is roughly 150m and narrows the house to a block, so do not use it either, even though the listing page exposes it.
+**The stay pin is the building, and never the apartment.** Ryan decided this on 28 December 2026, the day before the group flew, and it reverses the rule that stood here until then. Casa KM is `Adolfo Prieto 128, Del Valle Norte` in `data/places.yml`, with no `precision` key, so the pin is solid and the map search on it lands on the door. The apartment number, the door code and the host's phone are in `private/casa-km-booking.md` and do not go in a tracked file.
 
-Because the pin is coarser than the house, every walk figure on the map is a floor. The map page prints both the pinned number and the one measured from the listing's circle, so nobody reads the pessimistic figure as the real one.
+The line being drawn is building against unit. A public repo saying which building six people sleep in is a different thing from one saying which apartment, and only the first is worth the group being able to find the place. The old rule put a neighbourhood centroid on the map and made every walking figure a deliberate worst case; both of those are gone, and the walk figures are now measured from the door.
+
+**Coordinates for the house are set by hand and must not be re-geocoded.** No geocoder resolves the street number: OpenStreetMap carries Calle Adolfo Prieto as four segments over about a kilometre with no house numbers on any of them, so a lookup lands on a street centroid up to half a kilometre out. The `lat`/`lon` in `places.yml` come from the booking confirmation's own directions link, cross checked on 28 December 2026 against Google's point for number 128, which sits 63 metres away on the same block. An entry carrying `lat`/`lon` is skipped by `npm run geocode`, which is what keeps them.
 
 **Validate what the geocoder matched, not just that it returned something.** `Del Valle Norte, Benito Juarez, Mexico City` resolved to Avenida Division del Norte, 2.35 km from the colonia, and passed the bounding-box check because it is still inside the city. Check `matched` in `data/geocache.json` names the place you asked for, and purge the entry if it does not.
 

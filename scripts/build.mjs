@@ -1206,6 +1206,7 @@ function buildTasks() {
 function buildStays() {
   const jade = lodging.properties.find((p) => p.id === 'jade');
   const casakm = lodging.cdmx_front_runner;
+  const casakmPlace = placesDoc.places.find((p) => p.name === casakm.name);
   const r = budget.riviera;
 
   const bullets = (arr) => `<ul>${arr.map((x) => `<li>${nt(x)}</li>`).join('')}</ul>`;
@@ -1231,6 +1232,7 @@ function buildStays() {
 <p><a class="bigline" href="${esc(casakm.url)}">Open the Airbnb listing</a></p>
 
 <div class="scroller"><table><tbody>
+<tr><th>Address</th><td><strong>${esc(casakmPlace ? casakmPlace.address : '')}</strong><br><small>The apartment number and the door code are on the confirmation and in the group chat, not on this site.</small></td></tr>
 <tr><th>Check in</th><td>${esc(longDate(casakm.checkin))}. ${esc(casakm.arrival_note)}<br><small>The listing says ${esc(casakm.checkin_time)}</small></td></tr>
 <tr><th>Check out</th><td>${esc(longDate(casakm.checkout))}, before ${esc(casakm.checkout_time)}</td></tr>
 <tr><th>Getting in</th><td>${esc(casakm.entry)}</td></tr>
@@ -1549,16 +1551,17 @@ const linkLabel = (u) => {
 // The one link that can always be generated rather than researched. It is a
 // search, not a claim about a listing id, so it cannot rot the way a copied
 // place URL does, and what it lands on carries the phone, the hours and
-// whatever website the business itself has registered. Skipped only on the
-// stay pin, which is deliberately the middle of a neighbourhood: pointing a
-// map search at it would undo the whole reason it is vague. Everywhere else
-// an approximate pin just means the street number did not geocode, and a
-// search on the name is exactly what fixes that.
+// whatever website the business itself has registered. It used to be skipped
+// on a stay pin that was deliberately a neighbourhood centroid; the house is
+// on the map by street as of 28 December 2026, so the search is the thing that
+// gets somebody to the door. The stay pin searches its address alone, because
+// Casa KM is our name for the flat and not a business Google has ever heard
+// of, and a made up name in the query only confuses the result.
 const mapsSearch = (p) =>
-  p.category === 'stay' && p.precision === 'approximate'
-    ? null
-    : 'https://www.google.com/maps/search/?api=1&query=' +
-      encodeURIComponent([p.name, p.address].filter(Boolean).join(', '));
+  'https://www.google.com/maps/search/?api=1&query=' +
+  encodeURIComponent(
+    (p.category === 'stay' ? [p.address] : [p.name, p.address]).filter(Boolean).join(', ')
+  );
 
 // encodeURI on a string that already carries percent escapes turns %2C into
 // %252C and breaks the link. The generated map search is encoded at the point
@@ -1795,6 +1798,7 @@ function buildMap(region = 'cdmx') {
       lat: p.lat,
       lon: p.lon,
       hood: esc(p.neighborhood || ''),
+      addr: p.category === 'stay' ? esc(p.address || '') : '',
       note: nt(p.note || ''),
       artistsNote: nt(p.artists_note || ''),
       artists: artistList(p.artists),
@@ -1895,13 +1899,13 @@ ${badgeKey}
 <p class="caveat">Michelin badges come from the guide's own Mexico selection, read on 10 November 2026: every restaurant it lists in the Mexico City boroughs and in Puerto Morelos. A place here with no badge is not in the guide. The protein discs are not a sweep like that, and mark the places whose notes already say what the order is.</p>
 <div id="map" role="application" aria-label="Map of trip locations"></div>
 <p class="caveat" id="faraway"></p>
-${region === 'cdmx' ? `<p class="caveat">Map data from OpenStreetMap. The house pin is the middle of ${esc(stay ? stay.neighborhood : 'the neighbourhood')} rather than the house, on purpose. The exact address stays off this site.</p>
+${region === 'cdmx' ? `<p class="caveat">Map data from OpenStreetMap. The house pin is the building on Adolfo Prieto, so every distance below is measured from the door rather than from the middle of ${esc(stay ? stay.neighborhood : 'the neighbourhood')}, which is what this map used to do. The apartment number is not on this site: it is in the group chat and on the confirmation.</p>
 
 <div class="note warn">
   <div class="nh">What basing in ${esc(stay ? stay.neighborhood : 'this area')} costs in walking</div>
   <p><strong>${walkable} of ${others.length}</strong> places are within a 2.5 km walk and ${nearView} sit inside the opening view. From the Oasis it was 48 of 67, because that house stood inside the Roma and Condesa restaurant cluster instead of ${romaKm} km south of it.</p>
   <p>${rosettaWalk} Budget for rides in the evenings: an Uber across that gap runs roughly MX$60 to MX$90.</p>
-  <p><strong>These walks are a worst case, not the real ones.</strong> The pin is the middle of ${esc(stay ? stay.neighborhood : 'the neighbourhood')} rather than the house, on purpose, and it sits about half a kilometre further from Roma than the flat actually does. Measured from the listing's own circle, 27 of ${others.length} are inside a 2.5 km walk rather than ${walkable}. Treat the figures below as the pessimistic end.</p>
+  <p><strong>These are the real walks now.</strong> Until 28 December the pin was the middle of ${esc(stay ? stay.neighborhood : 'the neighbourhood')} and every figure here was a deliberate worst case, roughly half a kilometre further from Roma than the flat actually is. The pin is the building from today, so what the table says is what you walk.</p>
 </div>` : `<p class="caveat">Map data from OpenStreetMap. Distances are straight-line from ${esc(stay ? stay.name : 'the resort')}; most of these are a short taxi, not a walk.</p>`}
 ${unresolved.length ? `<div class="note warn"><div class="nh">Not yet on the map</div><p>${unresolved.map((p) => esc(p.name)).join(', ')}. Add a more specific address in <code>data/places.yml</code> and run <code>npm run geocode</code>.</p></div>` : ''}
 
@@ -1957,6 +1961,7 @@ ${PIN_JS}
 
     var html = '<strong>' + p.n + '</strong>' + (p.star ? ' <span title="Starred">&#9733;</span>' : '');
     if (p.hood) html += '<br><span style="opacity:.7">' + p.hood + '</span>';
+    if (p.addr) html += '<br><strong>' + p.addr + '</strong>';
     if (p.c !== 'stay') {
       html += '<br><span style="opacity:.7">' +
         (p.walk ? p.walk + ' min walk' : p.km + ' km') + ' from ' + DATA.base + '</span>';
@@ -2366,11 +2371,11 @@ ${PIN_JS}
     route.forEach(function (id, i) { pos[id] = i + 1; });
 
     if (DATA.stay) {
-      var sEl = buildPinEl({ c: 'stay', approx: true, prot: [] }, DATA.stayColour, DATA.stayInk);
+      var sEl = buildPinEl({ c: 'stay', approx: false, prot: [] }, DATA.stayColour, DATA.stayInk);
       L.marker([DATA.stay.lat, DATA.stay.lon], {
         icon: L.divIcon({ html: sEl, className: '', iconSize: [size, size], iconAnchor: anchor }),
-        alt: 'The house, approximate', keyboard: false
-      }).bindTooltip('The house (approximate area)', { direction: 'top', offset: [0, -20] }).addTo(layer);
+        alt: 'The house', keyboard: false
+      }).bindTooltip('The house', { direction: 'top', offset: [0, -20] }).addTo(layer);
     }
 
     // Route line, dashed where a leg is a ride.

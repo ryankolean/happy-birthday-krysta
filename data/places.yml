@@ -78,17 +78,29 @@ categories:
 
 places:
   # ---------- where we are staying ----------
+  # The street went public on 28 December 2026, the day before the flight,
+  # reversing the rule that kept this pin on a neighbourhood centroid. The
+  # apartment number, door code and host phone stay in private/. CLAUDE.md has
+  # the rule and docs/decisions.md has why.
+  #
+  # lat/lon are hand set off the confirmation's own directions link, and that
+  # is why this entry carries them: no geocoder resolves the street number.
+  # OpenStreetMap has Calle Adolfo Prieto as four segments over about a
+  # kilometre with no house numbers on any of them, so a lookup lands on a
+  # street centroid up to half a kilometre out. Google's point for number 128
+  # is 63 m from these, on the same block, which is the cross check. An entry
+  # with lat/lon is skipped by `npm run geocode`, which is what keeps them.
   - name: Casa KM
     category: stay
-    address: Colonia del Valle, Benito Juarez, Ciudad de Mexico
+    lat: 19.39796
+    lon: -99.165877
+    address: Adolfo Prieto 128, Del Valle Norte, Benito Juarez, 03103, Ciudad de Mexico
     neighborhood: Del Valle Norte
-    precision: approximate
     note: >
-      Booked 18 October 2026. Pin is the middle of Colonia del Valle, good
-      enough for judging walking distance. The confirmation gives an exact
-      street address and coordinates; both are deliberately kept out of this
-      repo and off this map, along with anything that narrows the house to a
-      block. They are in the gitignored private folder.
+      Booked 18 October 2026, and paid off on 14 December. The pin is the
+      building, so every walking figure on this page is measured from the
+      door. The apartment number, the door code and the host's phone are not
+      on this site: they are on the confirmation and in the group chat.
     url: https://www.airbnb.com/rooms/881238784886784781
 
   # ---------- fine dining ----------
