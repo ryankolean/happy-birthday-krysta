@@ -8,7 +8,7 @@ Planning repo for Krysta's 35th birthday trip to Mexico, 29 Dec 2026 to 8 Jan 20
 
 **Never commit:** confirmation numbers, flight record locators, card or payment details, surnames, dates of birth, passport numbers, phone numbers of travelers, home addresses, and the apartment number of anywhere we are staying. Those go in `private/`, which is gitignored. Repo history is forever, so this discipline starts at the first commit.
 
-The one street address that is committed is Casa KM's, and only the street: see the map rule below. A traveller's own home address is never committed under any circumstances.
+Lodging addresses are committed, because they are the addresses the group has to walk to. Dreams Jade and Anys Hostal are businesses with their own public booking pages, so their street addresses are no more private than the listings themselves. Casa KM is a residence and is committed by street only, never the apartment: that is the map rule below. A traveller's own home address is never committed under any circumstances.
 
 **First names are fine, surnames are not.** Ryan decided this on 1 November 2026, because roles alone made the data unreadable when coordinating seven people. A first name plus a trip date is weak identification; a full legal name plus the dates a house is empty is not. So a bare first name is fine in `data/` and on the site, while `Firstname Lastname` is not and lives only in `private/roster.md`. The role ids stay as the keys, because the whole repo is wired to them.
 

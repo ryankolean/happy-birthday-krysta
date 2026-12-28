@@ -103,6 +103,31 @@ places:
       on this site: they are on the confirmation and in the group chat.
     url: https://www.airbnb.com/rooms/881238784886784781
 
+  # Matthew's own booking, added 28 December 2026 from the maps link he sent.
+  # A hostel, so its street address is public the same way Dreams Jade's is: a
+  # business with its own booking page, not a residence. Keep Casa KM above
+  # this entry. The build picks the base pin with the first `stay` it finds in
+  # each region, so the house has to come first in file order.
+  #
+  # lat/lon are Nominatim's match on house number 263 of Calle Puebla, and the
+  # colonia and postcode it returned agree with the hostel's own booking page.
+  # Roma Norte has house numbers in OpenStreetMap, which is why this one
+  # resolved where Casa KM's street would not.
+  - name: Anys Hostal
+    category: stay
+    lat: 19.4216993
+    lon: -99.1682281
+    address: Puebla 263, Roma Norte, Cuauhtemoc, 06700, Ciudad de Mexico
+    neighborhood: Roma Norte
+    note: >
+      Where Matthew is staying, his own booking and separate from the rest of
+      us. City leg only: he flies home from Mexico City on 3 January and is not
+      on the beach leg. He puts it at about a 45 minute walk to Casa KM, and
+      the straight line distance supports that. An Uber across the same gap
+      runs roughly MX$60 to MX$90. It also means one of us wakes up inside
+      the Roma Norte cluster the house sits south of.
+    url: https://www.hostelworld.com/bed-and-breakfasts/p/42617/anys-hostal/
+
   # ---------- fine dining ----------
   - name: Pujol
     category: fine

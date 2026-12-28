@@ -53,7 +53,7 @@ groups:
     size: 1
     legs: [cdmx]
     former_id: couple_b
-    room: own hotel in the city
+    room: Anys Hostal, Puebla 263, Roma Norte
     arrangement: self
     note: >
       Was Couple B until one of the two dropped on 12 October, and is referred
@@ -62,6 +62,9 @@ groups:
       on 1 November 2026, and worth asking again before the Jade rooms are
       committed, because it is the kind of thing that changes.
       Self-arranging from 1 November 2026: own flights, own room in the city.
+      Room named on 28 December 2026: Anys Hostal in Roma Norte, about a 45
+      minute walk from Casa KM by his own reckoning. On the map and on the
+      accommodations page, so nobody has to ask where he is.
       The only thing that goes through the group ledger is their share of the
       shared events and meals, which is Pujol and the lucha libre night.
 
@@ -83,9 +86,11 @@ bed_requirement:
 settled:
   - >
     Which of the seven books their own hotel in the city: Matthew, role
-    solo_b, confirmed 1 November 2026. He arranges his own flights and his own
-    room, and settles only the shared events and meals with Ryan. Casa KM
-    therefore splits 6 ways, which is what data/budget.yml has always assumed.
+    solo_b, confirmed 1 November 2026, and which hotel: Anys Hostal in Roma
+    Norte, told to Ryan on 28 December 2026. He arranges his own flights and
+    his own room, and settles only the shared events and meals with Ryan. Casa
+    KM therefore splits 6 ways, which is what data/budget.yml has always
+    assumed.
 
 open:
   - >

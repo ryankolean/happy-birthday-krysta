@@ -2,6 +2,16 @@
 
 What was decided, and what it beat. Newest first.
 
+## Matthew's hostel goes on the site, 28 December 2026
+
+**Anys Hostal, Puebla 263 in Roma Norte, is on the map and on the accommodations page.** He sent the location the day before the flight. He is the one traveller not in the flat and the one on the city leg only, so until now the site said he arranged his own room without saying where it was, which is the question the rest of the group would have asked on arrival.
+
+**Its full street address is committed, unlike Casa KM's.** A hostel is a business with its own public booking page, so the address is no more private than the listing; the Dreams Jade entry already set that line. The committed-address rule in `CLAUDE.md` said "the one street address that is committed is Casa KM's", which was never true while Dreams Jade's was also on the site, and is now rewritten to say what it actually means: lodging addresses are committed, a residence by street only, and a traveller's home address never.
+
+**He is named by first name only, as everyone on this site is.** The surname he was introduced by does not appear in any tracked file.
+
+**The walk is his own figure.** He puts Puebla 263 to Adolfo Prieto at about 45 minutes. The map measures 2.7 km straight line, which is past the 2.5 km the site treats as walkable, so the table prints the distance rather than a walking time and the accommodations page attributes the 45 minutes to him. Nothing here invents a number for a walk nobody has done yet.
+
 ## A forecast on the front page, 28 December 2026
 
 **The front page now carries the weather for both stops, between where we are going and where we are staying.** One card per stop, one row per day, for exactly the days the group is there.
@@ -17,6 +27,7 @@ What was decided, and what it beat. Newest first.
 **What it cost to be vague until now.** Every walking figure on the map page was a deliberate worst case, measured from a point about half a kilometre further from Roma than the flat actually is, with a paragraph explaining that the real numbers were better. Both the pessimism and the paragraph are gone.
 
 **Coordinates are hand set.** No geocoder resolves the street number; OpenStreetMap has Calle Adolfo Prieto as four segments over a kilometre with no house numbers on any of them. The pin uses the booking confirmation's own directions link, cross checked against Google's point for number 128, which sits 63 metres away on the same block.
+
 ## Taco day route set: six stops, two halves, 23 December 2026
 
 **Wednesday 30 December, meet at 11:15.** Don Quique, Los Parados, Taqueria Orinoco and Carinito Tacos on foot through the afternoon, a rest at the house from about 15:45, then Tacos El Paisa at 18:30 and Los Cocuyos at about 19:30 by car. Tacos Atarantados and El Califa de Leon are optional extras beside the route.

@@ -1245,6 +1245,12 @@ function buildStays() {
   const jade = lodging.properties.find((p) => p.id === 'jade');
   const casakm = lodging.cdmx_front_runner;
   const casakmPlace = placesDoc.places.find((p) => p.name === casakm.name);
+  // Matthew's hostel: the one city stay that is not the house. Found by
+  // elimination rather than by name so that renaming it in places.yml cannot
+  // silently drop the block below.
+  const soloStay = placesDoc.places.find(
+    (p) => p.category === 'stay' && (p.region || 'cdmx') === 'cdmx' && p.name !== casakm.name
+  );
   const r = budget.riviera;
 
   const bullets = (arr) => `<ul>${arr.map((x) => `<li>${nt(x)}</li>`).join('')}</ul>`;
@@ -1254,7 +1260,7 @@ function buildStays() {
   // payment schedule, was the working behind a decision that is now made, and
   // the money all lives on the costs page where one set amount answers it.
   let b = `<header class="masthead">
-  <p class="eyebrow">Two places, and only two</p>
+  <p class="eyebrow">Two we booked, and one we did not</p>
   <h1>Where we are staying</h1>
   <div class="dateline">
     <div><b>Mexico City</b>${esc(shortDate(casakm.checkin))} to ${esc(shortDate(casakm.checkout))}, ${casakm.nights} nights</div>
@@ -1322,7 +1328,14 @@ ${bullets(casakm.why_chosen)}
   ${bullets(casakm.flags)}
 </div>
 
-<h2 id="jade"><span class="num">02</span>${esc(jade.name)} <span class="tag ok">booked</span></h2>
+${soloStay ? `<div class="note">
+  <div class="nh">Matthew is not in the flat</div>
+  <p>He books his own room and he is on the city leg only, so he is not at Dreams Jade either. He is at <strong>${esc(soloStay.name)}</strong>, ${esc(soloStay.address)}, which puts him in ${esc(soloStay.neighborhood)} rather than down in ${esc(casakm.neighborhood)}. He calls it about a 45 minute walk between the two; <a href="map.html">the map</a> carries the measured straight line, and an Uber across that gap runs roughly MX$60 to MX$90.</p>
+  <p>Nothing on this page is his. He settles only his share of the shared events and meals, which is on <a href="costs.html">the costs page</a>.</p>
+  <p><a class="bigline" href="${esc(soloStay.url)}">Open his listing</a></p>
+</div>
+
+` : ''}<h2 id="jade"><span class="num">02</span>${esc(jade.name)} <span class="tag ok">booked</span></h2>
 <p class="lede">Puerto Morelos, between Cancun and Playa del Carmen. ${jade.adults} of us, as ${esc(jade.group_shape)}. ${esc(jade.board)} Scored ${jade.review_score} on ${jade.review_count} reviews.</p>
 
 <p><a class="bigline" href="${esc(jade.url)}">Open the resort site</a></p>
@@ -1547,6 +1560,7 @@ const LINK_LABELS = [
   [/(^|\.)sevenrooms\.com$/, 'SevenRooms'],
   [/(^|\.)airbnb\.com$/, 'Airbnb'],
   [/(^|\.)booking\.com$/, 'Booking.com'],
+  [/(^|\.)hostelworld\.com$/, 'Hostelworld'],
   [/(^|\.)wa\.me$/, 'WhatsApp'],
   [/(^|\.)whatsapp\.com$/, 'WhatsApp'],
   [/(^|\.)linktr\.ee$/, 'Link tree'],
@@ -1910,7 +1924,7 @@ function buildMap(region = 'cdmx') {
 <div class="scroller"><table><thead><tr><th>Place</th><th>Where</th><th class="n">From ${esc(cfg.base)}</th><th>Notes</th></tr></thead><tbody>`;
     for (const p of inCat.slice().sort((a, b) => a.km - b.km)) {
       const dist =
-        p.category === 'stay'
+        p === stay
           ? ''
           : p.walkMin
             ? `${p.walkMin} min walk`

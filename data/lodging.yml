@@ -595,10 +595,11 @@ properties:
       - Whether the resort runs its own airport transfer and what it costs for six
       - Whether the two singles want their own rooms at all, which is the $534 each question
 
-# BOOKED 18 October 2026. The confirmation code, street address, host phone
-# and payment links live in private/casa-km-booking.md, which is gitignored.
-# Headcount settled at 7 sharing (3 couples plus 1 single); the 8th traveller
-# is booking their own hotel. Priced at 7 guests on the listing page itself.
+# BOOKED 18 October 2026. The confirmation code, apartment number, door code,
+# host phone and payment links live in private/casa-km-booking.md, which is
+# gitignored. The street went public on 28 December 2026; see CLAUDE.md.
+# Headcount settled at 6 sharing (2 couples plus 2 singles); the 7th traveller
+# books their own hotel. Priced at 7 guests on the listing page itself.
 cdmx_front_runner:
   name: Casa KM
   subtitle: 4BR Penthouse with Private Rooftop
