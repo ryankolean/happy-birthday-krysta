@@ -2,6 +2,12 @@
 
 What was decided, and what it beat. Newest first.
 
+## A forecast on the front page, 28 December 2026
+
+**The front page now carries the weather for both stops, between where we are going and where we are staying.** One card per stop, one row per day, for exactly the days the group is there.
+
+**It is a dated snapshot, not a live feed.** The page prints the source and the day it was read, and each card links to the current forecast. It beat calling a weather service from the page, which would add an outside dependency the day before the group flies.
+
 ## The house goes on the map by street, 28 December 2026
 
 **Casa KM's pin is the building on Adolfo Prieto rather than the middle of Colonia del Valle.** Decided the day before the group flew, because the site is what everybody opens on a pavement and a neighbourhood centroid does not get anyone to a door. It reverses the rule that had stood in CLAUDE.md since the first commit.

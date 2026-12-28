@@ -32,6 +32,7 @@ Change a fact in `data/`, not in `docs/` and not in the site templates.
 | `data/travelers.yml` | Who is on which leg, and the bed configuration |
 | `data/flights.yml` | Every flight, priced |
 | `data/lodging.yml` | Both properties, rates, cancellation terms |
+| `data/weather.yml` | The forecast on the front page, a dated snapshot per stop |
 | `data/itinerary.yml` | Day by day, all eleven days |
 | `data/budget.yml` | Every line item, with status |
 | `data/tasks.yml` | Open tasks, owners, deadlines |
