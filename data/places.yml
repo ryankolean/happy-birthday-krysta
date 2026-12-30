@@ -20,10 +20,11 @@
 #   City stays only. A few words printed beside the pin at all times on the taco
 #   map, so whose bed is where reads without tapping.
 #
-# locals: true
-#   Taco places only. Somebody who lives in the city told us to eat here, in
-#   person. Draws a heart on the pin and a "Recommended by Locals" tag on the
-#   taco page. Say who in the note, by role and never by name.
+# locals: [driver, friend]
+#   Taco places only. Who in the city told us to eat here. Draws a heart on the
+#   pin, a "Recommended by Locals" tag and a source tag per person on the taco
+#   page. The keys are roles and never names; LOCALS in scripts/build.mjs has
+#   the wording, and the build fails on a key it does not know.
 #
 # michelin: 1 | 2 | 3 | bib | listed
 #   What the Michelin guide itself says, read off guide.michelin.com, not what
@@ -735,6 +736,7 @@ places:
     source: instagram @placesnoted, @thatonepointofview, @thecaroandtina, @d.stvns, @bostoneatin
 
   - name: Tacos La Once Mil
+    locals: [friend]
     # known_for and order: El Financiero 21 May 2026, researched 13 November 2026
     known_for: "The only Michelin-starred taqueria in Mexico in 2026, wood-fired beef"
     order:
@@ -854,6 +856,7 @@ places:
     source: instagram @placesnoted
 
   - name: Taqueria Orinoco
+    locals: [friend]
     # known_for and order: Infatuation March 2024 and Chilango, researched 13 November 2026; price Rappi menu for the Juarez branch, 13 November 2026
     known_for: "Regio (Monterrey) style, open until 04:00"
     order:
@@ -2084,7 +2087,7 @@ places:
       - "margachela"
     price_mxn: "19"
     category: taco
-    locals: true
+    locals: [driver, friend]
     protein: [pork]
     url: https://tacoslachula.com/
     address: Avenida Insurgentes Sur 454, Roma Sur, Cuauhtemoc, 06760 Ciudad de Mexico

@@ -498,6 +498,20 @@ hr { border: none; border-top: 1px solid var(--rule-firm); margin: 32px 0; }
 .tw-totals b { display: block; font-family: var(--f-body); font-size: 10px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
 .tw-map { margin-block: 4px 8px; }
 .tw-me { margin-block: 0 8px; }
+/* The tags inside are coloured for the page, so the popup is too. */
+.tw-map .leaflet-popup-content-wrapper, .tw-map .leaflet-popup-tip { background: var(--paper); color: var(--ink); }
+.tw-map .leaflet-popup-content-wrapper { border: 1px solid var(--rule-firm); }
+/* Two modes on one page. Planned route is the default, so the page still reads
+   as the plan if the script never runs. */
+body[data-mode="roam"] .tw-route-only { display: none !important; }
+body:not([data-mode="roam"]) .tw-roam-only { display: none !important; }
+.tw-modes { display: grid; grid-template-columns: 1fr 1fr; max-width: 420px; margin-block: 20px 4px; border: 1px solid var(--teal); border-radius: 2px; }
+.tw-mode {
+  font-family: var(--f-body); font-size: 15px; font-weight: 600; min-height: 46px;
+  padding: 8px 10px; border: 0; background: transparent; color: var(--teal); cursor: pointer;
+}
+.tw-mode[aria-pressed="true"] { background: var(--teal); color: var(--paper); }
+.tw-mode:focus-visible { outline: 2px solid var(--marigold); outline-offset: 2px; }
 .tw-near { margin-block: 0 20px; }
 .tw-near h2 { margin-top: 12px; }
 /* The viewer's own spot. Blue and round, because no pin on the map is either. */

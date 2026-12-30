@@ -700,6 +700,20 @@ hr { border: none; border-top: 1px solid var(--rule-firm); margin: 32px 0; }
 .tw-totals b { display: block; font-family: var(--f-body); font-size: 10px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
 .tw-map { margin-block: 4px 8px; }
 .tw-me { margin-block: 0 8px; }
+/* The tags inside are coloured for the page, so the popup is too. */
+.tw-map .leaflet-popup-content-wrapper, .tw-map .leaflet-popup-tip { background: var(--paper); color: var(--ink); }
+.tw-map .leaflet-popup-content-wrapper { border: 1px solid var(--rule-firm); }
+/* Two modes on one page. Planned route is the default, so the page still reads
+   as the plan if the script never runs. */
+body[data-mode="roam"] .tw-route-only { display: none !important; }
+body:not([data-mode="roam"]) .tw-roam-only { display: none !important; }
+.tw-modes { display: grid; grid-template-columns: 1fr 1fr; max-width: 420px; margin-block: 20px 4px; border: 1px solid var(--teal); border-radius: 2px; }
+.tw-mode {
+  font-family: var(--f-body); font-size: 15px; font-weight: 600; min-height: 46px;
+  padding: 8px 10px; border: 0; background: transparent; color: var(--teal); cursor: pointer;
+}
+.tw-mode[aria-pressed="true"] { background: var(--teal); color: var(--paper); }
+.tw-mode:focus-visible { outline: 2px solid var(--marigold); outline-offset: 2px; }
 .tw-near { margin-block: 0 20px; }
 .tw-near h2 { margin-top: 12px; }
 /* The viewer's own spot. Blue and round, because no pin on the map is either. */
@@ -1554,8 +1568,21 @@ const localBadgeHtml = () =>
   `<span class="pinbadge pinbadge--local" title="Recommended by Locals">` +
   `<svg width="9" height="9" viewBox="0 0 24 24" aria-hidden="true"><path d="${HEART_GLYPH}" fill="currentColor"/></svg></span>`;
 
+// Who told us, by role. The site is public, so no names.
+const LOCALS = { driver: 'Our driver', friend: 'Friend in the city' };
+for (const p of placesDoc.places) {
+  if (p.locals == null) continue;
+  if (!Array.isArray(p.locals) || !p.locals.length || p.locals.some((k) => !LOCALS[k])) {
+    throw new Error(`places.yml: ${p.name} has locals ${JSON.stringify(p.locals)}, expected a list of ${Object.keys(LOCALS).join(', ')}`);
+  }
+}
+
 const localTagHtml = (p) =>
-  p.locals === true ? `<div class="ptags"><span class="ptag ptag--local">${localBadgeHtml()} Recommended by Locals</span></div>` : '';
+  p.locals
+    ? `<div class="ptags"><span class="ptag ptag--local">${localBadgeHtml()} Recommended by Locals</span>` +
+      p.locals.map((k) => `<span class="ptag">Source: ${esc(LOCALS[k])}</span>`).join('') +
+      `</div>`
+    : '';
 
 const starBadgeHtml = () =>
   `<span class="pinbadge pinbadge--star" title="Settled on">${starSvg(8)}</span>`;
@@ -2218,7 +2245,7 @@ function buildTacos() {
         lon: q.lon,
         hood: esc(p.neighborhood || ''),
         note: nt(p.note || ''),
-        local: p.locals === true,
+        local: !!p.locals,
         tags: localTagHtml(p) + tagsHtml(p),
         links: linkList(p),
         mich: p.michelin == null ? null : p.michelin,
@@ -2246,29 +2273,36 @@ function buildTacos() {
     Object.keys(PROTEIN)
       .map((k) => `<span class="keyitem">${protBadgeHtml(k)} ${esc(PROTEIN[k].label.toLowerCase())}</span>`)
       .join('') +
-    `<span class="keyitem"><span class="tw-num tw-num--key">1</span> on the route</span>` +
-    `<span class="keyitem"><span class="tw-faded">${legendPin('taco', cats.taco.color, 18)}</span> not on it, tap to add</span>` +
+    `<span class="keyitem tw-route-only"><span class="tw-num tw-num--key">1</span> on the route</span>` +
+    `<span class="keyitem tw-route-only"><span class="tw-faded">${legendPin('taco', cats.taco.color, 18)}</span> not on it, tap to add</span>` +
     `</div>`;
 
   const body = `<header class="masthead">
   <p class="eyebrow">Self-guided, nothing booked</p>
   <h1>The taco walk</h1>
-  <div class="dateline">
+  <div class="dateline tw-route-only">
     <div><b>Day</b>${esc(dayName)} ${esc(shortDate(iso(tacoTour.date)))}</div>
     <div><b>Meet</b>${esc(String(tacoTour.meet))}, ${esc(stay ? stay.neighborhood : 'Del Valle')}</div>
     <div><b>Route</b><span id="tw-head">${tacoTour.stops.length} stops</span></div>
   </div>
 </header>
 
-<p class="lede">A canasta breakfast near the house, then a walk up through Roma Sur into Roma Norte, a rest at the house, and two evening counters by car. Add, drop and reorder stops below and the walking recomputes. Your version lives in this page's address, so <strong>copy the link</strong> to share it; nobody else's route changes until they open yours.</p>
+<div class="tw-modes" role="group" aria-label="How to use this page">
+  <button type="button" class="tw-mode" data-mode-set="route" aria-pressed="true">Planned route</button>
+  <button type="button" class="tw-mode" data-mode-set="roam" aria-pressed="false">Free roam</button>
+</div>
 
-<div class="tw-bar">
+<p class="lede tw-roam-only">Every taco place we know, with nothing planned. Tap <strong>Show where I am</strong> to see what is closest and what is open now.</p>
+
+<p class="lede tw-route-only">A canasta breakfast near the house, then a walk up through Roma Sur into Roma Norte, a rest at the house, and two evening counters by car. Add, drop and reorder stops below and the walking recomputes. Your version lives in this page's address, so <strong>copy the link</strong> to share it; nobody else's route changes until they open yours.</p>
+
+<div class="tw-bar tw-route-only">
   <button type="button" class="tw-btn tw-btn--main" id="tw-copy">Copy link to this route</button>
   <button type="button" class="tw-btn" id="tw-reset">Reset to the plan</button>
   <span class="tw-status" id="tw-status" role="status" aria-live="polite"></span>
 </div>
 
-<div class="tw-totals" id="tw-totals"></div>
+<div class="tw-totals tw-route-only" id="tw-totals"></div>
 
 ${badgeKey}
 <div class="tw-bar tw-me">
@@ -2277,10 +2311,12 @@ ${badgeKey}
 </div>
 <div id="map" class="tw-map" role="application" aria-label="Map of the taco walk"></div>
 <section class="tw-near" id="tw-near" hidden>
-  <h2>Closest to you</h2>
-  <p class="caveat">Only you can see this. Your location is not saved and is not in the link you share. Open or closed uses regular hours, so check before a long walk over New Year.</p>
+  <h2 id="tw-near-title">Closest to you</h2>
+  <p class="caveat"><span id="tw-near-note"></span> Walking times are a rough guess. Open or closed uses regular hours, so check before a long walk over New Year.</p>
   <ol class="tw-sugg" id="tw-near-list"></ol>
+  <p class="tw-roam-only"><button type="button" class="tw-btn" id="tw-near-more">Show all</button></p>
 </section>
+<div class="tw-route-only">
 <p class="caveat">Walking is straight-line distance times ${esc(String(tacoTour.street_factor))} at ${esc(String(tacoTour.walk_kmh))} km/h, so treat every minute as a decent guess, not a route. A leg over ${esc(String(tacoTour.ride_over_km))} km is shown as a ride. Each stop gets ${esc(String(tacoTour.dwell_min))} minutes, and the planned stops are not reached before their planned time, so the slack in the plan shows up as waiting. Hollow dashed pins are approximate locations.</p>
 
 <section class="tw-group" id="tw-group" hidden>
@@ -2306,6 +2342,8 @@ ${badgeKey}
   <div class="nh">Still waiting on a Maps link</div>
   <p>${tacoTour.unverified.map((n) => esc(n)).join(', ')}. None of these turned up as a Mexico City listing. Send the Google Maps link or Instagram handle and each one becomes a pin: add it to <code>data/places.yml</code> with <code>category: taco</code> and an address, run <code>npm run geocode</code> and <code>npm run build</code>, and it appears in the suggestions above, ranked by detour.</p>
   ${unplaced.length ? `<p>On file but not yet geocoded: ${unplaced.map((p) => esc(p.name)).join(', ')}.</p>` : ''}
+</div>
+
 </div>
 
 <noscript><p class="caveat">The route editor needs JavaScript. The plan is ${tacoTour.stops.map((s) => esc(s.name)).join(', then ')}.</p></noscript>
@@ -2344,9 +2382,26 @@ ${badgeKey}
   }
   var route = fromHash() || fromStore() || T.seed.slice();
 
+  // 'route' is the plan, 'roam' is every place with no route drawn. A link that
+  // carries a route opens the route, whatever this phone was last left in.
+  var MODE_STORE = 'taco-walk-mode';
+  function modeFromHash() {
+    if (/(?:^|[#&])m=roam(?:&|$)/.test(location.hash)) return 'roam';
+    return fromHash() ? 'route' : null;
+  }
+  function modeFromStore() {
+    try { return localStorage.getItem(MODE_STORE) === 'roam' ? 'roam' : null; } catch (e) { return null; }
+  }
+  var mode = modeFromHash() || modeFromStore() || 'route';
+  function roaming() { return mode === 'roam'; }
+
   function isSeed() { return route.join('.') === T.seed.join('.'); }
   function save() {
-    var h = isSeed() ? '' : '#r=' + route.join('.');
+    var parts = [];
+    if (roaming()) parts.push('m=roam');
+    if (!isSeed()) parts.push('r=' + route.join('.'));
+    var h = parts.length ? '#' + parts.join('&') : '';
+    try { localStorage.setItem(MODE_STORE, mode); } catch (e) {}
     try { history.replaceState(null, '', location.pathname + location.search + h); } catch (e) { location.hash = h; }
     try { if (isSeed()) localStorage.removeItem(STORE); else localStorage.setItem(STORE, route.join('.')); } catch (e) {}
   }
@@ -2456,7 +2511,10 @@ ${badgeKey}
   var map = null, layer = null;
 ${PIN_JS}
   if (window.L && mapEl) {
-    map = L.map(mapEl, { scrollWheelZoom: false });
+    // Zoom sits bottom right: popups open upward, and on a phone the usual top
+    // left corner put the buttons over the name.
+    map = L.map(mapEl, { scrollWheelZoom: false, zoomControl: false });
+    L.control.zoom({ position: 'bottomright' }).addTo(map);
     L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
       maxZoom: 19, attribution: '&copy; OpenStreetMap contributors'
     }).addTo(map);
@@ -2474,7 +2532,7 @@ ${PIN_JS}
     layer.clearLayers();
     var size = PIN_SIZE.base, anchor = [size / 2, Math.round(size * (21 / 24))];
     var pos = {};
-    route.forEach(function (id, i) { pos[id] = i + 1; });
+    if (!roaming()) route.forEach(function (id, i) { pos[id] = i + 1; });
 
     // Same pin as the city map, for every stay. A stay pin is the big size, so its
     // box and anchor are too, or the tip lands off the address.
@@ -2494,7 +2552,7 @@ ${PIN_JS}
     });
 
     // Route line, dashed where a leg is a ride.
-    sched.stops.forEach(function (s, i) {
+    if (!roaming()) sched.stops.forEach(function (s, i) {
       if (!i) return;
       var a = BY[route[i - 1]], b = BY[s.id];
       L.polyline([[a.lat, a.lon], [b.lat, b.lon]], {
@@ -2510,27 +2568,35 @@ ${PIN_JS}
         num.className = 'tw-num';
         num.textContent = String(n);
         el.appendChild(num);
-      } else {
+      } else if (!roaming()) {
         el.classList.add('tw-off');
       }
       var m = L.marker([p.lat, p.lon], {
         icon: L.divIcon({ html: el, className: '', iconSize: [size, size], iconAnchor: anchor, popupAnchor: [0, -anchor[1] + 4] }),
         alt: p.n, riseOnHover: true, zIndexOffset: n ? 1000 : 0
       });
-      var html = '<strong>' + p.n + '</strong>' + (p.hood ? '<br><span style="opacity:.7">' + p.hood + '</span>' : '') +
-        (p.tags || '') +
-        '<div class="tw-pop"><button type="button" class="tw-btn tw-btn--main" data-act="' + (n ? 'drop' : 'add') + '" data-id="' + p.id + '">' +
-        (n ? 'Drop stop ' + n : 'Add to the route') + '</button></div>' +
-        (p.links || '');
-      m.bindPopup(html, { maxWidth: 260 });
+      // Built when it opens, so the distance is from where you are by then.
+      m.bindPopup(function () {
+        var from = me || DATA.stay;
+        return '<strong>' + p.n + '</strong>' + (p.hood ? '<br><span style="opacity:.7">' + p.hood + '</span>' : '') +
+          (roaming() && from ? '<br>' + farFrom(km(from, p)) + (me ? ' from you' : ' from our Airbnb') : '') +
+          (p.tags || '') +
+          (roaming()
+            ? '<div class="tw-hours">' + openNow(p, nowThere()) + '</div>'
+            : '<div class="tw-pop"><button type="button" class="tw-btn tw-btn--main" data-act="' + (n ? 'drop' : 'add') + '" data-id="' + p.id + '">' +
+              (n ? 'Drop stop ' + n : 'Add to the route') + '</button></div>') +
+          (p.links || '');
+      }, { maxWidth: 260 });
       m.bindTooltip((n ? n + '. ' : '') + p.n, { direction: 'top', offset: [0, -20] });
       m.addTo(layer);
     });
 
     if (!fitted) {
-      var pts = route.map(function (id) { return [BY[id].lat, BY[id].lon]; });
+      var pts = (roaming() ? DATA.places : route.map(function (id) { return BY[id]; }))
+        .map(function (p) { return [p.lat, p.lon]; });
       DATA.stays.forEach(function (s) { pts.push([s.lat, s.lon]); });
-      if (pts.length > 1) map.fitBounds(pts, { padding: [30, 30] });
+      if (roaming() && me) fitMe();
+      else if (pts.length > 1) map.fitBounds(pts, { padding: [30, 30] });
       else map.setView(pts[0] || [19.41, -99.16], 14);
       fitted = true;
     }
@@ -2540,7 +2606,8 @@ ${PIN_JS}
 
   // Off until tapped, and tapped again it stops. The fix never leaves this
   // script: not stored, not in the address, not sent to the votes worker.
-  var ME_SHOWN = 5;
+  var ME_SHOWN = 5, ROAM_SHOWN = 8, nearAll = false;
+  var nearMore = document.getElementById('tw-near-more');
   // Past this from the house nothing on the page is nearby, and moving the map
   // there would only lose the route.
   var ME_FAR_KM = 40;
@@ -2563,20 +2630,35 @@ ${PIN_JS}
     if (o.state === 'closed') return '<span class="tw-h tw-h--bad">closed now' + (o.opens != null ? ', opens ' + clock(o.opens) : '') + '</span>';
     return '<span class="tw-h ' + (o.soon ? 'tw-h--bad' : 'tw-h--ok') + '">open now, closes ' + clock(o.until) + '</span>';
   }
-  function nearest() {
-    return DATA.places.map(function (p) { return { p: p, km: km(me, p) }; })
-      .sort(function (a, b) { return a.km - b.km; }).slice(0, ME_SHOWN);
+  function farFrom(k) {
+    return fmtKm(k) + (k > T.rideOver ? ', a ride' : ', about ' + Math.ceil((k / T.kmh) * 60) + ' min walk');
+  }
+  function nearest(from) {
+    return DATA.places.map(function (p) { return { p: p, km: km(from, p) }; })
+      .sort(function (a, b) { return a.km - b.km; });
+  }
+  function fitMe() {
+    map.fitBounds([[me.lat, me.lon]].concat(nearest(me).slice(0, 3).map(function (n) { return [n.p.lat, n.p.lon]; })), { padding: [45, 45], maxZoom: 16 });
   }
   function renderNear() {
-    nearEl.hidden = !me;
-    if (!me) return;
-    var now = nowThere();
-    document.getElementById('tw-near-list').innerHTML = nearest().map(function (n) {
+    // Free roam lists every place, from the Airbnb until there is a fix. On the
+    // planned route the list is only there for somebody who asked where they are.
+    var from = me || (roaming() ? DATA.stay : null);
+    nearEl.hidden = !from;
+    if (!from) return;
+    var now = nowThere(), list = nearest(from), few = roaming() ? ROAM_SHOWN : ME_SHOWN;
+    document.getElementById('tw-near-title').textContent = me ? 'Closest to you' : 'Closest to our Airbnb';
+    document.getElementById('tw-near-note').textContent = me
+      ? 'Only you can see this. Your location is not saved and is not in the link you share.'
+      : 'Tap Show where I am to sort these by where you are.';
+    nearMore.hidden = list.length <= few;
+    nearMore.textContent = nearAll ? 'Show fewer' : 'Show all ' + list.length;
+    document.getElementById('tw-near-list').innerHTML = list.slice(0, roaming() && nearAll ? list.length : few).map(function (n) {
       var p = n.p, i = route.indexOf(p.id);
       return '<li class="tw-sg"><div class="tw-top"><div class="tw-name"><strong>' + p.n + '</strong>' + (p.approx ? ' <small>approximate</small>' : '') +
-        '<div class="tw-meta">' + fmtKm(n.km) + (n.km > T.rideOver ? ', a ride' : ', about ' + Math.ceil((n.km / T.kmh) * 60) + ' min walk') +
-        (p.hood ? ' &middot; ' + p.hood : '') + (i > -1 ? ' &middot; stop ' + (i + 1) + ' on your route' : '') + '</div></div>' +
-        (i < 0 ? '<div class="tw-ctl">' + btn('add', p.id, 'Add', 'Add ' + p.n + ' to the route') + '</div>' : '') + '</div>' +
+        '<div class="tw-meta">' + farFrom(n.km) +
+        (p.hood ? ' &middot; ' + p.hood : '') + (!roaming() && i > -1 ? ' &middot; stop ' + (i + 1) + ' on your route' : '') + '</div></div>' +
+        (!roaming() && i < 0 ? '<div class="tw-ctl">' + btn('add', p.id, 'Add', 'Add ' + p.n + ' to the route') + '</div>' : '') + '</div>' +
         (p.tags || '') + '<div class="tw-hours">' + openNow(p, now) + '</div>' + (p.links || '') + '</li>';
     }).join('');
   }
@@ -2611,7 +2693,7 @@ ${PIN_JS}
     // Once only. After that the dot moves and the map stays where it was put.
     if (!meCentred) {
       meCentred = true;
-      map.fitBounds([[me.lat, me.lon]].concat(nearest().slice(0, 3).map(function (n) { return [n.p.lat, n.p.lon]; })), { padding: [45, 45], maxZoom: 16 });
+      fitMe();
     }
   }
   function lostMe(err) {
@@ -2783,11 +2865,31 @@ ${PIN_JS}
   document.getElementById('tw-reset').addEventListener('click', function () {
     route = T.seed.slice(); save(); render(); say('Back to the plan.');
   });
+  function showMode() {
+    document.body.setAttribute('data-mode', mode);
+    document.querySelectorAll('[data-mode-set]').forEach(function (b) {
+      b.setAttribute('aria-pressed', b.getAttribute('data-mode-set') === mode ? 'true' : 'false');
+    });
+  }
+  document.querySelectorAll('[data-mode-set]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      if (mode === b.getAttribute('data-mode-set')) return;
+      mode = b.getAttribute('data-mode-set');
+      nearAll = false;
+      fitted = false;
+      if (map) map.closePopup();
+      showMode(); save(); render();
+    });
+  });
+  nearMore.addEventListener('click', function () { nearAll = !nearAll; renderNear(); });
   moreBtn.addEventListener('click', function () { showAll = !showAll; render(); });
   window.addEventListener('hashchange', function () {
-    var r = fromHash(); route = r || T.seed.slice(); render();
+    var r = fromHash(); route = r || T.seed.slice();
+    mode = modeFromHash() || mode; fitted = false;
+    showMode(); render();
   });
 
+  showMode();
   save();
   render();
 })();

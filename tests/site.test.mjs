@@ -118,10 +118,18 @@ test('the taco map labels the Airbnb and Matthew\'s hostel', () => {
   for (const s of stays) assert.ok(s.lat && s.lon && s.addr && s.links, s.n);
 });
 
-test('the driver\'s taqueria carries the locals tag, on the taco page only', () => {
+test('locals tags name their source, on the taco page only', () => {
   const data = JSON.parse(read('tacos.html').match(/var DATA = (\{.*\});\n/)[1]);
   const chula = data.places.find((p) => p.n === 'Tacos La Chula');
   assert.ok(chula.local && !chula.approx);
-  assert.match(chula.tags, /Recommended by Locals/);
+  assert.match(chula.tags, /Recommended by Locals.*Source: Our driver.*Source: Friend in the city/);
+  assert.deepEqual(data.places.filter((p) => p.local).map((p) => p.n).sort(),
+    ['Tacos La Chula', 'Tacos La Once Mil', 'Taqueria Orinoco']);
   assert.ok(!read('map.html').includes('ptag--local'));
+});
+
+test('the taco page opens on the planned route and offers free roam', () => {
+  const html = read('tacos.html');
+  assert.match(html, /data-mode-set="route" aria-pressed="true">Planned route</);
+  assert.match(html, /data-mode-set="roam" aria-pressed="false">Free roam</);
 });
