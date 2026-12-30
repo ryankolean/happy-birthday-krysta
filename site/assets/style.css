@@ -413,6 +413,7 @@ hr { border: none; border-top: 1px solid var(--rule-firm); margin: 32px 0; }
 }
 .pinbadge--mich { background: var(--michelin); color: #FCFCFA; padding: 1.5px 2.5px; gap: 1px; }
 .pinbadge--star { background: var(--marigold); color: var(--paper); padding: 2.5px; }
+.pinbadge--local { background: var(--teal); color: var(--paper); padding: 3px; }
 .pinbadge--prot { background: var(--paper); color: var(--ink); width: 16px; height: 16px; }
 
 /* The same badges inline, in a popup or a table cell, where there is room for
@@ -442,6 +443,7 @@ hr { border: none; border-top: 1px solid var(--rule-firm); margin: 32px 0; }
 .plink:hover { border-color: var(--teal); }
 .ptag .pinbadge--prot { box-shadow: inset 0 0 0 1px var(--rule-firm); }
 .ptag--mich { color: var(--michelin-ink); border-color: var(--michelin-ink); background: transparent; }
+.ptag--local { color: var(--teal); border-color: var(--teal); background: transparent; }
 .legend-row--key { gap: 13px; margin-block: 0 16px; align-items: center; }
 .keyitem {
   display: inline-flex; align-items: center; gap: 5px;
@@ -495,6 +497,14 @@ hr { border: none; border-top: 1px solid var(--rule-firm); margin: 32px 0; }
 .tw-totals { display: flex; flex-wrap: wrap; gap: 6px 22px; font-family: var(--f-mono); font-size: 14px; color: var(--ink); margin-block: 0 4px; }
 .tw-totals b { display: block; font-family: var(--f-body); font-size: 10px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
 .tw-map { margin-block: 4px 8px; }
+.tw-me { margin-block: 0 8px; }
+.tw-near { margin-block: 0 20px; }
+.tw-near h2 { margin-top: 12px; }
+/* The viewer's own spot. Blue and round, because no pin on the map is either. */
+.medot {
+  width: 18px; height: 18px; border-radius: 50%; box-sizing: border-box;
+  background: #2F7DE1; border: 3px solid #FFFFFF; box-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
+}
 .tw-pop { margin: 8px 0 0; }
 .tw-num {
   position: absolute; left: 50%; bottom: -9px; transform: translateX(-50%);

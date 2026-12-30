@@ -615,6 +615,7 @@ hr { border: none; border-top: 1px solid var(--rule-firm); margin: 32px 0; }
 }
 .pinbadge--mich { background: var(--michelin); color: #FCFCFA; padding: 1.5px 2.5px; gap: 1px; }
 .pinbadge--star { background: var(--marigold); color: var(--paper); padding: 2.5px; }
+.pinbadge--local { background: var(--teal); color: var(--paper); padding: 3px; }
 .pinbadge--prot { background: var(--paper); color: var(--ink); width: 16px; height: 16px; }
 
 /* The same badges inline, in a popup or a table cell, where there is room for
@@ -644,6 +645,7 @@ hr { border: none; border-top: 1px solid var(--rule-firm); margin: 32px 0; }
 .plink:hover { border-color: var(--teal); }
 .ptag .pinbadge--prot { box-shadow: inset 0 0 0 1px var(--rule-firm); }
 .ptag--mich { color: var(--michelin-ink); border-color: var(--michelin-ink); background: transparent; }
+.ptag--local { color: var(--teal); border-color: var(--teal); background: transparent; }
 .legend-row--key { gap: 13px; margin-block: 0 16px; align-items: center; }
 .keyitem {
   display: inline-flex; align-items: center; gap: 5px;
@@ -697,6 +699,14 @@ hr { border: none; border-top: 1px solid var(--rule-firm); margin: 32px 0; }
 .tw-totals { display: flex; flex-wrap: wrap; gap: 6px 22px; font-family: var(--f-mono); font-size: 14px; color: var(--ink); margin-block: 0 4px; }
 .tw-totals b { display: block; font-family: var(--f-body); font-size: 10px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
 .tw-map { margin-block: 4px 8px; }
+.tw-me { margin-block: 0 8px; }
+.tw-near { margin-block: 0 20px; }
+.tw-near h2 { margin-top: 12px; }
+/* The viewer's own spot. Blue and round, because no pin on the map is either. */
+.medot {
+  width: 18px; height: 18px; border-radius: 50%; box-sizing: border-box;
+  background: #2F7DE1; border: 3px solid #FFFFFF; box-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
+}
 .tw-pop { margin: 8px 0 0; }
 .tw-num {
   position: absolute; left: 50%; bottom: -9px; transform: translateX(-50%);
@@ -1538,6 +1548,15 @@ const starSvg = (size) =>
 const michBadgeHtml = (n) =>
   `<span class="pinbadge pinbadge--mich" title="${n} Michelin star${n > 1 ? 's' : ''}">${starSvg(8).repeat(n)}</span>`;
 
+const HEART_GLYPH = 'M12 21C5 15.5 2 12 2 8.2C2 5.2 4.3 3 7.1 3C9.1 3 10.9 4.1 12 5.9C13.1 4.1 14.9 3 16.9 3C19.7 3 22 5.2 22 8.2C22 12 19 15.5 12 21Z';
+
+const localBadgeHtml = () =>
+  `<span class="pinbadge pinbadge--local" title="Recommended by Locals">` +
+  `<svg width="9" height="9" viewBox="0 0 24 24" aria-hidden="true"><path d="${HEART_GLYPH}" fill="currentColor"/></svg></span>`;
+
+const localTagHtml = (p) =>
+  p.locals === true ? `<div class="ptags"><span class="ptag ptag--local">${localBadgeHtml()} Recommended by Locals</span></div>` : '';
+
 const starBadgeHtml = () =>
   `<span class="pinbadge pinbadge--star" title="Settled on">${starSvg(8)}</span>`;
 
@@ -1779,6 +1798,15 @@ const PIN_JS = `  var SVG_NS = 'http://www.w3.org/2000/svg';
       var mb = badge('pinbadge--mich', p.mich + ' Michelin star' + (p.mich > 1 ? 's' : ''));
       for (var i = 0; i < p.mich; i++) mb.appendChild(starEl(8));
       right.push(mb);
+    }
+    if (p.local) {
+      var lb = badge('pinbadge--local', 'Recommended by Locals');
+      var heart = svgBox(9), hp = document.createElementNS(SVG_NS, 'path');
+      hp.setAttribute('d', ${JSON.stringify(HEART_GLYPH)});
+      hp.setAttribute('fill', 'currentColor');
+      heart.appendChild(hp);
+      lb.appendChild(heart);
+      right.push(lb);
     }
     if (right.length) el.appendChild(badgeRow('pinbadges--mich', right));
 
@@ -2190,7 +2218,8 @@ function buildTacos() {
         lon: q.lon,
         hood: esc(p.neighborhood || ''),
         note: nt(p.note || ''),
-        tags: tagsHtml(p),
+        local: p.locals === true,
+        tags: localTagHtml(p) + tagsHtml(p),
         links: linkList(p),
         mich: p.michelin == null ? null : p.michelin,
         prot: proteinList(p),
@@ -2212,6 +2241,7 @@ function buildTacos() {
 
   const badgeKey =
     `<div class="legend-row legend-row--key">` +
+    `<span class="keyitem">${localBadgeHtml()} recommended by locals</span>` +
     `<span class="keyitem">${michBadgeHtml(1)} Michelin star</span>` +
     Object.keys(PROTEIN)
       .map((k) => `<span class="keyitem">${protBadgeHtml(k)} ${esc(PROTEIN[k].label.toLowerCase())}</span>`)
@@ -2241,7 +2271,16 @@ function buildTacos() {
 <div class="tw-totals" id="tw-totals"></div>
 
 ${badgeKey}
+<div class="tw-bar tw-me">
+  <button type="button" class="tw-btn tw-btn--main" id="tw-me" aria-pressed="false" hidden>Show where I am</button>
+  <span class="tw-status" id="tw-me-status" role="status" aria-live="polite"></span>
+</div>
 <div id="map" class="tw-map" role="application" aria-label="Map of the taco walk"></div>
+<section class="tw-near" id="tw-near" hidden>
+  <h2>Closest to you</h2>
+  <p class="caveat">Only you can see this. Your location is not saved and is not in the link you share. Open or closed uses regular hours, so check before a long walk over New Year.</p>
+  <ol class="tw-sugg" id="tw-near-list"></ol>
+</section>
 <p class="caveat">Walking is straight-line distance times ${esc(String(tacoTour.street_factor))} at ${esc(String(tacoTour.walk_kmh))} km/h, so treat every minute as a decent guess, not a route. A leg over ${esc(String(tacoTour.ride_over_km))} km is shown as a ride. Each stop gets ${esc(String(tacoTour.dwell_min))} minutes, and the planned stops are not reached before their planned time, so the slack in the plan shows up as waiting. Hollow dashed pins are approximate locations.</p>
 
 <section class="tw-group" id="tw-group" hidden>
@@ -2497,6 +2536,102 @@ ${PIN_JS}
     }
   }
 
+  // ---------- where the viewer is ----------
+
+  // Off until tapped, and tapped again it stops. The fix never leaves this
+  // script: not stored, not in the address, not sent to the votes worker.
+  var ME_SHOWN = 5;
+  // Past this from the house nothing on the page is nearby, and moving the map
+  // there would only lose the route.
+  var ME_FAR_KM = 40;
+  var meBtn = document.getElementById('tw-me');
+  var meStatus = document.getElementById('tw-me-status');
+  var nearEl = document.getElementById('tw-near');
+  var watchId = null, meLayer = null, meCentred = false, me = null;
+
+  // The wall clock in Mexico City, whatever zone the phone is still set to.
+  function nowThere() {
+    var o = {};
+    new Intl.DateTimeFormat('en-US', {
+      timeZone: 'America/Mexico_City', weekday: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23'
+    }).formatToParts(new Date(Date.now())).forEach(function (x) { o[x.type] = x.value; });
+    return { day: o.weekday.toLowerCase(), m: +o.hour * 60 + +o.minute };
+  }
+  function openNow(p, now) {
+    var o = openAt(p.hours, now.day, now.m);
+    if (o.state === 'unknown') return '<span class="tw-h tw-h--unk">hours unknown</span>';
+    if (o.state === 'closed') return '<span class="tw-h tw-h--bad">closed now' + (o.opens != null ? ', opens ' + clock(o.opens) : '') + '</span>';
+    return '<span class="tw-h ' + (o.soon ? 'tw-h--bad' : 'tw-h--ok') + '">open now, closes ' + clock(o.until) + '</span>';
+  }
+  function nearest() {
+    return DATA.places.map(function (p) { return { p: p, km: km(me, p) }; })
+      .sort(function (a, b) { return a.km - b.km; }).slice(0, ME_SHOWN);
+  }
+  function renderNear() {
+    nearEl.hidden = !me;
+    if (!me) return;
+    var now = nowThere();
+    document.getElementById('tw-near-list').innerHTML = nearest().map(function (n) {
+      var p = n.p, i = route.indexOf(p.id);
+      return '<li class="tw-sg"><div class="tw-top"><div class="tw-name"><strong>' + p.n + '</strong>' + (p.approx ? ' <small>approximate</small>' : '') +
+        '<div class="tw-meta">' + fmtKm(n.km) + (n.km > T.rideOver ? ', a ride' : ', about ' + Math.ceil((n.km / T.kmh) * 60) + ' min walk') +
+        (p.hood ? ' &middot; ' + p.hood : '') + (i > -1 ? ' &middot; stop ' + (i + 1) + ' on your route' : '') + '</div></div>' +
+        (i < 0 ? '<div class="tw-ctl">' + btn('add', p.id, 'Add', 'Add ' + p.n + ' to the route') + '</div>' : '') + '</div>' +
+        (p.tags || '') + '<div class="tw-hours">' + openNow(p, now) + '</div>' + (p.links || '') + '</li>';
+    }).join('');
+  }
+  function stopMe(msg) {
+    if (watchId !== null) navigator.geolocation.clearWatch(watchId);
+    watchId = null; me = null; meCentred = false;
+    if (meLayer) meLayer.clearLayers();
+    meBtn.setAttribute('aria-pressed', 'false');
+    meBtn.textContent = 'Show where I am';
+    meStatus.textContent = msg || '';
+    renderNear();
+  }
+  function gotMe(fix) {
+    if (watchId === null) return;
+    var at = { lat: fix.coords.latitude, lon: fix.coords.longitude }, acc = fix.coords.accuracy;
+    var away = DATA.stay ? crow(DATA.stay, at) : 0;
+    if (away > ME_FAR_KM) {
+      stopMe('You are about ' + Math.round(away) + ' km from the Airbnb, so nothing here is close to you yet.');
+      return;
+    }
+    me = at;
+    meStatus.textContent = acc > 100 ? 'Rough fix, within about ' + Math.round(acc) + ' m.' : '';
+    renderNear();
+    if (!map) return;
+    if (!meLayer) meLayer = L.layerGroup().addTo(map);
+    meLayer.clearLayers();
+    L.circle([me.lat, me.lon], { radius: acc, color: '#2F7DE1', weight: 1, fillOpacity: 0.12, interactive: false }).addTo(meLayer);
+    L.marker([me.lat, me.lon], {
+      icon: L.divIcon({ html: '<div class="medot"></div>', className: '', iconSize: [18, 18], iconAnchor: [9, 9] }),
+      alt: 'You are here', interactive: false, keyboard: false, zIndexOffset: 3000
+    }).bindTooltip('You', { permanent: true, direction: 'bottom', offset: [0, 8], className: 'pinlabel' }).addTo(meLayer);
+    // Once only. After that the dot moves and the map stays where it was put.
+    if (!meCentred) {
+      meCentred = true;
+      map.fitBounds([[me.lat, me.lon]].concat(nearest().slice(0, 3).map(function (n) { return [n.p.lat, n.p.lon]; })), { padding: [45, 45], maxZoom: 16 });
+    }
+  }
+  function lostMe(err) {
+    // A dropped signal after a good fix is not worth clearing the map for.
+    if (err.code !== 1 && me) return;
+    stopMe(err.code === 1
+      ? 'Location is blocked. Allow it for this site in your browser settings, then tap again.'
+      : 'Could not get your location. Try again outside or near a window.');
+  }
+  if (navigator.geolocation) {
+    meBtn.hidden = false;
+    meBtn.addEventListener('click', function () {
+      if (watchId !== null) { stopMe(); return; }
+      meBtn.setAttribute('aria-pressed', 'true');
+      meBtn.textContent = 'Hide where I am';
+      meStatus.textContent = 'Finding you...';
+      watchId = navigator.geolocation.watchPosition(gotMe, lostMe, { enableHighAccuracy: true, maximumAge: 10000, timeout: 20000 });
+    });
+  }
+
   // ---------- group swipes ----------
 
   // Fetched once. Off the network the page still works, it just shows no
@@ -2607,6 +2742,7 @@ ${PIN_JS}
     moreBtn.textContent = showAll ? 'Show fewer' : 'Show all ' + sugg.length;
 
     renderGroup();
+    renderNear();
     drawMap(sched);
   }
 

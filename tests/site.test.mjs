@@ -117,3 +117,11 @@ test('the taco map labels the Airbnb and Matthew\'s hostel', () => {
   ]);
   for (const s of stays) assert.ok(s.lat && s.lon && s.addr && s.links, s.n);
 });
+
+test('the driver\'s taqueria carries the locals tag, on the taco page only', () => {
+  const data = JSON.parse(read('tacos.html').match(/var DATA = (\{.*\});\n/)[1]);
+  const chula = data.places.find((p) => p.n === 'Tacos La Chula');
+  assert.ok(chula.local && !chula.approx);
+  assert.match(chula.tags, /Recommended by Locals/);
+  assert.ok(!read('map.html').includes('ptag--local'));
+});

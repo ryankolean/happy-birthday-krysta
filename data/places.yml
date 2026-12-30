@@ -20,6 +20,11 @@
 #   City stays only. A few words printed beside the pin at all times on the taco
 #   map, so whose bed is where reads without tapping.
 #
+# locals: true
+#   Taco places only. Somebody who lives in the city told us to eat here, in
+#   person. Draws a heart on the pin and a "Recommended by Locals" tag on the
+#   taco page. Say who in the note, by role and never by name.
+#
 # michelin: 1 | 2 | 3 | bib | listed
 #   What the Michelin guide itself says, read off guide.michelin.com, not what
 #   a restaurant or a reel claims about itself. A number is stars and draws
@@ -2079,22 +2084,25 @@ places:
       - "margachela"
     price_mxn: "19"
     category: taco
+    locals: true
+    protein: [pork]
+    url: https://tacoslachula.com/
     address: Avenida Insurgentes Sur 454, Roma Sur, Cuauhtemoc, 06760 Ciudad de Mexico
+    # lat and lon: Google Maps' own pin for this branch, off the link the driver
+    # sent. The street lookup it replaces was half a kilometre north.
+    lat: 19.4055356
+    lon: -99.1684286
     neighborhood: Roma Sur
-    hours: { mon: "00:00-23:59", tue: "00:00-23:59", wed: "00:00-23:59", thu: "00:00-23:59", fri: "00:00-23:59", sat: "00:00-23:59", sun: "00:00-23:59" }
-    hours_source: The chain's own page for this branch, open 24 hours, read 13 November 2026
-    precision: approximate
+    hours: { mon: "08:00-03:00", tue: "08:00-03:00", wed: "08:00-03:00", thu: "08:00-05:00", fri: "08:00-05:00", sat: "08:00-05:00", sun: "08:00-03:00" }
+    hours_source: Google Maps for this branch, read 30 December 2026. The chain's own page said 24 hours in November
     note: >
-      On the friend's list as "La chula" with no branch given, and there are
-      at least three: this one on Insurgentes Sur in Roma Sur, one at
-      Liverpool 102 in Juarez that gets the written-up reviews and is reported
-      open around the clock, and one on Avenida Revolucion in Escandon. A
-      separate La Chula Taqueria on Astronomos rates poorly and is probably
-      not related.
-      Pinned at the Roma Sur branch because it is the closest of the three to
-      the house. Ask the friend which one they meant before building an
-      evening on it.
-    source: friend in Mexico City, November 2026
+      Our driver sent us to this branch on the night of 29 December, and a
+      friend in the city had already put La Chula on their list in November.
+      Known for al pastor, with suadero close behind. It gets busy in the
+      evening, so lunch is the easier visit. There are other branches, in
+      Juarez, Escandon and Del Valle: the one the driver meant is this one, on
+      Insurgentes Sur in Roma Sur.
+    source: our driver, 29 December 2026; friend in Mexico City, November 2026
   - name: Quentin Cafe
     category: casual
     url: https://quentin.mx/
