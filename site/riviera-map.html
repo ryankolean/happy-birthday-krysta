@@ -234,13 +234,15 @@
       html += '<br><span style="opacity:.7">' +
         (p.walk ? p.walk + ' min walk' : p.km + ' km') + ' from ' + DATA.base + '</span>';
     }
+    var head = html;
+    html = '';
     if (p.tags) html += p.tags;
     if (p.note) html += '<br><br>' + p.note;
     if (p.artistsNote) html += '<br><br>' + p.artistsNote;
     if (p.artists) html += p.artists;
     if (p.booking) html += '<br><br><em>' + p.booking + '</em>';
     if (p.links) html += p.links;
-    marker.bindPopup(html, { maxWidth: 260 });
+    marker.bindPopup(head + html, { maxWidth: 260 });
     marker.bindTooltip(p.n, { direction: 'top', offset: [0, -4] });
 
     marker.addTo(groups[p.c] || map);
@@ -295,6 +297,7 @@
       b.setAttribute('aria-pressed', vis ? 'true' : 'false');
       b.classList.toggle('legitem--solo', solo === b.dataset.cat);
     });
+    
   }
 
   document.querySelectorAll('.legitem').forEach(function (btn) {

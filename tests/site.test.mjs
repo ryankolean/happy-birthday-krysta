@@ -133,3 +133,11 @@ test('the taco page opens on the planned route and offers free roam', () => {
   assert.match(html, /data-mode-set="route" aria-pressed="true">Planned route</);
   assert.match(html, /data-mode-set="roam" aria-pressed="false">Free roam</);
 });
+
+test('the city map offers the location button, off by default', () => {
+  assert.match(read('map.html'), /id="tw-me" aria-pressed="false" hidden>Show where I am</);
+  assert.match(read('map.html'), /id="tw-near" hidden>/);
+  for (const f of ['map.html', 'riviera-map.html', 'tacos.html']) {
+    for (const [, js] of read(f).matchAll(/<script>(.*?)<\/script>/gs)) new Function(js);
+  }
+});

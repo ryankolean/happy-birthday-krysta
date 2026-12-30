@@ -1853,6 +1853,78 @@ const PIN_JS = `  var SVG_NS = 'http://www.w3.org/2000/svg';
   }
 `;
 
+// The "Show where I am" button, shared by the city map and the taco page. The
+// page supplies `map`, `HOME`, fitMe() and renderNear(), and reads `me`, which
+// is null until there is a fix.
+const ME_JS = `  // Off until tapped, and tapped again it stops. The fix never leaves this
+  // script: not stored, not in the address, not sent anywhere.
+  // Past this from the house nothing on the page is nearby, and moving the map
+  // there would only lose the route.
+  var ME_FAR_KM = 40;
+  var meBtn = document.getElementById('tw-me');
+  var meStatus = document.getElementById('tw-me-status');
+  var watchId = null, meLayer = null, meCentred = false, me = null;
+
+  function crow(a, b) {
+    var R = 6371, rad = Math.PI / 180;
+    var dLat = (b.lat - a.lat) * rad, dLon = (b.lon - a.lon) * rad;
+    var h = Math.pow(Math.sin(dLat / 2), 2) +
+      Math.cos(a.lat * rad) * Math.cos(b.lat * rad) * Math.pow(Math.sin(dLon / 2), 2);
+    return 2 * R * Math.asin(Math.sqrt(h));
+  }
+  function stopMe(msg) {
+    if (watchId !== null) navigator.geolocation.clearWatch(watchId);
+    watchId = null; me = null; meCentred = false;
+    if (meLayer) meLayer.clearLayers();
+    meBtn.setAttribute('aria-pressed', 'false');
+    meBtn.textContent = 'Show where I am';
+    meStatus.textContent = msg || '';
+    renderNear();
+  }
+  function gotMe(fix) {
+    if (watchId === null) return;
+    var at = { lat: fix.coords.latitude, lon: fix.coords.longitude }, acc = fix.coords.accuracy;
+    var away = HOME ? crow(HOME, at) : 0;
+    if (away > ME_FAR_KM) {
+      stopMe('You are about ' + Math.round(away) + ' km from the Airbnb, so nothing here is close to you yet.');
+      return;
+    }
+    me = at;
+    meStatus.textContent = acc > 100 ? 'Rough fix, within about ' + Math.round(acc) + ' m.' : '';
+    renderNear();
+    if (!map) return;
+    if (!meLayer) meLayer = L.layerGroup().addTo(map);
+    meLayer.clearLayers();
+    L.circle([me.lat, me.lon], { radius: acc, color: '#2F7DE1', weight: 1, fillOpacity: 0.12, interactive: false }).addTo(meLayer);
+    L.marker([me.lat, me.lon], {
+      icon: L.divIcon({ html: '<div class="medot"></div>', className: '', iconSize: [18, 18], iconAnchor: [9, 9] }),
+      alt: 'You are here', interactive: false, keyboard: false, zIndexOffset: 3000
+    }).bindTooltip('You', { permanent: true, direction: 'bottom', offset: [0, 8], className: 'pinlabel' }).addTo(meLayer);
+    // Once only. After that the dot moves and the map stays where it was put.
+    if (!meCentred) {
+      meCentred = true;
+      fitMe();
+    }
+  }
+  function lostMe(err) {
+    // A dropped signal after a good fix is not worth clearing the map for.
+    if (err.code !== 1 && me) return;
+    stopMe(err.code === 1
+      ? 'Location is blocked. Allow it for this site in your browser settings, then tap again.'
+      : 'Could not get your location. Try again outside or near a window.');
+  }
+  if (navigator.geolocation) {
+    meBtn.hidden = false;
+    meBtn.addEventListener('click', function () {
+      if (watchId !== null) { stopMe(); return; }
+      meBtn.setAttribute('aria-pressed', 'true');
+      meBtn.textContent = 'Hide where I am';
+      meStatus.textContent = 'Finding you...';
+      watchId = navigator.geolocation.watchPosition(gotMe, lostMe, { enableHighAccuracy: true, maximumAge: 10000, timeout: 20000 });
+    });
+  }
+`;
+
 function buildMap(region = 'cdmx') {
   const cfg = MAPS[region];
   const cats = placesDoc.categories;
@@ -2009,8 +2081,17 @@ function buildMap(region = 'cdmx') {
 <div class="legend-row">${legend}</div>
 ${badgeKey}
 <p class="caveat">Michelin badges come from the guide's own Mexico selection, read on 10 November 2026: every restaurant it lists in the Mexico City boroughs and in Puerto Morelos. A place here with no badge is not in the guide. The protein discs are not a sweep like that, and mark the places whose notes already say what the order is.</p>
-<div id="map" role="application" aria-label="Map of trip locations"></div>
-<p class="caveat" id="faraway"></p>
+${region === 'cdmx' ? `<div class="tw-bar tw-me">
+  <button type="button" class="tw-btn tw-btn--main" id="tw-me" aria-pressed="false" hidden>Show where I am</button>
+  <span class="tw-status" id="tw-me-status" role="status" aria-live="polite"></span>
+</div>
+` : ''}<div id="map" role="application" aria-label="Map of trip locations"></div>
+${region === 'cdmx' ? `<section class="tw-near" id="tw-near" hidden>
+  <h2>Closest to you</h2>
+  <p class="caveat">Only you can see this, and your location is not saved. Walking times are a rough guess. Pick a type above the map to narrow the list.</p>
+  <ol class="tw-sugg" id="tw-near-list"></ol>
+</section>
+` : ''}<p class="caveat" id="faraway"></p>
 ${region === 'cdmx' ? `<p class="caveat">Map data from OpenStreetMap. The house pin is the building on Adolfo Prieto, so every distance below is measured from the door rather than from the middle of ${esc(stay ? stay.neighborhood : 'the neighbourhood')}, which is what this map used to do. The apartment number is not on this site: it is in the group chat and on the confirmation.</p>
 
 <div class="note warn">
@@ -2078,13 +2159,17 @@ ${PIN_JS}
       html += '<br><span style="opacity:.7">' +
         (p.walk ? p.walk + ' min walk' : p.km + ' km') + ' from ' + DATA.base + '</span>';
     }
+    var head = html;
+    html = '';
     if (p.tags) html += p.tags;
     if (p.note) html += '<br><br>' + p.note;
     if (p.artistsNote) html += '<br><br>' + p.artistsNote;
     if (p.artists) html += p.artists;
     if (p.booking) html += '<br><br><em>' + p.booking + '</em>';
     if (p.links) html += p.links;
-    marker.bindPopup(html, { maxWidth: 260 });
+    marker.bindPopup(${region === 'cdmx'
+      ? "function () { return head + (me ? '<br>' + farFrom(p) + ' from you' : '') + html; }"
+      : 'head + html'}, { maxWidth: 260 });
     marker.bindTooltip(p.n, { direction: 'top', offset: [0, -4] });
 
     marker.addTo(groups[p.c] || map);
@@ -2139,8 +2224,39 @@ ${PIN_JS}
       b.setAttribute('aria-pressed', vis ? 'true' : 'false');
       b.classList.toggle('legitem--solo', solo === b.dataset.cat);
     });
+    ${region === 'cdmx' ? 'renderNear();' : ''}
   }
+${region === 'cdmx' ? `
+  // ---------- where the viewer is ----------
 
+  var HOME = stay;
+${ME_JS}
+  var nearEl = document.getElementById('tw-near');
+  // Streets run longer than the crow flies: same allowance as the taco page.
+  function onFoot(p) { return crow(me, p) * ${Number(tacoTour.street_factor)}; }
+  function farFrom(p) {
+    var k = onFoot(p);
+    return (k < 1 ? Math.round(k * 100) * 10 + ' m' : k.toFixed(1) + ' km') +
+      (k > ${Number(tacoTour.ride_over_km)} ? ', a ride' : ', about ' + Math.ceil((k / ${Number(tacoTour.walk_kmh)}) * 60) + ' min walk');
+  }
+  // Follows the legend, so picking bars lists the closest bars.
+  function nearest() {
+    return DATA.places.filter(function (p) { return solo === null ? p.c !== 'stay' : p.c === solo; })
+      .sort(function (a, b) { return onFoot(a) - onFoot(b); });
+  }
+  function fitMe() {
+    map.fitBounds([[me.lat, me.lon]].concat(nearest().slice(0, 3).map(function (p) { return [p.lat, p.lon]; })), { padding: [45, 45], maxZoom: 16 });
+  }
+  function renderNear() {
+    nearEl.hidden = !me;
+    if (!me) return;
+    document.getElementById('tw-near-list').innerHTML = nearest().slice(0, 8).map(function (p) {
+      return '<li class="tw-sg"><div class="tw-name"><strong>' + p.n + '</strong>' + (p.approx ? ' <small>approximate</small>' : '') +
+        '<div class="tw-meta">' + farFrom(p) + ' &middot; ' + DATA.categories[p.c].label + (p.hood ? ' &middot; ' + p.hood : '') + '</div></div>' +
+        (p.tags || '') + (p.links || '') + '</li>';
+    }).join('');
+  }
+` : ''}
   document.querySelectorAll('.legitem').forEach(function (btn) {
     btn.addEventListener('click', function () {
       var k = btn.dataset.cat;
@@ -2408,13 +2524,6 @@ ${badgeKey}
 
   // ---------- geometry and time ----------
 
-  function crow(a, b) {
-    var R = 6371, rad = Math.PI / 180;
-    var dLat = (b.lat - a.lat) * rad, dLon = (b.lon - a.lon) * rad;
-    var h = Math.pow(Math.sin(dLat / 2), 2) +
-      Math.cos(a.lat * rad) * Math.cos(b.lat * rad) * Math.pow(Math.sin(dLon / 2), 2);
-    return 2 * R * Math.asin(Math.sqrt(h));
-  }
   function km(a, b) { return crow(a, b) * T.factor; }
   // A ride is a pickup wait plus city traffic at about 18 km/h.
   function leg(a, b) {
@@ -2604,17 +2713,11 @@ ${PIN_JS}
 
   // ---------- where the viewer is ----------
 
-  // Off until tapped, and tapped again it stops. The fix never leaves this
-  // script: not stored, not in the address, not sent to the votes worker.
+  var HOME = DATA.stay;
+${ME_JS}
   var ME_SHOWN = 5, ROAM_SHOWN = 8, nearAll = false;
   var nearMore = document.getElementById('tw-near-more');
-  // Past this from the house nothing on the page is nearby, and moving the map
-  // there would only lose the route.
-  var ME_FAR_KM = 40;
-  var meBtn = document.getElementById('tw-me');
-  var meStatus = document.getElementById('tw-me-status');
   var nearEl = document.getElementById('tw-near');
-  var watchId = null, meLayer = null, meCentred = false, me = null;
 
   // The wall clock in Mexico City, whatever zone the phone is still set to.
   function nowThere() {
@@ -2662,58 +2765,6 @@ ${PIN_JS}
         (p.tags || '') + '<div class="tw-hours">' + openNow(p, now) + '</div>' + (p.links || '') + '</li>';
     }).join('');
   }
-  function stopMe(msg) {
-    if (watchId !== null) navigator.geolocation.clearWatch(watchId);
-    watchId = null; me = null; meCentred = false;
-    if (meLayer) meLayer.clearLayers();
-    meBtn.setAttribute('aria-pressed', 'false');
-    meBtn.textContent = 'Show where I am';
-    meStatus.textContent = msg || '';
-    renderNear();
-  }
-  function gotMe(fix) {
-    if (watchId === null) return;
-    var at = { lat: fix.coords.latitude, lon: fix.coords.longitude }, acc = fix.coords.accuracy;
-    var away = DATA.stay ? crow(DATA.stay, at) : 0;
-    if (away > ME_FAR_KM) {
-      stopMe('You are about ' + Math.round(away) + ' km from the Airbnb, so nothing here is close to you yet.');
-      return;
-    }
-    me = at;
-    meStatus.textContent = acc > 100 ? 'Rough fix, within about ' + Math.round(acc) + ' m.' : '';
-    renderNear();
-    if (!map) return;
-    if (!meLayer) meLayer = L.layerGroup().addTo(map);
-    meLayer.clearLayers();
-    L.circle([me.lat, me.lon], { radius: acc, color: '#2F7DE1', weight: 1, fillOpacity: 0.12, interactive: false }).addTo(meLayer);
-    L.marker([me.lat, me.lon], {
-      icon: L.divIcon({ html: '<div class="medot"></div>', className: '', iconSize: [18, 18], iconAnchor: [9, 9] }),
-      alt: 'You are here', interactive: false, keyboard: false, zIndexOffset: 3000
-    }).bindTooltip('You', { permanent: true, direction: 'bottom', offset: [0, 8], className: 'pinlabel' }).addTo(meLayer);
-    // Once only. After that the dot moves and the map stays where it was put.
-    if (!meCentred) {
-      meCentred = true;
-      fitMe();
-    }
-  }
-  function lostMe(err) {
-    // A dropped signal after a good fix is not worth clearing the map for.
-    if (err.code !== 1 && me) return;
-    stopMe(err.code === 1
-      ? 'Location is blocked. Allow it for this site in your browser settings, then tap again.'
-      : 'Could not get your location. Try again outside or near a window.');
-  }
-  if (navigator.geolocation) {
-    meBtn.hidden = false;
-    meBtn.addEventListener('click', function () {
-      if (watchId !== null) { stopMe(); return; }
-      meBtn.setAttribute('aria-pressed', 'true');
-      meBtn.textContent = 'Hide where I am';
-      meStatus.textContent = 'Finding you...';
-      watchId = navigator.geolocation.watchPosition(gotMe, lostMe, { enableHighAccuracy: true, maximumAge: 10000, timeout: 20000 });
-    });
-  }
-
   // ---------- group swipes ----------
 
   // Fetched once. Off the network the page still works, it just shows no

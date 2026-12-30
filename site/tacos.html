@@ -156,13 +156,6 @@
 
   // ---------- geometry and time ----------
 
-  function crow(a, b) {
-    var R = 6371, rad = Math.PI / 180;
-    var dLat = (b.lat - a.lat) * rad, dLon = (b.lon - a.lon) * rad;
-    var h = Math.pow(Math.sin(dLat / 2), 2) +
-      Math.cos(a.lat * rad) * Math.cos(b.lat * rad) * Math.pow(Math.sin(dLon / 2), 2);
-    return 2 * R * Math.asin(Math.sqrt(h));
-  }
   function km(a, b) { return crow(a, b) * T.factor; }
   // A ride is a pickup wait plus city traffic at about 18 km/h.
   function leg(a, b) {
@@ -477,17 +470,78 @@
 
   // ---------- where the viewer is ----------
 
+  var HOME = DATA.stay;
   // Off until tapped, and tapped again it stops. The fix never leaves this
-  // script: not stored, not in the address, not sent to the votes worker.
-  var ME_SHOWN = 5, ROAM_SHOWN = 8, nearAll = false;
-  var nearMore = document.getElementById('tw-near-more');
+  // script: not stored, not in the address, not sent anywhere.
   // Past this from the house nothing on the page is nearby, and moving the map
   // there would only lose the route.
   var ME_FAR_KM = 40;
   var meBtn = document.getElementById('tw-me');
   var meStatus = document.getElementById('tw-me-status');
-  var nearEl = document.getElementById('tw-near');
   var watchId = null, meLayer = null, meCentred = false, me = null;
+
+  function crow(a, b) {
+    var R = 6371, rad = Math.PI / 180;
+    var dLat = (b.lat - a.lat) * rad, dLon = (b.lon - a.lon) * rad;
+    var h = Math.pow(Math.sin(dLat / 2), 2) +
+      Math.cos(a.lat * rad) * Math.cos(b.lat * rad) * Math.pow(Math.sin(dLon / 2), 2);
+    return 2 * R * Math.asin(Math.sqrt(h));
+  }
+  function stopMe(msg) {
+    if (watchId !== null) navigator.geolocation.clearWatch(watchId);
+    watchId = null; me = null; meCentred = false;
+    if (meLayer) meLayer.clearLayers();
+    meBtn.setAttribute('aria-pressed', 'false');
+    meBtn.textContent = 'Show where I am';
+    meStatus.textContent = msg || '';
+    renderNear();
+  }
+  function gotMe(fix) {
+    if (watchId === null) return;
+    var at = { lat: fix.coords.latitude, lon: fix.coords.longitude }, acc = fix.coords.accuracy;
+    var away = HOME ? crow(HOME, at) : 0;
+    if (away > ME_FAR_KM) {
+      stopMe('You are about ' + Math.round(away) + ' km from the Airbnb, so nothing here is close to you yet.');
+      return;
+    }
+    me = at;
+    meStatus.textContent = acc > 100 ? 'Rough fix, within about ' + Math.round(acc) + ' m.' : '';
+    renderNear();
+    if (!map) return;
+    if (!meLayer) meLayer = L.layerGroup().addTo(map);
+    meLayer.clearLayers();
+    L.circle([me.lat, me.lon], { radius: acc, color: '#2F7DE1', weight: 1, fillOpacity: 0.12, interactive: false }).addTo(meLayer);
+    L.marker([me.lat, me.lon], {
+      icon: L.divIcon({ html: '<div class="medot"></div>', className: '', iconSize: [18, 18], iconAnchor: [9, 9] }),
+      alt: 'You are here', interactive: false, keyboard: false, zIndexOffset: 3000
+    }).bindTooltip('You', { permanent: true, direction: 'bottom', offset: [0, 8], className: 'pinlabel' }).addTo(meLayer);
+    // Once only. After that the dot moves and the map stays where it was put.
+    if (!meCentred) {
+      meCentred = true;
+      fitMe();
+    }
+  }
+  function lostMe(err) {
+    // A dropped signal after a good fix is not worth clearing the map for.
+    if (err.code !== 1 && me) return;
+    stopMe(err.code === 1
+      ? 'Location is blocked. Allow it for this site in your browser settings, then tap again.'
+      : 'Could not get your location. Try again outside or near a window.');
+  }
+  if (navigator.geolocation) {
+    meBtn.hidden = false;
+    meBtn.addEventListener('click', function () {
+      if (watchId !== null) { stopMe(); return; }
+      meBtn.setAttribute('aria-pressed', 'true');
+      meBtn.textContent = 'Hide where I am';
+      meStatus.textContent = 'Finding you...';
+      watchId = navigator.geolocation.watchPosition(gotMe, lostMe, { enableHighAccuracy: true, maximumAge: 10000, timeout: 20000 });
+    });
+  }
+
+  var ME_SHOWN = 5, ROAM_SHOWN = 8, nearAll = false;
+  var nearMore = document.getElementById('tw-near-more');
+  var nearEl = document.getElementById('tw-near');
 
   // The wall clock in Mexico City, whatever zone the phone is still set to.
   function nowThere() {
@@ -535,58 +589,6 @@
         (p.tags || '') + '<div class="tw-hours">' + openNow(p, now) + '</div>' + (p.links || '') + '</li>';
     }).join('');
   }
-  function stopMe(msg) {
-    if (watchId !== null) navigator.geolocation.clearWatch(watchId);
-    watchId = null; me = null; meCentred = false;
-    if (meLayer) meLayer.clearLayers();
-    meBtn.setAttribute('aria-pressed', 'false');
-    meBtn.textContent = 'Show where I am';
-    meStatus.textContent = msg || '';
-    renderNear();
-  }
-  function gotMe(fix) {
-    if (watchId === null) return;
-    var at = { lat: fix.coords.latitude, lon: fix.coords.longitude }, acc = fix.coords.accuracy;
-    var away = DATA.stay ? crow(DATA.stay, at) : 0;
-    if (away > ME_FAR_KM) {
-      stopMe('You are about ' + Math.round(away) + ' km from the Airbnb, so nothing here is close to you yet.');
-      return;
-    }
-    me = at;
-    meStatus.textContent = acc > 100 ? 'Rough fix, within about ' + Math.round(acc) + ' m.' : '';
-    renderNear();
-    if (!map) return;
-    if (!meLayer) meLayer = L.layerGroup().addTo(map);
-    meLayer.clearLayers();
-    L.circle([me.lat, me.lon], { radius: acc, color: '#2F7DE1', weight: 1, fillOpacity: 0.12, interactive: false }).addTo(meLayer);
-    L.marker([me.lat, me.lon], {
-      icon: L.divIcon({ html: '<div class="medot"></div>', className: '', iconSize: [18, 18], iconAnchor: [9, 9] }),
-      alt: 'You are here', interactive: false, keyboard: false, zIndexOffset: 3000
-    }).bindTooltip('You', { permanent: true, direction: 'bottom', offset: [0, 8], className: 'pinlabel' }).addTo(meLayer);
-    // Once only. After that the dot moves and the map stays where it was put.
-    if (!meCentred) {
-      meCentred = true;
-      fitMe();
-    }
-  }
-  function lostMe(err) {
-    // A dropped signal after a good fix is not worth clearing the map for.
-    if (err.code !== 1 && me) return;
-    stopMe(err.code === 1
-      ? 'Location is blocked. Allow it for this site in your browser settings, then tap again.'
-      : 'Could not get your location. Try again outside or near a window.');
-  }
-  if (navigator.geolocation) {
-    meBtn.hidden = false;
-    meBtn.addEventListener('click', function () {
-      if (watchId !== null) { stopMe(); return; }
-      meBtn.setAttribute('aria-pressed', 'true');
-      meBtn.textContent = 'Hide where I am';
-      meStatus.textContent = 'Finding you...';
-      watchId = navigator.geolocation.watchPosition(gotMe, lostMe, { enableHighAccuracy: true, maximumAge: 10000, timeout: 20000 });
-    });
-  }
-
   // ---------- group swipes ----------
 
   // Fetched once. Off the network the page still works, it just shows no
