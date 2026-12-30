@@ -16,6 +16,10 @@
 #   is ever a dead end; the stay pin is the one exception, because a map search
 #   on its address would undo the point of a deliberately vague pin.
 #
+# label:
+#   City stays only. A few words printed beside the pin at all times on the taco
+#   map, so whose bed is where reads without tapping.
+#
 # michelin: 1 | 2 | 3 | bib | listed
 #   What the Michelin guide itself says, read off guide.michelin.com, not what
 #   a restaurant or a reel claims about itself. A number is stars and draws
@@ -91,6 +95,7 @@ places:
   # is 63 m from these, on the same block, which is the cross check. An entry
   # with lat/lon is skipped by `npm run geocode`, which is what keeps them.
   - name: Casa KM
+    label: Our Airbnb
     category: stay
     lat: 19.39796
     lon: -99.165877
@@ -114,6 +119,7 @@ places:
   # Roma Norte has house numbers in OpenStreetMap, which is why this one
   # resolved where Casa KM's street would not.
   - name: Anys Hostal
+    label: Matthew's hostel
     category: stay
     lat: 19.4216993
     lon: -99.1682281

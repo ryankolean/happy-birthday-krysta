@@ -108,3 +108,12 @@ test('arrival day goes straight from the airport to the house', () => {
   assert.ok(!/late lunch near the house|16:00/.test(day));
   assert.match(main, /come straight from the airport/);
 });
+
+test('the taco map labels the Airbnb and Matthew\'s hostel', () => {
+  const stays = JSON.parse(read('tacos.html').match(/"stays":(\[.*?\]),"colour"/)[1]);
+  assert.deepEqual(stays.map((s) => [s.n, s.label]), [
+    ['Casa KM', 'Our Airbnb'],
+    ['Anys Hostal', "Matthew's hostel"],
+  ]);
+  for (const s of stays) assert.ok(s.lat && s.lon && s.addr && s.links, s.n);
+});

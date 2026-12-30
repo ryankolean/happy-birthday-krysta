@@ -592,6 +592,11 @@ hr { border: none; border-top: 1px solid var(--rule-firm); margin: 32px 0; }
    tile of a similar tone, in either theme. */
 .mappin { position: relative; line-height: 0; filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.45)); }
 .mappin svg { display: block; }
+.leaflet-tooltip.pinlabel {
+  background: var(--paper); color: var(--ink); border: 1px solid var(--rule-firm);
+  font-weight: 600; font-size: 12px; line-height: 1.3; padding: 3px 7px;
+}
+.leaflet-tooltip.pinlabel::before { display: none; }
 .leaflet-marker-icon:focus-visible { outline: 2px solid var(--marigold); outline-offset: 2px; }
 
 /* Badges hang off the shoulders of a pin rather than sitting inside it. The
@@ -2141,6 +2146,8 @@ function buildTacos() {
   const unplaced = placesDoc.places.filter((p) => p.category === 'taco' && (p.region || 'cdmx') === 'cdmx' && !pos(p));
   const stay = placesDoc.places.find((p) => p.category === 'stay' && (p.region || 'cdmx') === 'cdmx');
   const stayPos = stay && pos(stay);
+  // Drawn on the map. `stay` alone is the base that distances count from.
+  const stays = placesDoc.places.filter((p) => p.category === 'stay' && (p.region || 'cdmx') === 'cdmx' && pos(p));
   const cats = placesDoc.categories;
 
   const ids = new Set();
@@ -2156,6 +2163,14 @@ function buildTacos() {
       api: SWIPE_API,
     },
     stay: stayPos ? { n: esc(stay.name), hood: esc(stay.neighborhood || ''), lat: stayPos.lat, lon: stayPos.lon } : null,
+    stays: stays.map((p) => ({
+      n: esc(p.name),
+      label: esc(p.label || p.name),
+      addr: esc(p.address || ''),
+      links: linkList(p),
+      lat: pos(p).lat,
+      lon: pos(p).lon,
+    })),
     colour: cats.taco.color,
     ink: glyphInk(cats.taco.color),
     stayColour: cats.stay.color,
@@ -2422,13 +2437,22 @@ ${PIN_JS}
     var pos = {};
     route.forEach(function (id, i) { pos[id] = i + 1; });
 
-    if (DATA.stay) {
-      var sEl = buildPinEl({ c: 'stay', approx: false, prot: [] }, DATA.stayColour, DATA.stayInk);
-      L.marker([DATA.stay.lat, DATA.stay.lon], {
-        icon: L.divIcon({ html: sEl, className: '', iconSize: [size, size], iconAnchor: anchor }),
-        alt: 'The house', keyboard: false
-      }).bindTooltip('The house', { direction: 'top', offset: [0, -20] }).addTo(layer);
-    }
+    // Same pin as the city map, for every stay. A stay pin is the big size, so its
+    // box and anchor are too, or the tip lands off the address.
+    var sSize = PIN_SIZE.big, sAnchor = [sSize / 2, Math.round(sSize * (21 / 24))];
+    DATA.stays.forEach(function (s) {
+      var sm = L.marker([s.lat, s.lon], {
+        icon: L.divIcon({
+          html: buildPinEl({ c: 'stay', approx: false, prot: [] }, DATA.stayColour, DATA.stayInk),
+          className: '', iconSize: [sSize, sSize], iconAnchor: sAnchor, popupAnchor: [0, -sAnchor[1] + 4]
+        }),
+        alt: s.n, riseOnHover: true
+      });
+      sm.bindPopup('<strong>' + s.n + '</strong><br>' + s.label + '<br><strong>' + s.addr + '</strong>' + s.links, { maxWidth: 260 });
+      // Always on, because a hover tooltip never shows on a phone.
+      sm.bindTooltip(s.label, { permanent: true, direction: 'right', offset: [7, -20], className: 'pinlabel' });
+      sm.addTo(layer);
+    });
 
     // Route line, dashed where a leg is a ride.
     sched.stops.forEach(function (s, i) {
@@ -2466,7 +2490,7 @@ ${PIN_JS}
 
     if (!fitted) {
       var pts = route.map(function (id) { return [BY[id].lat, BY[id].lon]; });
-      if (DATA.stay) pts.push([DATA.stay.lat, DATA.stay.lon]);
+      DATA.stays.forEach(function (s) { pts.push([s.lat, s.lon]); });
       if (pts.length > 1) map.fitBounds(pts, { padding: [30, 30] });
       else map.setView(pts[0] || [19.41, -99.16], 14);
       fitted = true;
@@ -2538,7 +2562,7 @@ ${PIN_JS}
       var p = BY[s.id];
       var legHtml = s.leg
         ? '<div class="tw-leg">' + (s.leg.ride ? 'Ride, about ' : 'Walk ') + fmtKm(s.leg.km) + ', ' + s.leg.min + ' min</div>'
-        : (DATA.stay ? '<div class="tw-leg">' + fmtKm(km(DATA.stay, p)) + ' from the house pin' + (km(DATA.stay, p) > T.rideOver ? ', a ride' : '') + '</div>' : '');
+        : (DATA.stay ? '<div class="tw-leg">' + fmtKm(km(DATA.stay, p)) + ' from our Airbnb' + (km(DATA.stay, p) > T.rideOver ? ', a ride' : '') + '</div>' : '');
       var bk = p.backup && BY[p.backup] && route.indexOf(p.backup) < 0 ? BY[p.backup] : null;
       return '<li class="tw-stop">' + legHtml +
         '<div class="tw-card">' +
